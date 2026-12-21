@@ -1,0 +1,546 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "OS Architecture & Multitasking",
+    "output": "os-architecture.html",
+    "quality_profile": "showcase",
+    "legend": {
+      "mode": "hidden"
+    },
+    "viewBox": [
+      1120,
+      660
+    ]
+  },
+  "components": [
+    {
+      "id": "prog",
+      "type": "external",
+      "label": "Program / Interpreter",
+      "sublabel": "ELF/PE; .py = data",
+      "pos": [
+        20,
+        173
+      ],
+      "size": [
+        160,
+        62
+      ]
+    },
+    {
+      "id": "vmem",
+      "type": "database",
+      "label": "Address Space",
+      "sublabel": "TEXT DATA HEAP STACK",
+      "pos": [
+        250,
+        55
+      ],
+      "size": [
+        160,
+        62
+      ]
+    },
+    {
+      "id": "proc",
+      "type": "frontend",
+      "label": "Thread A",
+      "sublabel": "own stack + regs",
+      "pos": [
+        250,
+        173
+      ],
+      "size": [
+        160,
+        62
+      ]
+    },
+    {
+      "id": "shm",
+      "type": "database",
+      "label": "Shared Memory",
+      "sublabel": "heap data: count++",
+      "pos": [
+        250,
+        291
+      ],
+      "size": [
+        160,
+        62
+      ]
+    },
+    {
+      "id": "thrb",
+      "type": "frontend",
+      "label": "Thread B",
+      "sublabel": "own stack + regs",
+      "pos": [
+        250,
+        409
+      ],
+      "size": [
+        160,
+        62
+      ]
+    },
+    {
+      "id": "syscall",
+      "type": "security",
+      "label": "Syscall / ABI",
+      "sublabel": "nr in rax; fork+exec",
+      "pos": [
+        470,
+        173
+      ],
+      "size": [
+        160,
+        62
+      ]
+    },
+    {
+      "id": "hw",
+      "type": "cloud",
+      "label": "Interrupt Hardware",
+      "sublabel": "push PC/SP/flags, kernel SP",
+      "pos": [
+        470,
+        291
+      ],
+      "size": [
+        160,
+        62
+      ]
+    },
+    {
+      "id": "tss",
+      "type": "cloud",
+      "label": "Reg Sets / TSS",
+      "sublabel": "banked regs; TSS rarely used",
+      "pos": [
+        470,
+        409
+      ],
+      "size": [
+        160,
+        62
+      ]
+    },
+    {
+      "id": "kernel",
+      "type": "backend",
+      "label": "OS Kernel",
+      "sublabel": "Privileged Handlers",
+      "pos": [
+        690,
+        173
+      ],
+      "size": [
+        160,
+        62
+      ]
+    },
+    {
+      "id": "sched",
+      "type": "backend",
+      "label": "CPU Scheduler",
+      "sublabel": "FCFS SJF RR Prio MLFQ",
+      "pos": [
+        690,
+        55
+      ],
+      "size": [
+        160,
+        62
+      ]
+    },
+    {
+      "id": "pcb",
+      "type": "database",
+      "label": "PCB (task_struct)",
+      "sublabel": "State, PID, Saved Regs",
+      "pos": [
+        900,
+        55
+      ],
+      "size": [
+        160,
+        62
+      ]
+    },
+    {
+      "id": "cpu",
+      "type": "cloud",
+      "label": "CPU Cores",
+      "sublabel": "N cores = N parallel threads",
+      "pos": [
+        900,
+        173
+      ],
+      "size": [
+        160,
+        62
+      ]
+    },
+    {
+      "id": "mmu",
+      "type": "security",
+      "label": "MMU / Bounds Check",
+      "sublabel": "Base/Limit, privileged",
+      "pos": [
+        690,
+        291
+      ],
+      "size": [
+        160,
+        62
+      ]
+    },
+    {
+      "id": "mbox",
+      "type": "messagebus",
+      "label": "Kernel Mailbox / Ports",
+      "sublabel": "send() / receive()",
+      "pos": [
+        900,
+        291
+      ],
+      "size": [
+        160,
+        62
+      ]
+    },
+    {
+      "id": "st-new",
+      "type": "external",
+      "label": "New",
+      "sublabel": "program loading",
+      "pos": [
+        30,
+        548
+      ],
+      "size": [
+        160,
+        62
+      ]
+    },
+    {
+      "id": "st-ready",
+      "type": "messagebus",
+      "label": "Ready",
+      "sublabel": "ready queue",
+      "pos": [
+        250,
+        548
+      ],
+      "size": [
+        160,
+        62
+      ]
+    },
+    {
+      "id": "st-run",
+      "type": "frontend",
+      "label": "Running",
+      "sublabel": "one process per core",
+      "pos": [
+        470,
+        548
+      ],
+      "size": [
+        160,
+        62
+      ]
+    },
+    {
+      "id": "st-wait",
+      "type": "database",
+      "label": "Waiting",
+      "sublabel": "I/O or event",
+      "pos": [
+        690,
+        548
+      ],
+      "size": [
+        160,
+        62
+      ]
+    },
+    {
+      "id": "st-end",
+      "type": "external",
+      "label": "Terminated",
+      "sublabel": "exit, resources freed",
+      "pos": [
+        910,
+        548
+      ],
+      "size": [
+        160,
+        62
+      ]
+    }
+  ],
+  "boundaries": [
+    {
+      "kind": "security-group",
+      "label": "User Mode (Restricted)",
+      "wraps": [
+        "proc",
+        "vmem",
+        "shm",
+        "thrb"
+      ]
+    },
+    {
+      "kind": "region",
+      "label": "Kernel Mode (Privileged)",
+      "wraps": [
+        "kernel",
+        "sched",
+        "pcb",
+        "mmu",
+        "mbox",
+        "cpu"
+      ]
+    },
+    {
+      "kind": "region",
+      "label": "Process States (dispatcher moves Ready to Running)",
+      "wraps": [
+        "st-new",
+        "st-ready",
+        "st-run",
+        "st-wait",
+        "st-end"
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "id": "load-proc",
+      "from": "prog",
+      "to": "proc",
+      "label": "loads",
+      "variant": "emphasis",
+      "labelDx": -8
+    },
+    {
+      "id": "proc-mem",
+      "from": "proc",
+      "to": "vmem",
+      "label": "owns",
+      "fromSide": "top",
+      "toSide": "bottom"
+    },
+    {
+      "id": "race-a",
+      "from": "proc",
+      "to": "shm",
+      "label": "load/inc/store",
+      "variant": "security",
+      "fromSide": "bottom",
+      "toSide": "top",
+      "labelDy": 32
+    },
+    {
+      "id": "race-b",
+      "from": "thrb",
+      "to": "shm",
+      "label": "lost update",
+      "variant": "security",
+      "fromSide": "top",
+      "toSide": "bottom"
+    },
+    {
+      "id": "proc-syscall",
+      "from": "proc",
+      "to": "syscall",
+      "label": "traps",
+      "variant": "emphasis"
+    },
+    {
+      "id": "syscall-kernel",
+      "from": "syscall",
+      "to": "kernel",
+      "label": "Mode 0 to 1",
+      "variant": "security"
+    },
+    {
+      "id": "syscall-hw",
+      "from": "syscall",
+      "to": "hw",
+      "label": "interrupt",
+      "fromSide": "bottom",
+      "toSide": "top",
+      "labelDy": 32
+    },
+    {
+      "id": "hw-tss",
+      "from": "hw",
+      "to": "tss",
+      "label": "alt",
+      "variant": "dashed",
+      "fromSide": "bottom",
+      "toSide": "top",
+      "labelDy": 32
+    },
+    {
+      "id": "kernel-sched",
+      "from": "kernel",
+      "to": "sched",
+      "label": "picks next",
+      "fromSide": "top",
+      "toSide": "bottom"
+    },
+    {
+      "id": "sched-pcb",
+      "from": "sched",
+      "to": "pcb",
+      "label": "saves"
+    },
+    {
+      "id": "kernel-mmu",
+      "from": "kernel",
+      "to": "mmu",
+      "label": "reloads base/limit",
+      "variant": "security",
+      "fromSide": "bottom",
+      "toSide": "top",
+      "labelDy": 32
+    },
+    {
+      "id": "kernel-mbox",
+      "from": "kernel",
+      "to": "mbox",
+      "label": "queues",
+      "fromSide": "right",
+      "toSide": "top"
+    },
+    {
+      "id": "kernel-cpu",
+      "from": "kernel",
+      "to": "cpu",
+      "label": "dispatch",
+      "variant": "emphasis"
+    },
+    {
+      "id": "st1",
+      "from": "st-new",
+      "to": "st-ready",
+      "label": "admit"
+    },
+    {
+      "id": "st2",
+      "from": "st-ready",
+      "to": "st-run",
+      "label": "dispatch",
+      "variant": "emphasis"
+    },
+    {
+      "id": "st3",
+      "from": "st-run",
+      "to": "st-wait",
+      "label": "I/O wait"
+    },
+    {
+      "id": "st4",
+      "from": "st-run",
+      "to": "st-ready",
+      "label": "quantum ends",
+      "variant": "dashed",
+      "fromSide": "bottom",
+      "toSide": "bottom",
+      "via": [
+        [
+          550,
+          634
+        ],
+        [
+          330,
+          634
+        ]
+      ],
+      "labelAt": [
+        440,
+        634
+      ]
+    },
+    {
+      "id": "st5",
+      "from": "st-wait",
+      "to": "st-ready",
+      "label": "I/O done",
+      "variant": "dashed",
+      "fromSide": "bottom",
+      "toSide": "bottom",
+      "via": [
+        [
+          770,
+          619
+        ],
+        [
+          330,
+          619
+        ]
+      ],
+      "labelAt": [
+        700,
+        619
+      ]
+    },
+    {
+      "id": "st6",
+      "from": "st-run",
+      "to": "st-end",
+      "label": "exit",
+      "fromSide": "top",
+      "toSide": "top",
+      "via": [
+        [
+          550,
+          536
+        ],
+        [
+          990,
+          536
+        ]
+      ],
+      "labelAt": [
+        770,
+        536
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "01-04 Processes & Modes",
+      "items": [
+        "01 Interpreter is the program; script is data",
+        "02 Context switch saves CPU state in PCB",
+        "03 Mode bit, timer preemption; drivers can crash OS",
+        "04 Shared mem (no kernel after setup) or kernel messages"
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "05-08 Threads & Hardware",
+      "items": [
+        "05 Threads overlap I/O; share heap, own stack",
+        "06 N cores = N parallel threads; data vs task",
+        "07 fork clones, exec replaces; ABI; JVM runtimes",
+        "08 Interrupt saves PC/SP/flags, kernel stack; TSS rare"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "09-11 Scheduling & Memory",
+      "items": [
+        "09 FCFS convoy, SJF averaging, RR, priority+aging, MLQ/MLFQ",
+        "10 count++ = load/inc/store; preempted mid-op = lost update",
+        "11 Base/limit privileged, reloaded per switch; fault = segfault"
+      ]
+    }
+  ]
+}

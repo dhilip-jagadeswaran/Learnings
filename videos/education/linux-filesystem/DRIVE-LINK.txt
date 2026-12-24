@@ -1,0 +1,17 @@
+﻿Project: education/linux-filesystem
+Drive Folder: https://drive.google.com/drive/folders/1-Vl6zevssA9BrMxfLkC9DFH2HzhP5ENE
+Account: thelinux.dev1804@gmail.com
+
+Part-01-Cover.png: https://drive.google.com/file/d/1h6IOo1U2_Vafq5gbnFHNE3KtqgXeIDpl/view
+Part-01-VFS-And-Mounting.mp4: https://drive.google.com/file/d/1XrYO3kPkGJVldfuvw3bpUFH6vLB7tIbC/view
+Part-02-Cover.png: https://drive.google.com/file/d/1BTQFm5O05k3VVmtO5DwNoxpdnGZOBg2F/view
+Part-02-Dentries-And-Inodes.mp4: https://drive.google.com/file/d/1MTMteCvbbZXa-kiXM9P-D8csoZNM7LRY/view
+Part-03-Cover.png: https://drive.google.com/file/d/1ce0tkf1b7154IDfjMQuqMm8l0qfAwszN/view
+Part-03-Programs-And-UsrMerge.mp4: https://drive.google.com/file/d/1Uyb-HU4fMWnKTojjlcsC-NXTsmtPpIl5/view
+Part-04-Boot-Configs-Logs-Users.mp4: https://drive.google.com/file/d/1OXNbnszh027KG_M41C6P2Bu9wf8qFnDp/view
+Part-04-Cover.png: https://drive.google.com/file/d/1IoSDxQWij-O07bCJ2wZfk8zpaZjVy14X/view
+Part-05-Cover.png: https://drive.google.com/file/d/1oT0Qzsso78ob1Git9W2MTHGP8CA9ZvIG/view
+Part-05-Volatile-RAM-And-Recovery.mp4: https://drive.google.com/file/d/1f0EJKHH2PNzssQnmLtcZgA_dWLyqRdit/view
+Part-06-Cover.png: https://drive.google.com/file/d/1Ydq3ihOTuY-tfdK09wwvF5fwgr8wPM5q/view
+Part-06-Virtual-Kernel-Filesystems.mp4: https://drive.google.com/file/d/1z9LTH-iC24BuUiWndV9VjHVlySN6nNZ7/view
+

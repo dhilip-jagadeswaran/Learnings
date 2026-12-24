@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Live Next-Token Visualizer (@thelinux.dev)</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="frame">
+  <div id="bg"></div>
+  <div id="softbox"></div>
+  <canvas id="fxParticles" width="1080" height="1920"></canvas>
+  <div id="flash"></div>
+
+  <header id="hud">
+    <div class="hud-l"><span class="live-dot" id="hudDot"></span>AI EXPLAINED · NEXT-WORD ODDS</div>
+    <div class="hud-r">@thelinux.dev</div>
+  </header>
+
+  <main id="stage">
+    <!-- SCENES 1..6 DRIVE THE LIVE INTERACTIVE UI WITH VIRTUAL CAMERA ZOOMS -->
+    <section id="sc-live" class="scene">
+      <div class="tag-top" id="liveTag">GPT-2 LIVE · 50,000 TOKENS</div>
+      <h1 class="h1" id="liveH1">AI never thinks:<br><span class="vio">50,000 score your word.</span></h1>
+
+      <div class="browser-stage">
+        <div class="browser-card" id="uiCard">
+          <div class="win-bar">
+            <span class="dots"><i></i><i></i><i></i></span>
+            <span class="win-title" id="winBadge">INTERACTIVE GPT-2 SANDBOX</span>
+            <span class="win-pill" id="winMode">PROBABILITIES</span>
+          </div>
+          <div class="win-viewport" id="uiVp">
+            <div class="win-scale-stage">
+              <img id="liveUiImg" src="../raw_capture/seq/f_00000.jpg" alt="Live interactive AI prediction UI">
+              <div id="docsMask"></div>
+              <div class="focus-callout" id="focusCallout">Next-Word Probabilities Live</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="bottom-pill" id="liveFoot">
+        <span class="dot-vio"></span>
+        <span id="liveFootTxt">Watch words &amp; odds shift in real time</span>
+      </div>
+    </section>
+
+    <!-- SCENE 7: GROWTH CTA (FOLLOW @thelinux.dev + COMMENT "AI" -> DM!) -->
+    <section id="sc-cta" class="scene">
+      <div class="tag-top rd">TRY THIS LIVE AI SANDBOX</div>
+      <h1 class="h1">Want to test it<br><span class="vio">on your own prompt?</span></h1>
+
+      <div class="cta-cards">
+        <div class="ccard" id="cc0"><span>01</span><div><b>Follow <code>@thelinux.dev</code></b><small>Get practical AI, Linux &amp; C internals in plain English</small></div></div>
+        <div class="ccard" id="cc1"><span>02</span><div><b>Comment <code>"AI"</code> below</b><small>I will DM you this exact interactive website link</small></div></div>
+        <div class="ccard" id="cc2"><span>03</span><div><b>Send to a friend learning AI</b><small>Show them how 50,000 word scores replace guesswork</small></div></div>
+      </div>
+
+      <div class="cta-btn" id="ctaBtn">
+        <span>Follow &amp; Comment "AI" ↓</span>
+        <div class="cta-sheen" id="ctaSheen"></div>
+      </div>
+      <div class="cta-sub" id="ctaSub">Direct site link sent in <span class="kw" id="ctaKw">DM ↓</span></div>
+    </section>
+  </main>
+
+  <!-- 1:1 SAFE COVER TARGET (y: 445..1465 · Zero "ChatGPT" opening, zero URL) -->
+  <section id="cover">
+    <div class="cv-box">
+      <div class="cv-kicker"><span class="cv-dot"></span>LIVE AI VISUALIZER · @thelinux.dev</div>
+      <h1 class="cv-h1">AI NEVER THINKS:<br><span class="vio-block">50,000 SCORE WORDS</span></h1>
+      <p class="cv-sub">Tokens, attention spotlight &amp; temperature dial live</p>
+
+      <div class="cv-preview">
+        <img id="coverImg" src="../raw_capture/seq/f_00302.jpg" alt="Live AI attention and temperature probabilities">
+        <span class="cv-badge l">99.75% → 24.35%</span>
+        <span class="cv-badge r">50,000+ TOKENS</span>
+      </div>
+
+      <div class="cv-foot">
+        <span class="cv-handle">@thelinux.dev</span>
+        <span class="cv-pill">COMMENT "AI" ↓</span>
+      </div>
+    </div>
+  </section>
+
+  <div id="capWrap"><div id="captions"></div></div>
+</div>
+
+<script src="timeline.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

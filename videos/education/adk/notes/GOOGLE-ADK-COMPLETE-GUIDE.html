@@ -1,0 +1,715 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>The Complete Guide to Google ADK</title>
+<style>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#f1f5f9;color:#1e293b;font-family:"Segoe UI",system-ui,-apple-system,Arial,sans-serif;font-size:18px;line-height:1.75}
+.wrap{max-width:900px;margin:0 auto;padding:0 22px 70px}
+header.top{background:linear-gradient(135deg,#334155,#1d4ed8 60%,#0f766e);color:#fff;border-radius:0 0 24px 24px;padding:44px 40px 36px;margin:0 -22px 26px;box-shadow:0 10px 30px rgba(15,23,42,.25)}
+header.top .kicker{font-size:13px;letter-spacing:2px;text-transform:uppercase;color:#bfdbfe;margin:0 0 8px;font-weight:700}
+header.top h1{font-size:36px;line-height:1.2;margin:0 0 12px}
+header.top p{font-size:18px;color:#dbeafe;margin:0;max-width:640px}
+.pills{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.pill{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);color:#fff;font-size:13.5px;padding:5px 12px;border-radius:999px}
+.summary{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:0 0 26px}
+.summary .card{background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:16px 18px;box-shadow:0 4px 14px rgba(15,23,42,.05)}
+.summary .card h3{margin:0 0 6px;font-size:16px;color:#1d4ed8}
+.summary .card p{margin:0;font-size:15.5px;color:#334155;line-height:1.6}
+@media(max-width:720px){.summary{grid-template-columns:1fr}}
+.diagram{background:#fff;border:1px solid #e2e8f0;border-radius:18px;padding:20px 22px 16px;margin:0 0 24px;box-shadow:0 4px 16px rgba(15,23,42,.05)}
+.diagram h2{margin:0 0 4px;font-size:20px;color:#1e3a8a;border:0;padding:0}
+.diagram p.sub{margin:0 0 14px;font-size:15px;color:#64748b}
+.diagram svg{width:100%;height:auto;display:block}
+.contents{background:#fff;border:2px solid #bfdbfe;border-radius:18px;padding:22px 28px 16px;margin:0 0 24px;box-shadow:0 4px 18px rgba(15,23,42,.06)}
+.contents h2{font-size:19px;margin:0 0 10px;color:#1d4ed8}
+.contents ol{columns:2;column-gap:44px;margin:0;padding-left:26px;font-size:16px;line-height:1.7}
+.contents li{margin:2px 0;break-inside:avoid}
+.contents a{color:#1e40af;text-decoration:none;font-weight:600}
+.contents a:hover{text-decoration:underline;color:#0f766e}
+@media(max-width:640px){.contents ol{columns:1}}
+.controls{display:flex;gap:8px;margin:0 0 12px}
+.controls button{font:inherit;font-size:14.5px;font-weight:600;padding:6px 14px;border-radius:999px;border:1px solid #cbd5e1;background:#fff;color:#1e40af;cursor:pointer}
+.controls button:hover{border-color:#1d4ed8;background:#eff6ff}
+details.sec{background:#fff;border:1px solid #e2e8f0;border-radius:16px;margin:0 0 12px;box-shadow:0 3px 12px rgba(15,23,42,.05);scroll-margin-top:14px}
+details.sec[open]{border-color:#bfdbfe;box-shadow:0 6px 20px rgba(29,78,216,.10)}
+details.sec summary{display:flex;align-items:center;gap:12px;padding:14px 20px;cursor:pointer;list-style:none;font-weight:650;font-size:18px;color:#1e3a8a}
+details.sec summary::-webkit-details-marker{display:none}
+details.sec summary:hover{color:#1d4ed8}
+details.sec summary .num{flex:0 0 30px;height:30px;border-radius:9px;background:#eff6ff;color:#1d4ed8;display:grid;place-items:center;font-size:14.5px;font-weight:800}
+details.sec summary .stitle{flex:1;min-width:0}
+details.sec summary .chev{color:#94a3b8;font-size:15px;transition:transform .15s}
+details.sec[open] summary .chev{transform:rotate(180deg)}
+.sec-body{padding:0 22px 16px;border-top:1px solid #f1f5f9}
+.sec-body h3{font-size:19px;color:#0f766e;margin:20px 0 8px}
+.sec-body p,.sec-body li{color:#334155}
+.sec-body ul,.sec-body ol{padding-left:24px}
+.sec-body li{margin:4px 0}
+.sec-body a{color:#1d4ed8}
+.sec-body code{font-family:Consolas,monospace;font-size:.86em;background:#e0e7ff;color:#3730a3;padding:2px 7px;border-radius:6px}
+.sec-body pre{background:#0f172a;border-radius:12px;padding:18px;overflow-x:auto}
+.sec-body pre code{background:none;color:#e2e8f0;padding:0;font-size:14.5px;line-height:1.6}
+.sec-body table{border-collapse:collapse;width:100%;margin:16px 0;font-size:16px;display:block;overflow-x:auto}
+.sec-body th,.sec-body td{border:1px solid #cbd5e1;padding:9px 12px;text-align:left;vertical-align:top}
+.sec-body th{background:#1d4ed8;color:#fff}
+.sec-body tr:nth-child(even) td{background:#f1f5f9}
+.sec-body blockquote{margin:16px 0;padding:14px 18px;background:#ecfdf5;border-left:5px solid #0f766e;border-radius:0 12px 12px 0;color:#134e4a}
+.sec-body blockquote p{margin:0;color:#134e4a}
+.sec-body hr{display:none}
+.sec-body figure{background:#f8fafc;border:1px solid #e2e8f0;border-radius:14px;padding:14px;margin:18px 0}
+.sec-body figure img{width:100%;height:auto;display:block;border-radius:10px;border:1px solid #e2e8f0}
+.sec-body figcaption{font-size:15px;color:#475569;margin-top:10px;line-height:1.65}
+.sec-body figcaption b{color:#1e3a8a}
+footer{color:#64748b;font-size:14.5px;text-align:center;padding:10px 0 0}
+@media(max-width:640px){
+  body{font-size:17px}
+  header.top{padding:34px 24px 28px}
+  header.top h1{font-size:28px}
+  details.sec summary{font-size:16.5px;padding:12px 14px}
+  .sec-body{padding:0 14px 12px}
+}
+@media print{
+  body{background:#fff}
+  header.top{box-shadow:none;margin:0 0 20px;border-radius:0}
+  details.sec{break-inside:avoid}
+  details.sec summary .chev{display:none}
+}
+</style>
+</head>
+<body>
+<div class="wrap" id="top">
+  <header class="top">
+    <p class="kicker">Google ADK · Beginner-friendly guide</p>
+    <h1>The Complete Guide to Google ADK</h1>
+    <p>What ADK is, what it is for, and how to use it. Short version first, pictures next, and every detail one tap away.</p>
+    <div class="pills">
+      <span class="pill">22 topics</span>
+      <span class="pill">Version 2.17.1</span>
+      <span class="pill">Examples in this folder</span>
+    </div>
+  </header>
+
+  <section class="summary" aria-label="In short">
+    <div class="card">
+      <h3>What is ADK?</h3>
+      <p>Google's free Python toolkit for building <b>AI agents</b>: a model like Gemini plus tools it can call, memory, and your rules.</p>
+    </div>
+    <div class="card">
+      <h3>What is it for?</h3>
+      <p>When AI must <b>do</b> something reliably: look up orders, track money, approve refunds, plan trips, run multi-step teams.</p>
+    </div>
+    <div class="card">
+      <h3>The one rule</h3>
+      <p>The <b>model suggests</b>, ADK <b>orchestrates</b>, your code (<b>harness</b>) actually <b>enforces</b>.</p>
+    </div>
+  </section>
+
+  <section class="diagram">
+    <h2>How one chat turn flows</h2>
+    <p class="sub">Follow the numbers top to bottom. This is everything ADK does in one message.</p>
+    <svg viewBox="0 0 760 646" role="img" aria-label="Flow of one chat turn" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, system-ui, sans-serif"><defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker></defs><g><rect x="40" y="16" width="680" height="62" rx="12" fill="#ffffff" stroke="#e2e8f0"/><rect x="40" y="16" width="8" height="62" rx="4" fill="#1d4ed8"/><circle cx="80" cy="47.0" r="15" fill="#1d4ed8"/><text x="80" y="52.5" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">1</text><text x="110" y="43" font-size="17" font-weight="700" fill="#0f172a">You type a message</text><text x="110" y="64" font-size="14" fill="#64748b">e.g. "I spent 250 on food"</text></g><line x1="380.0" y1="78" x2="380.0" y2="104" stroke="#64748b" stroke-width="2" marker-end="url(#arr)"/><g><rect x="40" y="108" width="680" height="62" rx="12" fill="#ffffff" stroke="#e2e8f0"/><rect x="40" y="108" width="8" height="62" rx="4" fill="#0f766e"/><circle cx="80" cy="139.0" r="15" fill="#0f766e"/><text x="80" y="144.5" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">2</text><text x="110" y="135" font-size="17" font-weight="700" fill="#0f172a">Your harness receives it</text><text x="110" y="156" font-size="14" fill="#64748b">FastAPI server · UI · login</text></g><line x1="380.0" y1="170" x2="380.0" y2="196" stroke="#64748b" stroke-width="2" marker-end="url(#arr)"/><g><rect x="40" y="200" width="680" height="62" rx="12" fill="#ffffff" stroke="#e2e8f0"/><rect x="40" y="200" width="8" height="62" rx="4" fill="#6d28d9"/><circle cx="80" cy="231.0" r="15" fill="#6d28d9"/><text x="80" y="236.5" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">3</text><text x="110" y="227" font-size="17" font-weight="700" fill="#0f172a">ADK Runner sends it to Gemini</text><text x="110" y="248" font-size="14" fill="#64748b">message + history + instructions</text></g><line x1="380.0" y1="262" x2="380.0" y2="288" stroke="#64748b" stroke-width="2" marker-end="url(#arr)"/><g><rect x="40" y="292" width="680" height="62" rx="12" fill="#ffffff" stroke="#e2e8f0"/><rect x="40" y="292" width="8" height="62" rx="4" fill="#b45309"/><circle cx="80" cy="323.0" r="15" fill="#b45309"/><text x="80" y="328.5" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">4</text><text x="110" y="319" font-size="17" font-weight="700" fill="#0f172a">Gemini decides</text><text x="110" y="340" font-size="14" fill="#64748b">call a tool  …or just answer</text></g><line x1="380.0" y1="354" x2="380.0" y2="380" stroke="#64748b" stroke-width="2" marker-end="url(#arr)"/><g><rect x="40" y="384" width="680" height="62" rx="12" fill="#ffffff" stroke="#e2e8f0"/><rect x="40" y="384" width="8" height="62" rx="4" fill="#be123c"/><circle cx="80" cy="415.0" r="15" fill="#be123c"/><text x="80" y="420.5" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">5</text><text x="110" y="411" font-size="17" font-weight="700" fill="#0f172a">Guardrail checks the tool call</text><text x="110" y="432" font-size="14" fill="#64748b">allow  /  deny  (your rules)</text></g><line x1="380.0" y1="446" x2="380.0" y2="472" stroke="#64748b" stroke-width="2" marker-end="url(#arr)"/><g><rect x="40" y="476" width="680" height="62" rx="12" fill="#ffffff" stroke="#e2e8f0"/><rect x="40" y="476" width="8" height="62" rx="4" fill="#0f766e"/><circle cx="80" cy="507.0" r="15" fill="#0f766e"/><text x="80" y="512.5" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">6</text><text x="110" y="503" font-size="17" font-weight="700" fill="#0f172a">Your Python tool runs</text><text x="110" y="524" font-size="14" fill="#64748b">updates session state · calls your DB</text></g><line x1="380.0" y1="538" x2="380.0" y2="564" stroke="#64748b" stroke-width="2" marker-end="url(#arr)"/><g><rect x="40" y="568" width="680" height="62" rx="12" fill="#ffffff" stroke="#e2e8f0"/><rect x="40" y="568" width="8" height="62" rx="4" fill="#1d4ed8"/><circle cx="80" cy="599.0" r="15" fill="#1d4ed8"/><text x="80" y="604.5" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">7</text><text x="110" y="595" font-size="17" font-weight="700" fill="#0f172a">Gemini explains the result</text><text x="110" y="616" font-size="14" fill="#64748b">final answer back to you</text></g></svg>
+  </section>
+
+  <section class="diagram">
+    <h2>The pieces of an ADK app</h2>
+    <p class="sub">Three columns: what you build, what ADK gives you, and what does the thinking and acting.</p>
+    <svg viewBox="0 0 760 250" role="img" aria-label="The pieces of an ADK app" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, system-ui, sans-serif"><defs><marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker></defs><rect x="20" y="20" width="224" height="200" rx="14" fill="#fff" stroke="#e2e8f0"/><rect x="20" y="20" width="224" height="52" rx="14" fill="#1d4ed8"/><rect x="20" y="46" width="224" height="26" fill="#1d4ed8"/><text x="36" y="43" font-size="16" font-weight="700" fill="#fff">Your harness</text><text x="36" y="62" font-size="12.5" fill="#e0e7ff">You build this</text><circle cx="40" cy="94" r="3" fill="#1d4ed8"/><text x="50" y="98" font-size="14" fill="#334155">Website / chat UI</text><circle cx="40" cy="123" r="3" fill="#1d4ed8"/><text x="50" y="127" font-size="14" fill="#334155">API + login</text><circle cx="40" cy="152" r="3" fill="#1d4ed8"/><text x="50" y="156" font-size="14" fill="#334155">Database</text><circle cx="40" cy="181" r="3" fill="#1d4ed8"/><text x="50" y="185" font-size="14" fill="#334155">Audit log</text><line x1="250" y1="120" x2="280" y2="120" stroke="#64748b" stroke-width="2" marker-end="url(#arr2)"/><rect x="288" y="20" width="224" height="200" rx="14" fill="#fff" stroke="#e2e8f0"/><rect x="288" y="20" width="224" height="52" rx="14" fill="#0f766e"/><rect x="288" y="46" width="224" height="26" fill="#0f766e"/><text x="304" y="43" font-size="16" font-weight="700" fill="#fff">ADK framework</text><text x="304" y="62" font-size="12.5" fill="#e0e7ff">Google provides</text><circle cx="308" cy="94" r="3" fill="#0f766e"/><text x="318" y="98" font-size="14" fill="#334155">Runner (the engine)</text><circle cx="308" cy="123" r="3" fill="#0f766e"/><text x="318" y="127" font-size="14" fill="#334155">Agents + workflow</text><circle cx="308" cy="152" r="3" fill="#0f766e"/><text x="318" y="156" font-size="14" fill="#334155">Session service</text><circle cx="308" cy="181" r="3" fill="#0f766e"/><text x="318" y="185" font-size="14" fill="#334155">Callbacks</text><line x1="518" y1="120" x2="548" y2="120" stroke="#64748b" stroke-width="2" marker-end="url(#arr2)"/><rect x="556" y="20" width="224" height="200" rx="14" fill="#fff" stroke="#e2e8f0"/><rect x="556" y="20" width="224" height="52" rx="14" fill="#6d28d9"/><rect x="556" y="46" width="224" height="26" fill="#6d28d9"/><text x="572" y="43" font-size="16" font-weight="700" fill="#fff">Model &amp; tools</text><text x="572" y="62" font-size="12.5" fill="#e0e7ff">The hands and brain</text><circle cx="576" cy="94" r="3" fill="#6d28d9"/><text x="586" y="98" font-size="14" fill="#334155">Gemini (decides)</text><circle cx="576" cy="123" r="3" fill="#6d28d9"/><text x="586" y="127" font-size="14" fill="#334155">Your Python tools</text><circle cx="576" cy="152" r="3" fill="#6d28d9"/><text x="586" y="156" font-size="14" fill="#334155">Your DB / APIs</text><circle cx="576" cy="181" r="3" fill="#6d28d9"/><text x="586" y="185" font-size="14" fill="#334155">Search · MCP</text></svg>
+  </section>
+
+  <nav class="contents" aria-label="Contents">
+    <h2>Contents</h2>
+    <ol>
+<li><a href="#1-what-is-adk-really">What is ADK, really?</a></li>
+<li><a href="#2-what-is-it-for-and-what-is-it-not-for">What is it for — and what is it NOT for?</a></li>
+<li><a href="#3-the-mental-model-7-words">The mental model (7 words)</a></li>
+<li><a href="#4-architecture-who-does-what">Architecture: who does what</a></li>
+<li><a href="#5-installation-setup">Installation &amp; setup</a></li>
+<li><a href="#6-quickstart-your-first-agent-3-ways-to-run-it">Quickstart: your first agent (3 ways to run it)</a></li>
+<li><a href="#7-the-llmagent-field-by-field">The LlmAgent, field by field</a></li>
+<li><a href="#8-tools-giving-the-agent-hands">Tools — giving the agent hands</a></li>
+<li><a href="#9-built-in-tools-toolkits">Built-in tools &amp; toolkits</a></li>
+<li><a href="#10-state-sessions-memory">State, sessions &amp; memory</a></li>
+<li><a href="#11-callbacks-guardrails-your-rules-enforced">Callbacks &amp; guardrails — your rules, enforced</a></li>
+<li><a href="#12-workflow-agents-sequential-parallel-loop">Workflow agents: Sequential, Parallel, Loop</a></li>
+<li><a href="#13-multi-agent-systems-transfers">Multi-agent systems &amp; transfers</a></li>
+<li><a href="#14-structured-output">Structured output</a></li>
+<li><a href="#15-the-runner-the-event-stream">The Runner &amp; the event stream</a></li>
+<li><a href="#16-building-your-harness-fastapi-websiteapi">Building your harness (FastAPI website/API)</a></li>
+<li><a href="#17-evaluation-testing-deployment">Evaluation, testing &amp; deployment</a></li>
+<li><a href="#18-applications-catalogue">Applications catalogue</a></li>
+<li><a href="#19-best-practices-security-cost-quota">Best practices, security, cost &amp; quota</a></li>
+<li><a href="#20-troubleshooting">Troubleshooting</a></li>
+<li><a href="#21-faq">FAQ</a></li>
+<li><a href="#22-learning-path-using-this-folder">Learning path using this folder</a></li>
+    </ol>
+  </nav>
+
+  <div class="controls">
+    <button id="openAll" type="button">Expand all</button>
+    <button id="closeAll" type="button">Collapse all</button>
+  </div>
+
+  <h1 id="the-complete-guide-to-google-adk">The Complete Guide to Google ADK</h1>
+<p><strong>ADK = Agent Development Kit</strong> — Google's free, open-source framework (Python-first)
+for building AI agents that don't just chat, but <em>act</em>: call your functions, remember
+state, follow your rules, and hand work to other agents.</p>
+<ul>
+<li>Version covered: <strong>ADK 2.17.1</strong> (the version installed in <code>C:/Users/dhiva/adk-demo/.venv</code>)</li>
+<li>Docs: https://google.github.io/adk-docs/</li>
+<li>This folder: lessons (<code>lessons/</code>), runnable examples (<code>examples/</code>), diagrams (<code>diagrams/</code>), cheatsheets (<code>cheatsheets/</code>)</li>
+</ul>
+<hr />
+<hr />
+
+
+  <details class="sec" id="1-what-is-adk-really"><summary><span class="num">1</span><span class="stitle">What is ADK, really?</span><span class="chev" aria-hidden="true">▾</span></summary><div class="sec-body">
+<p>A plain chatbot (Gemini alone in a chat window) can only <strong>talk</strong>. It cannot look up
+your order, add up your expenses reliably, remember anything you don't retype, or
+follow a hard policy like "never refund above Rs. 2000 without approval".</p>
+<p>An <strong>agent</strong> fixes that: a model wrapped in (a) instructions, (b) tools — real Python
+functions it may call, (c) memory of the conversation, and (d) callbacks — your code
+that checks every step.</p>
+<p><strong>ADK is the toolkit that wires all of that together.</strong> You describe the agent in a
+short Python file; ADK runs the loop:</p>
+<pre><code>user message
+  → Runner sends history + instructions to the model
+    → model replies with TEXT, or a TOOL CALL (e.g. add_expense(amount=250))
+      → your callback checks policy → your Python function runs, updates state
+        → result goes back to the model → model writes the final answer
+</code></pre>
+<p>Without ADK you would write that loop, retry logic, session handling and tool-schema
+generation yourself. With ADK it's a few lines — see <code>examples/hello_agent/agent.py</code>.</p>
+<p>ADK is <strong>model-agnostic in design</strong> (Gemini is the first-class, zero-config path;
+other providers plug in via model objects/LiteLLM-style adapters), <strong>open source</strong>,
+and ships developer tooling: a browser dev UI (<code>adk web</code>), a terminal runner
+(<code>adk run</code>), evaluation (<code>adk eval</code>/<code>adk test</code>) and deployment (<code>adk deploy</code>).</p>
+</div></details>
+<details class="sec" id="2-what-is-it-for-and-what-is-it-not-for"><summary><span class="num">2</span><span class="stitle">What is it for — and what is it NOT for?</span><span class="chev" aria-hidden="true">▾</span></summary><div class="sec-body">
+<p><strong>Use ADK when your AI must DO something reliably:</strong>
+- Look up / create / update records (orders, tickets, bookings, expenses)
+- Follow business rules that must never be broken (approval thresholds, confirmations)
+- Remember structured data across a conversation (cart, itinerary, flashcard deck)
+- Run a multi-step process (research → write → review)
+- Work as a team of specialists (coordinator + researcher + writer)</p>
+<p><strong>Do NOT use an agent (just call the model/API directly) when:</strong>
+- It's a one-shot text task: summarise this, translate that, classify this email.
+  No tools, no memory, no rules → ADK adds nothing.
+- The steps are fully fixed and must be 100% deterministic → write plain code;
+  let a <em>small</em> agent (or none) handle only the language parts.
+- Latency/cost must be minimal and the model adds no value beyond a regex/rule.</p>
+<p>Rule of thumb: <strong>if correctness must live in your code, you need tools + state +
+callbacks — that is exactly the ADK shape.</strong></p>
+</div></details>
+<details class="sec" id="3-the-mental-model-7-words"><summary><span class="num">3</span><span class="stitle">The mental model (7 words)</span><span class="chev" aria-hidden="true">▾</span></summary><div class="sec-body">
+<table>
+<thead>
+<tr>
+<th>Word</th>
+<th>One-line meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Model</strong></td>
+<td>The brain (e.g. <code>gemini-2.5-flash</code>). Decides what to say/call. No hands.</td>
+</tr>
+<tr>
+<td><strong>Agent</strong></td>
+<td>Model + instruction + tools + callbacks. One job.</td>
+</tr>
+<tr>
+<td><strong>Tool</strong></td>
+<td>A Python function the model may call. ADK builds its schema from name + type hints + docstring.</td>
+</tr>
+<tr>
+<td><strong>Session / State</strong></td>
+<td>Memory of one conversation (<code>tool_context.state</code>). Your source of truth.</td>
+</tr>
+<tr>
+<td><strong>Runner</strong></td>
+<td>The engine executing the loop and streaming events.</td>
+</tr>
+<tr>
+<td><strong>Callback</strong></td>
+<td>Your hook before/after model/tool/agent steps. Can block.</td>
+</tr>
+<tr>
+<td><strong>Harness</strong></td>
+<td>Your product around the agent: UI/API, auth, DB, deployment. ADK doesn't provide this — you build it.</td>
+</tr>
+</tbody>
+</table>
+<figure><img alt="Who does what in an ADK app" src="images/1-architecture-who-does-what.png" /><figcaption>Figure 1 — Who does what (the 7 words, as a picture). Read it left to right:
+browser → FastAPI harness → ADK Runner → model (Gemini) suggests a tool →
+guardrail checks → Python tool runs and updates state → result back to the
+model → reply. Look for the guardrail box between the model and the tools.
+Interactive version: <code>diagrams/adk-architecture.html</code>.</figcaption></figure>
+<p>The sentence to memorise: <strong>the model suggests, ADK orchestrates, your harness enforces.</strong></p>
+</div></details>
+<details class="sec" id="4-architecture-who-does-what"><summary><span class="num">4</span><span class="stitle">Architecture: who does what</span><span class="chev" aria-hidden="true">▾</span></summary><div class="sec-body">
+<pre><code>┌─────────────── YOUR HARNESS (you build this) ───────────────┐
+│  Browser UI / WhatsApp / Slack / API clients                 │
+│  FastAPI server (web.py) · auth · rate limits · audit log    │
+└──────────────────────────┬───────────────────────────────────┘
+                           │  messages in / events out
+┌──────────────────────────▼───────────────────────────────────┐
+│  ADK: Runner ── SessionService (state) ── workflow agents    │
+│       LlmAgent ── before_tool_callback (guardrail)            │
+│            │              │                                   │
+│            ▼              ▼                                   │
+│       Model (Gemini)   Your Python tools ── your DB/APIs      │
+└───────────────────────────────────────────────────────────────┘
+</code></pre>
+<p>Open <code>diagrams/adk-architecture.html</code> for the interactive version and
+<code>diagrams/adk-sequence.html</code> for one full turn, message by message.</p>
+</div></details>
+<details class="sec" id="5-installation-setup"><summary><span class="num">5</span><span class="stitle">Installation &amp; setup</span><span class="chev" aria-hidden="true">▾</span></summary><div class="sec-body">
+<pre><code class="language-powershell"># Option A: use the environment already installed for this folder's project
+C:/Users/dhiva/adk-demo/.venv/Scripts/Activate.ps1
+
+# Option B: fresh project anywhere
+mkdir my_agent_project &amp;&amp; cd my_agent_project
+python -m venv .venv
+./.venv/Scripts/Activate.ps1
+pip install google-adk python-dotenv
+</code></pre>
+<p>Every agent needs an API key. Get one at https://aistudio.google.com/app/apikey and
+put it in a <code>.env</code> <strong>in the agent's folder</strong> (never commit this file):</p>
+<pre><code>GOOGLE_API_KEY=your_key_here
+GEMINI_MODEL=gemini-2.5-flash        # optional if your code reads it
+</code></pre>
+<p>Verify: <code>adk --version</code> → <code>2.17.1</code> here. If PowerShell blocks <code>Activate.ps1</code>/<code>npx.ps1</code>,
+use the full <code>.venv/Scripts/python.exe</code> / <code>adk.exe</code> paths, or <code>npx.cmd</code>.</p>
+</div></details>
+<details class="sec" id="6-quickstart-your-first-agent-3-ways-to-run-it"><summary><span class="num">6</span><span class="stitle">Quickstart: your first agent (3 ways to run it)</span><span class="chev" aria-hidden="true">▾</span></summary><div class="sec-body">
+<p>The smallest agent (<code>examples/hello_agent/agent.py</code>):</p>
+<pre><code class="language-python">from google.adk.agents import LlmAgent
+
+root_agent = LlmAgent(
+    name=&quot;hello_agent&quot;,
+    model=&quot;gemini-2.5-flash&quot;,
+    description=&quot;A friendly tutor for Google ADK.&quot;,
+    instruction=&quot;You are a friendly tutor. Explain simply, with one short example.&quot;,
+)
+</code></pre>
+<p>An agent folder needs <code>agent.py</code> defining <strong><code>root_agent</code></strong> and an <code>__init__.py</code>.</p>
+<p><strong>Way 1 — ADK dev UI (best while learning):</strong></p>
+<pre><code class="language-powershell">cd examples/hello_agent
+adk web .     # browser UI with chat + agent graph; LOCAL ONLY — it has no auth
+</code></pre>
+<p><strong>Way 2 — terminal chat:</strong></p>
+<pre><code class="language-powershell">adk run .
+</code></pre>
+<p><strong>Way 3 — your own Python (what real apps do):</strong></p>
+<pre><code class="language-python">import asyncio
+from google.adk.runners import Runner
+from google.adk.sessions import InMemorySessionService
+from google.genai import types
+
+async def main():
+    sessions = InMemorySessionService()
+    await sessions.create_session(app_name=&quot;demo&quot;, user_id=&quot;learner&quot;, session_id=&quot;s1&quot;)
+    runner = Runner(agent=root_agent, app_name=&quot;demo&quot;, session_service=sessions)
+    msg = types.Content(role=&quot;user&quot;, parts=[types.Part(text=&quot;Explain ADK in 2 sentences&quot;)])
+    async for event in runner.run_async(user_id=&quot;learner&quot;, session_id=&quot;s1&quot;, new_message=msg):
+        for part in event.content.parts or []:
+            if part.text and event.content.role == &quot;model&quot;:
+                print(part.text)
+
+asyncio.run(main())
+</code></pre>
+</div></details>
+<details class="sec" id="7-the-llmagent-field-by-field"><summary><span class="num">7</span><span class="stitle">The LlmAgent, field by field</span><span class="chev" aria-hidden="true">▾</span></summary><div class="sec-body">
+<p>Verified from the installed 2.17.1 (<code>LlmAgent.model_fields</code>):</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Purpose</th>
+<th>Beginner tip</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>name</code></td>
+<td>Unique ID of the agent</td>
+<td>Required-ish; teammates refer to it</td>
+</tr>
+<tr>
+<td><code>model</code></td>
+<td>Brain: string (<code>"gemini-2.5-flash"</code>) or model object</td>
+<td>Start with gemini-2.5-flash</td>
+</tr>
+<tr>
+<td><code>description</code></td>
+<td>One-line job summary</td>
+<td>Other agents read this to route work — write it like a job ad</td>
+</tr>
+<tr>
+<td><code>instruction</code></td>
+<td>System prompt</td>
+<td>Advice to the model, <strong>not</strong> enforcement</td>
+</tr>
+<tr>
+<td><code>tools</code></td>
+<td>List of functions / toolsets the agent may call</td>
+<td>§8</td>
+</tr>
+<tr>
+<td><code>sub_agents</code></td>
+<td>Specialists under this lead</td>
+<td>Enables <code>transfer_to_agent</code> (§13)</td>
+</tr>
+<tr>
+<td><code>output_key</code></td>
+<td>Save final answer into <code>state[output_key]</code></td>
+<td>Handy in workflow pipelines (§14)</td>
+</tr>
+<tr>
+<td><code>output_schema</code></td>
+<td>Force structured (JSON/Pydantic) reply</td>
+<td>§14</td>
+</tr>
+<tr>
+<td><code>before_tool_callback</code> / <code>after_tool_callback</code> / <code>on_tool_error_callback</code></td>
+<td>Guardrails &amp; logging around tools</td>
+<td>§11</td>
+</tr>
+<tr>
+<td><code>before_model_callback</code> / <code>after_model_callback</code> / <code>on_model_error_callback</code></td>
+<td>Intercept model calls/errors</td>
+<td>Logging, fallback models</td>
+</tr>
+<tr>
+<td><code>before_agent_callback</code> / <code>after_agent_callback</code></td>
+<td>Around the whole agent run</td>
+<td>Setup/cleanup, metrics</td>
+</tr>
+<tr>
+<td><code>disallow_transfer_to_parent/peers</code></td>
+<td>Restrict handoffs</td>
+<td>One-way routing when needed</td>
+</tr>
+<tr>
+<td><code>generate_content_config</code>, <code>planner</code>, <code>code_executor</code>, <code>mode</code>, <code>include_contents</code></td>
+<td>Advanced generation/planning/code-execution behaviour</td>
+<td>Learn later; defaults are fine</td>
+</tr>
+</tbody>
+</table>
+</div></details>
+<details class="sec" id="8-tools-giving-the-agent-hands"><summary><span class="num">8</span><span class="stitle">Tools — giving the agent hands</span><span class="chev" aria-hidden="true">▾</span></summary><div class="sec-body">
+<p>A tool is an ordinary Python function. ADK turns it into a callable schema using:</p>
+<ol>
+<li><strong>function name</strong> → tool name</li>
+<li><strong>type hints</strong> → argument types the model must supply</li>
+<li><strong>docstring</strong> → description the model reads to decide <em>when</em> to call it</li>
+</ol>
+<pre><code class="language-python">def add_expense(amount: float, category: str, note: str, tool_context: ToolContext) -&gt; dict:
+    &quot;&quot;&quot;Add an expense to this session. Args: amount (rupees), category, note.&quot;&quot;&quot;
+    expenses = list(tool_context.state.get(&quot;expenses&quot;, []))
+    expenses.append({&quot;amount&quot;: amount, &quot;category&quot;: category, &quot;note&quot;: note})
+    tool_context.state[&quot;expenses&quot;] = expenses
+    return {&quot;ok&quot;: True, &quot;count&quot;: len(expenses)}
+</code></pre>
+<p>Rules: <strong>always return a dict</strong> (it becomes the tool result the model sees); one job
+per tool; write the docstring <em>for the model</em>; validate inputs inside the tool
+(amount &gt; 0, order exists…) and return <code>{"error": "..."}</code> instead of raising —
+the model can then explain and recover.</p>
+</div></details>
+<details class="sec" id="9-built-in-tools-toolkits"><summary><span class="num">9</span><span class="stitle">Built-in tools &amp; toolkits</span><span class="chev" aria-hidden="true">▾</span></summary><div class="sec-body">
+<p>Beyond your functions, ADK 2.17.1 ships (selected, verified in <code>google.adk.tools</code>):</p>
+<ul>
+<li><code>google_search</code>, <code>url_context</code>, <code>google_maps_grounding</code> — search/web/maps grounding tools</li>
+<li><code>MCPToolset</code> / <code>RemoteMcpServer</code> — connect to <strong>MCP</strong> servers (Model Context Protocol:
+  standard way to expose external tools/data; ADK can consume them as tools)</li>
+<li><code>AgentTool</code> — use one agent <em>as a tool</em> of another (instead of a transfer handoff)</li>
+<li><code>exit_loop</code> — for LoopAgent (§12)</li>
+<li>Enterprise search toolsets (<code>VertexAiSearchTool</code>, <code>DiscoveryEngineSearchTool</code>, APIHub)</li>
+</ul>
+<p>Start with plain Python functions; reach for these when you need web search or an
+existing MCP/tool catalogue.</p>
+</div></details>
+<details class="sec" id="10-state-sessions-memory"><summary><span class="num">10</span><span class="stitle">State, sessions &amp; memory</span><span class="chev" aria-hidden="true">▾</span></summary><div class="sec-body">
+<ul>
+<li>A <strong>session</strong> = one conversation: <code>(app_name, user_id, session_id)</code>.</li>
+<li><strong>State</strong> = a dict on the session, written via <code>tool_context.state[...]</code>.
+  It persists across turns in that session. <strong>This is your source of truth</strong> —
+  never trust numbers paraphrased by the model.</li>
+<li><strong>Session services</strong> (verified): <code>InMemorySessionService</code> (RAM; perfect for demos,
+  forgets on exit), <code>DatabaseSessionService</code> (SQL-backed; use in real apps),
+  <code>VertexAiSessionService</code> (Google Cloud). Swap the service, keep the same API.</li>
+<li>Related (advanced): ADK also has dedicated <strong>memory</strong> services (long-term recall
+  across sessions) and <strong>artifact</strong> services (files per session) — introduce them
+  only when in-memory state is no longer enough.</li>
+</ul>
+</div></details>
+<details class="sec" id="11-callbacks-guardrails-your-rules-enforced"><summary><span class="num">11</span><span class="stitle">Callbacks &amp; guardrails — your rules, enforced</span><span class="chev" aria-hidden="true">▾</span></summary><div class="sec-body">
+<pre><code class="language-python">def policy_gate(tool, args, tool_context):
+    if tool.name == &quot;clear_all_expenses&quot; and &quot;DELETE ALL&quot; not in user_text(tool_context):
+        return {&quot;error&quot;: &quot;Policy denied: type DELETE ALL to confirm.&quot;}
+    return None
+</code></pre>
+<ul>
+<li>Return <strong><code>None</code></strong> → allow. Return a <strong>dict</strong> → skip the tool; model receives it.</li>
+<li><strong>Golden rule:</strong> verify with data the model does <em>not</em> control — the user's actual
+  message (<code>tool_context.user_content</code>), a DB record, an amount threshold.
+  Never check a boolean the model fills in (it will just set it true).</li>
+<li>Log every call (allowed <em>and</em> denied) → your audit trail.</li>
+<li>Full callback family: <code>before/after_agent</code>, <code>before/after_model</code>,
+  <code>on_model_error</code>, <code>before/after_tool</code>, <code>on_tool_error</code> (§7).</li>
+</ul>
+</div></details>
+<details class="sec" id="12-workflow-agents-sequential-parallel-loop"><summary><span class="num">12</span><span class="stitle">Workflow agents: Sequential, Parallel, Loop</span><span class="chev" aria-hidden="true">▾</span></summary><div class="sec-body">
+<p>For fixed processes (no model decision needed about <em>what happens next</em>), compose
+agents deterministically — all verified in 2.17.1:</p>
+<pre><code class="language-python">from google.adk.agents import SequentialAgent, ParallelAgent, LoopAgent
+
+pipeline = SequentialAgent(name=&quot;pipeline&quot;, sub_agents=[researcher, writer, reviewer])
+fan_out  = ParallelAgent(name=&quot;fan&quot;, sub_agents=[agent_a, agent_b])   # run concurrently
+refiner  = LoopAgent(name=&quot;refine&quot;, sub_agents=[drafter, critic], max_iterations=3)
+</code></pre>
+<ul>
+<li><strong>SequentialAgent</strong> — A then B then C; pass data via state (<code>output_key</code>).</li>
+<li><strong>ParallelAgent</strong> — A and B at once (e.g. research 3 topics simultaneously).</li>
+<li><strong>LoopAgent</strong> — repeat until a tool like <code>exit_loop</code> fires or <code>max_iterations</code>.</li>
+<li>The lead still needs its own <code>root_agent</code> wrapper if exposed to <code>adk web/run</code>.</li>
+</ul>
+</div></details>
+<details class="sec" id="13-multi-agent-systems-transfers"><summary><span class="num">13</span><span class="stitle">Multi-agent systems &amp; transfers</span><span class="chev" aria-hidden="true">▾</span></summary><div class="sec-body">
+<p>Two patterns:</p>
+<ol>
+<li><strong>Transfer (handoff):</strong> lead has <code>sub_agents=[...]</code> → ADK auto-gives it a
+   <code>transfer_to_agent(agent_name=...)</code> tool. The chosen specialist <em>becomes</em> the
+   speaker for that turn and usually transfers back. Routing is driven by each
+   specialist's <code>description</code>. All agents share one session/state.
+   → See <code>examples/multi_agent</code> (lead → researcher → copywriter) and demo App 5.</li>
+<li><strong>Agent-as-tool:</strong> wrap an agent with <code>AgentTool</code> so the lead calls it like a
+   function and keeps control. Use when the lead should stay in charge.</li>
+</ol>
+<p>Use teams when jobs are genuinely different or one tool list gets long/confusing;
+otherwise one agent + tools is simpler, cheaper and easier to debug.</p>
+</div></details>
+<details class="sec" id="14-structured-output"><summary><span class="num">14</span><span class="stitle">Structured output</span><span class="chev" aria-hidden="true">▾</span></summary><div class="sec-body">
+<p>When code (not a human) consumes the reply, force a schema:</p>
+<pre><code class="language-python">root_agent = LlmAgent(
+    ...,
+    output_schema=ExpenseReport,   # a Pydantic model → reply is validated JSON
+    output_key=&quot;last_report&quot;,      # also stored into state
+)
+</code></pre>
+<p>Caveat (ADK rule): structured output works best on agents <strong>without</strong> function
+tools; for tool-using agents, prefer reading the tool results/state directly —
+here the tools already return clean dicts.</p>
+</div></details>
+<details class="sec" id="15-the-runner-the-event-stream"><summary><span class="num">15</span><span class="stitle">The Runner &amp; the event stream</span><span class="chev" aria-hidden="true">▾</span></summary><div class="sec-body">
+<p><code>runner.run_async(...)</code> is an async stream of <strong>events</strong> — typically many per turn:</p>
+<ul>
+<li><code>part.function_call</code> — model chose a tool (<code>name</code>, <code>args</code>, <code>event.author</code> = which agent)</li>
+<li><code>part.function_response</code> — tool result (<code>name</code>, <code>response</code>) — or your guardrail's error dict</li>
+<li><code>part.text</code> with <code>content.role == "model"</code> — words for the user (may arrive in chunks)</li>
+</ul>
+<p>Your harness consumes this stream to show live traces, progress and handoffs —
+exactly what the demo UI at http://127.0.0.1:8017 does. Handle provider errors
+(429 quota / 503 overload) here and convert them to friendly messages.</p>
+<figure><img alt="One chat turn as a sequence of events" src="images/2-one-chat-turn-sequence.png" /><figcaption>Figure 2 — One turn, step by step (what the event stream really is). Turn 1:
+an expense is added — model calls a tool, tool answers, then the model replies.
+Turn 2: a delete request is stopped by the guardrail before the tool runs.
+Interactive version: <code>diagrams/adk-sequence.html</code>.</figcaption></figure>
+</div></details>
+<details class="sec" id="16-building-your-harness-fastapi-websiteapi"><summary><span class="num">16</span><span class="stitle">Building your harness (FastAPI website/API)</span><span class="chev" aria-hidden="true">▾</span></summary><div class="sec-body">
+<p>ADK gives you agent+runner+session. Your harness adds transport, identity,
+storage, limits and deployment. Minimal FastAPI shape (pattern from <code>adk-demo/web.py</code>):</p>
+<pre><code class="language-python">from fastapi import FastAPI
+from google.adk.runners import Runner
+from google.adk.sessions import InMemorySessionService
+
+sessions = InMemorySessionService()
+runner = Runner(agent=root_agent, app_name=&quot;my_app&quot;, session_service=sessions)
+app = FastAPI()
+
+@app.post(&quot;/api/chat&quot;)
+async def chat(session_id: str, message: str):
+    msg = types.Content(role=&quot;user&quot;, parts=[types.Part(text=message)])
+    trace, reply = [], &quot;&quot;
+    async for event in runner.run_async(user_id=&quot;u1&quot;, session_id=session_id, new_message=msg):
+        ...  # collect function_call / function_response / text into trace + reply
+    return {&quot;reply&quot;: reply, &quot;trace&quot;: trace}
+</code></pre>
+<p>Production upgrades: real login → <code>user_id</code>; <code>DatabaseSessionService</code>;
+per-user permission checks inside tools; rate/cost caps; audit logging;
+graceful 429/503 handling; containerised deployment.</p>
+</div></details>
+<details class="sec" id="17-evaluation-testing-deployment"><summary><span class="num">17</span><span class="stitle">Evaluation, testing &amp; deployment</span><span class="chev" aria-hidden="true">▾</span></summary><div class="sec-body">
+<ul>
+<li><code>adk web .</code> — dev UI + agent graph (never expose publicly; no auth).</li>
+<li><code>adk run .</code> — terminal chat.</li>
+<li><code>adk eval ...</code> / <code>adk test ...</code> — check the agent against saved example
+  conversations / pytest suites before shipping prompt or tool changes.</li>
+<li><code>adk deploy ...</code> — deploy to Google hosted environments (Cloud Run / Agent Engine);
+  or containerise your own FastAPI harness anywhere.</li>
+<li><code>adk create ...</code> — scaffold a new agent/app folder.</li>
+</ul>
+</div></details>
+<details class="sec" id="18-applications-catalogue"><summary><span class="num">18</span><span class="stitle">Applications catalogue</span><span class="chev" aria-hidden="true">▾</span></summary><div class="sec-body">
+<p>Live in this folder's showcase (<code>C:/Users/dhiva/adk-demo</code>, http://127.0.0.1:8017):</p>
+<table>
+<thead>
+<tr>
+<th>App</th>
+<th>Pattern taught</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Expense Tracker</td>
+<td>Tools + state + confirm-before-delete guardrail</td>
+</tr>
+<tr>
+<td>Study Coach</td>
+<td>Create data (flashcards) → use it (quiz + scoring)</td>
+</tr>
+<tr>
+<td>Travel Planner</td>
+<td>Structured plan + running budget totals</td>
+</tr>
+<tr>
+<td>Support Desk</td>
+<td>Business tools + amount-based refund policy</td>
+</tr>
+<tr>
+<td>Content Studio</td>
+<td>Multi-agent team with shared state</td>
+</tr>
+</tbody>
+</table>
+<figure><img alt="Five applications in one studio" src="images/3-app-studio-home.png" /><figcaption>Figure 3 — The five demo applications in one studio: one harness, five agents;
+the tabs switch between them.</figcaption></figure>
+<figure><img alt="Support Desk live demo with guardrail" src="images/4-support-desk-live-demo.png" /><figcaption>Figure 4 — Support Desk, live. Left: the conversation (a Rs. 2,500 refund was
+denied, then allowed after supervisor approval). Top-right: the Live Trace of
+every tool call. Bottom-right: session state with the recorded tickets and
+refunds. If the model's words and the state disagree, trust the state.</figcaption></figure>
+<p>Same shape, other domains: customer-support triage, IT helpdesk, leave/expense
+approvals, tutoring, trip/event planning, research→report pipelines, chat-based
+data entry, sales follow-up drafting, ops alert triage, internal search assistants.</p>
+</div></details>
+<details class="sec" id="19-best-practices-security-cost-quota"><summary><span class="num">19</span><span class="stitle">Best practices, security, cost &amp; quota</span><span class="chev" aria-hidden="true">▾</span></summary><div class="sec-body">
+<ul>
+<li><strong>State is truth; prose is not.</strong> Tools compute, model explains.</li>
+<li><strong>Guardrails in callbacks</strong>, verified with model-proof data (§11).</li>
+<li><strong>Least-privilege tools:</strong> give each agent only the tools its job needs.</li>
+<li><strong>Validate in tools</strong>; return <code>{"error": ...}</code> dicts, don't crash the turn.</li>
+<li><strong>Audit everything:</strong> who called what, args, allowed/denied.</li>
+<li><strong>Secrets:</strong> <code>.env</code> only, git-ignored; rotate any key ever pasted in chat.</li>
+<li><strong>Quota reality:</strong> Gemini free tier ≈ 15 requests/min/model, and one tool-using
+  turn can spend 2–4. Expect occasional 429/503s; retry/backoff politely.</li>
+<li><strong>Cost discipline:</strong> short instructions, small tool lists, right-size the model
+  (<code>gemini-2.5-flash</code> class for demos), avoid needless multi-agent fan-out.</li>
+<li><strong>Prompt hygiene:</strong> instructions guide behaviour; they are not a security boundary.</li>
+</ul>
+</div></details>
+<details class="sec" id="20-troubleshooting"><summary><span class="num">20</span><span class="stitle">Troubleshooting</span><span class="chev" aria-hidden="true">▾</span></summary><div class="sec-body">
+<table>
+<thead>
+<tr>
+<th>Symptom</th>
+<th>Cause</th>
+<th>Fix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>429 RESOURCE_EXHAUSTED</code></td>
+<td>Free-tier minute quota</td>
+<td>Wait 15–60 s; slow scripts; fewer turns/min</td>
+</tr>
+<tr>
+<td><code>503 UNAVAILABLE</code></td>
+<td>Model overloaded</td>
+<td>Wait &amp; retry</td>
+</tr>
+<tr>
+<td>Wrong-model / 404 errors</td>
+<td>Bad <code>model=</code> string</td>
+<td>Use a model your key can call, e.g. <code>gemini-2.5-flash</code></td>
+</tr>
+<tr>
+<td><code>ModuleNotFoundError: google.adk</code></td>
+<td>Wrong env/interpreter</td>
+<td>Activate venv or use its full <code>python.exe</code>/<code>adk.exe</code> path</td>
+</tr>
+<tr>
+<td>Agent talks, tools never called</td>
+<td>Vague instruction/docstrings</td>
+<td>"Always use X tool for Y"; sharpen docstrings</td>
+</tr>
+<tr>
+<td>Reply numbers ≠ state</td>
+<td>Model paraphrase error</td>
+<td>Quote tool results verbatim; trust state</td>
+</tr>
+<tr>
+<td>Guardrail "not working"</td>
+<td>Checking model-filled args</td>
+<td>Check user message / DB instead (§11)</td>
+</tr>
+<tr>
+<td><code>UnicodeEncodeError</code> (₹, emoji) on Windows</td>
+<td>Console encoding</td>
+<td><code>$env:PYTHONUTF8='1'</code></td>
+</tr>
+<tr>
+<td>Port 8017 busy</td>
+<td>Old server still running</td>
+<td>Kill listener on 8017, restart uvicorn</td>
+</tr>
+</tbody>
+</table>
+</div></details>
+<details class="sec" id="21-faq"><summary><span class="num">21</span><span class="stitle">FAQ</span><span class="chev" aria-hidden="true">▾</span></summary><div class="sec-body">
+<p><strong>Is ADK the model?</strong> No — Gemini is the model; ADK is the framework around it.
+<strong>Do I need a website?</strong> No — <code>adk run .</code>, <code>adk web .</code>, or a plain Python script all work.
+<strong>Is <code>adk web</code> production-ready?</strong> No — development only, unauthenticated.
+<strong>Python only?</strong> ADK is Python-first (official). Other languages exist via A2A/REST
+surfaces, but start in Python.
+<strong>Gemini only?</strong> No — Gemini is the zero-config default; other providers plug in
+via model objects/adapters. The agent/tool/state design is unchanged.
+<strong>Chatbot vs agent?</strong> Chatbot = talks. Agent = talks + tools + memory + rules (§2).</p>
+</div></details>
+<details class="sec" id="22-learning-path-using-this-folder"><summary><span class="num">22</span><span class="stitle">Learning path using this folder</span><span class="chev" aria-hidden="true">▾</span></summary><div class="sec-body">
+<ol>
+<li>Read <code>lessons/01-what-is-adk.md</code>, open both files in <code>diagrams/</code>.</li>
+<li>Run <code>examples/hello_agent</code> → <code>lessons/02-hello-agent.md</code>.</li>
+<li>Run <code>examples/expense_agent</code> → <code>lessons/03-tools-state-guardrails.md</code> (the key lesson).</li>
+<li>Run <code>examples/multi_agent</code> → <code>lessons/04-multi-agent.md</code>.</li>
+<li>Explore the 5-app showcase → <code>lessons/05-applications-and-harness.md</code>.</li>
+<li>Keep <code>cheatsheets/adk-cheatsheet.md</code> + <code>cheatsheets/glossary.md</code> open while building your own.</li>
+<li>Build yours: copy <code>expense_agent</code>, rename the verbs, add one guardrail from §11.</li>
+</ol>
+<p>Exercises that cement it: add a <code>remove_expense</code> tool; change the confirmation
+phrase; make the Support Desk deny refunds over Rs. 5000; turn Content Studio's
+steps into a <code>SequentialAgent</code>; add a database session service to your harness.</p></div></details>
+
+  <footer>
+    Companion files: <code>lessons/</code> · <code>examples/</code> · <code>cheatsheets/</code> · <code>diagrams/</code><br/>
+    Official docs: <a href="https://google.github.io/adk-docs/">google.github.io/adk-docs</a>
+  </footer>
+</div>
+<script>
+function openTarget(){
+  const id = decodeURIComponent(location.hash.slice(1));
+  if(!id) return;
+  const el = document.getElementById(id);
+  const det = el && (el.tagName === 'DETAILS' ? el : el.closest('details'));
+  if(det) det.open = true;
+}
+window.addEventListener('hashchange', openTarget);
+document.addEventListener('DOMContentLoaded', openTarget);
+document.getElementById('openAll')?.addEventListener('click', () => document.querySelectorAll('details.sec').forEach(d => d.open = true));
+document.getElementById('closeAll')?.addEventListener('click', () => document.querySelectorAll('details.sec').forEach(d => d.open = false));
+</script>
+</body>
+</html>

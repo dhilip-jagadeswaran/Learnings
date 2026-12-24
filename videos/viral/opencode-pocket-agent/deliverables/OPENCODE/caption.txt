@@ -1,0 +1,14 @@
+Your PC stays home. Your phone steers OpenCode through OpenTunnel. 1 command.
+
+OpenCode is a free, open-source coding agent by Anomaly, with apps for desktop, terminal and mobile plus 200+ model providers. OpenTunnel gives a local server a public HTTPS address, and OpenCode Mobile uses it so your phone can steer a remote coding agent: watch sessions, reply, approve actions or call the agent by voice.
+
+Install and pair:
+volta install @opencode/cli
+opencode pair --remote
+Then scan the QR with OpenCode Mobile (App Store / Google Play) within 5 minutes.
+
+Your PC stays on and online, the phone is only the remote, and TLS ends on your machine, so the relay only moves encrypted bytes.
+
+Follow for more Linux and AI tool explainers from The Linux Dev (@thelinux.dev).
+
+#opencode #codingagent #opensource #ai #developer

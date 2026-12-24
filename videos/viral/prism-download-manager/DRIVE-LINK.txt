@@ -1,0 +1,7 @@
+﻿Project: viral/prism-download-manager
+Drive Folder: https://drive.google.com/drive/folders/1Ey62mhYoeTC1AFu0OZ9HuS90E1Ry2rYk
+Account: thelinux.dev1804@gmail.com
+
+Prism-Download-Manager-Cover.png: https://drive.google.com/file/d/13rEgwJ1iKF7M9aQ_et-p7tLlimC-gwNj/view
+Prism-Download-Manager-Reel.mp4: https://drive.google.com/file/d/1BloDgnOrFs6GHXBhYdMelx9WfvH9s2JN/view
+

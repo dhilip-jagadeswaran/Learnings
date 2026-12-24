@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Not 1 USB Adapter: 3 Linux Commands Fixed BSOD (@thelinux.dev)</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="frame">
+  <div id="bg"></div>
+  <div id="softbox"></div>
+  <canvas id="fxParticles" width="1080" height="1920"></canvas>
+  <div id="flash"></div>
+
+  <header id="hud">
+    <div class="hud-l"><span class="live-dot" id="hudDot"></span>HARDWARE RESCUE · 01</div>
+    <div class="hud-r">@thelinux.dev</div>
+  </header>
+
+  <main id="stage">
+    <!-- SCENE 1: HOOK (Real BSOD Monitor 3D Push + USB Installer Ignored + Zero Adapter Flip) -->
+    <section id="sc-hook" class="scene">
+      <div class="tag-top rd">SSD BOOT LOOP · IGNORES INSTALLER USB</div>
+      <h1 class="h1">Still booting BSOD?<br><span class="volt">3 Linux commands.</span></h1>
+
+      <div class="hook-3d-stage">
+        <div class="bsod-photo-rig" id="hkMon">
+          <img src="assets/bsod_pc.png" class="hw-img bsod-img" alt="Windows Blue Screen monitor with USB installer">
+          <div class="bsod-scan" id="hkScan"></div>
+          <div class="bsod-glitch" id="hkGlitch"></div>
+          <div class="usb-impact-ring" id="hkImpact"></div>
+          <div class="usb-probe-3d" id="hkUsbProbe">
+            <svg viewBox="0 0 120 52" fill="none">
+              <rect x="34" y="8" width="80" height="36" rx="8" fill="#121216" stroke="#FF2E54" stroke-width="2.5"/>
+              <rect x="4" y="15" width="30" height="22" rx="3" fill="#FAFAFA"/>
+              <rect x="12" y="20" width="7" height="5" fill="#121216"/><rect x="12" y="28" width="7" height="5" fill="#121216"/>
+              <text x="74" y="31" text-anchor="middle" font-family="Cascadia Mono,Consolas,monospace" font-size="13" font-weight="900" fill="#FF2E54">USB</text>
+            </svg>
+          </div>
+          <div class="bsod-live-pill" id="hkPct">0% · STUCK ON CRASHED SSD ⟳</div>
+          <div class="usb-reject-pill" id="hkUsbX">✕ KEPT LOADING CRASHED SSD</div>
+        </div>
+      </div>
+
+      <div class="hero-flip" id="hkLinuxPop">
+        <span class="dot-volt"></span> <b>LINUX INTERNAL SLOT</b> · 0 ADAPTER WAIT TIME
+      </div>
+    </section>
+
+    <!-- SCENE 2: CONNECT (Opened Laptop Chassis + 3D Flying Real NVMe SSD Locking Inside Bay + lsblk Reveal) -->
+    <section id="sc-connect" class="scene">
+      <div class="tag-top chr">NO ADAPTER COST · NO SHIPPING WAIT</div>
+      <h1 class="h1"><span class="strike-txt">USB Adapter</span><br>Straight into <span class="volt">Linux.</span></h1>
+
+      <div class="conn-3d-wrap">
+        <div class="no-adapter" id="cnNoAdapt">✕ USB-to-SSD Adapter &amp; Delivery Wait Skipped</div>
+
+        <div class="laptop-3d-deck" id="cnDeck">
+          <img src="assets/laptop_bay.png" class="hw-img laptop-img" alt="Opened Linux laptop internal M.2 NVMe slot">
+          <div class="bay-chip">LINUX LAPTOP · SPARE M.2 BAY</div>
+          <div class="slot-reticle" id="cnSlotRing"><span>EMPTY M.2 SLOT</span></div>
+
+          <div class="ssd-3d-fly" id="cnSsd">
+            <img src="assets/nvme_ssd.png" alt="M.2 NVMe SSD stick">
+            <div class="ssd-tag" id="cnSsdTag">NVMe M.2</div>
+          </div>
+
+          <div class="lsblk-toast" id="cnListed">$ lsblk → <b>nvme1n1 (512G) LISTED ✓</b></div>
+        </div>
+
+        <div class="pill-banner" id="cnBanner">LOCKED IN LINUX BAY · DETECTED ✓</div>
+      </div>
+    </section>
+
+    <!-- SCENE 3: WIPE (3 Simple Commands Terminal + Laser Volt Wipe + Scroll Caution Tape) -->
+    <section id="sc-wipe" class="scene">
+      <div class="tag-top volt-tag">JUST 3 SIMPLE COMMANDS</div>
+      <h1 class="h1">Check. Unmount.<br><span class="volt">Wipe</span> clean.</h1>
+
+      <div class="term-3d" id="wpTerm">
+        <div class="t-head">
+          <span>root@linux-rescue:~ · 3 COMMANDS</span>
+          <div class="t-head-r">
+            <img src="assets/nvme_ssd.png" class="mini-nvme" id="wpSsdBadge" alt="">
+            <em id="wpStat" class="rd">CORRUPT BOOT</em>
+          </div>
+        </div>
+
+        <div class="cmd-step" id="wpS1">
+          <span class="cnum">01</span>
+          <div class="cmd-body">
+            <div class="t-row"><span id="wpC1"></span><span class="cur" id="wpCur1"></span></div>
+            <div class="t-res" id="wpR1">nvme1n1 &nbsp;512G &nbsp;MOUNTPOINTS="" <b class="volt">[verified ✓]</b></div>
+          </div>
+        </div>
+
+        <div class="cmd-step" id="wpS2">
+          <span class="cnum">02</span>
+          <div class="cmd-body">
+            <div class="t-row"><span id="wpC2" class="chr"></span><span class="cur" id="wpCur2"></span></div>
+            <div class="t-res" id="wpR2">✓ auto-mounted Windows partitions released</div>
+          </div>
+        </div>
+
+        <div class="cmd-step" id="wpS3">
+          <span class="cnum">03</span>
+          <div class="cmd-body">
+            <div class="t-row"><span id="wpC3" class="volt"></span><span class="cur" id="wpCur3"></span></div>
+            <div class="t-res clean" id="wpR3">✓ broken Windows EFI &amp; boot signatures erased</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="sector-bar">
+        <div class="sec-lbl"><span>NVMe1N1 BOOT SIGNATURES</span><b id="wpPct" class="rd">CORRUPT</b></div>
+        <div class="sec-track">
+          <div class="sec-old" id="wpOld"></div>
+          <div class="sec-clean" id="wpClean"></div>
+          <div class="sec-laser" id="wpLaser"></div>
+        </div>
+      </div>
+
+      <div class="hazard-tape" id="wpWarn">
+        <b>⚠️ NOT DATA RECOVERY · BACK UP FIRST</b>
+        <span>Match M.2/SATA slot key · verify MOUNTPOINTS is empty</span>
+      </div>
+    </section>
+
+    <!-- SCENE 4: FRESH (Real Windows 11 Setup 3D Orbit + Sheen + Zero Wait Time Payoff) -->
+    <section id="sc-fresh" class="scene">
+      <div class="tag-top volt-tag">BACK IN PC · NO BSOD</div>
+      <h1 class="h1">Windows flashed.<br><span class="volt">Zero waiting.</span></h1>
+
+      <div class="fresh-3d-wrap">
+        <div class="win-photo-rig" id="frMon">
+          <img src="assets/win_setup.png" class="hw-img win-img" alt="Clean Windows 11 Setup screen">
+          <div class="win-shine" id="frShine"></div>
+          <div class="win-done-pill" id="frDonePill">✓ DRIVE 0 UNALLOCATED · FLASHED CLEANLY</div>
+        </div>
+        <div class="fresh-progress">
+          <span>CLEAN OS FLASH</span>
+          <div class="fp-track"><div class="fp-fill" id="frBarFill"></div></div>
+        </div>
+        <div class="fresh-badge" id="frNote">Saved USB-to-SSD adapter cost &amp; shipping wait time</div>
+      </div>
+    </section>
+
+    <!-- SCENE 5: CTA (Staggered 3-Command Cards + Loop Bridge into Broken Windows) -->
+    <section id="sc-cta" class="scene">
+      <div class="tag-top rd">BACK UP BEFORE WIPING</div>
+      <h1 class="h1">3 Linux commands.<br><span class="volt">Zero adapters.</span></h1>
+
+      <div class="bp-rules">
+        <div class="bpr" id="rl0"><span>01</span><div><b><code>lsblk -o NAME,SIZE,MODEL,TRAN,MOUNTPOINTS</code></b><small>Plug into matching slot &amp; verify unmounted disk</small></div></div>
+        <div class="bpr" id="rl1"><span>02</span><div><b><code>sudo umount /dev/nvme1n1p*</code></b><small>Release auto-mounts cleanly before wiping</small></div></div>
+        <div class="bpr" id="rl2"><span>03</span><div><b><code>sudo wipefs --all /dev/nvme1n1</code></b><small>Erase broken boot (NOT recovery — back up first!)</small></div></div>
+      </div>
+
+      <div class="cta-btn" id="ctaBtn">
+        <span>Follow @thelinux.dev →</span>
+        <div class="cta-sheen" id="ctaSheen"></div>
+      </div>
+      <div class="cta-sub" id="ctaSub">All 3 commands pinned in <span class="kw" id="ctaKw">COMMENTS ↓</span></div>
+    </section>
+  </main>
+
+  <!-- COVER RENDER TARGET (1:1 Center Crop y: 420..1500 · Hero Triptych) -->
+  <section id="cover">
+    <div class="cv-box">
+      <div class="cv-kicker"><span class="cv-dot"></span>HARDWARE RESCUE · 0-COST FIX</div>
+      <h1 class="cv-h1">BROKEN WINDOWS?<br><span class="volt-block">ZERO ADAPTERS.</span></h1>
+      <p class="cv-sub">Internal Linux M.2 bay + <code>3 commands</code></p>
+
+      <div class="cv-triptych">
+        <div class="cv-bsod-panel">
+          <img src="assets/bsod_pc.png" alt="Crashed Windows BSOD looping past USB">
+          <span class="cv-badge rd">SKIPS USB → BSOD</span>
+        </div>
+        <div class="cv-arrow-wrap">
+          <svg viewBox="0 0 80 48" fill="none">
+            <path d="M6 34 C 24 8, 52 8, 70 24" stroke="#D4FF00" stroke-width="4" stroke-linecap="round"/>
+            <polygon points="75,28 60,26 69,14" fill="#D4FF00"/>
+          </svg>
+        </div>
+        <div class="cv-bay-panel">
+          <img src="assets/laptop_bay.png" class="cv-bay-bg" alt="Linux laptop M.2 bay">
+          <img src="assets/nvme_ssd.png" class="cv-nvme-float" alt="NVMe SSD">
+          <span class="cv-badge volt">nvme1n1 · CLEAN</span>
+        </div>
+      </div>
+
+      <div class="cv-foot">
+        <span class="cv-handle">@thelinux.dev</span>
+        <span class="cv-pill">COMMANDS BELOW ↓</span>
+      </div>
+    </div>
+  </section>
+
+  <div id="capWrap"><div id="captions"></div></div>
+</div>
+
+<script src="timeline.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

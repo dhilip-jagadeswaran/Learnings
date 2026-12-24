@@ -1,0 +1,7 @@
+﻿Project: education/os-internals/01-program-vs-process
+Drive Folder: https://drive.google.com/drive/folders/157ow9aBhcfv4bqzCbWO1Dx0W69eFMgMO
+Account: thelinux.dev1804@gmail.com
+
+Program-vs-Process-Cover.png: https://drive.google.com/file/d/1HgTUPguQLmI79KhhqskW-c4nE4ISihYF/view
+Program-vs-Process-Explainer.mp4: https://drive.google.com/file/d/1hXCj0rMGud_b3v2AvUUhFZGOUMnqutvu/view
+

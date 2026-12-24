@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1080, initial-scale=1">
+<title>How C Becomes Bytes — Linux Compilation Pipeline (Reel)</title>
+<script src="timeline.js"></script>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="app">
+  <div id="bg">
+    <div id="grid"></div>
+    <div id="beatGlow"></div>
+    <div id="vignette"></div>
+  </div>
+
+  <header id="hud">
+    <div class="hud-l"><span class="hud-dot"></span><span>C → BYTES</span><span class="hud-sep">/</span><span class="hud-sub">LINUX INTERNALS</span></div>
+    <div class="hud-r">@thelinux.dev</div>
+  </header>
+
+  <main id="stage">
+
+    <!-- ═══════════ SCENE 1 · HOOK ═══════════ -->
+    <section class="scene" id="sc-hook">
+      <div class="s-head">
+        <div class="kicker">Linux Internals · How C Really Runs</div>
+        <h1 class="big" id="hookTitle">
+          <span class="tw">Your</span> <span class="tw">CPU</span> <span class="tw">has</span>
+          <span class="tw hl">never</span> <span class="tw">seen</span> <span class="tw">a</span>
+          <span class="tw">single</span> <span class="tw">line</span> <span class="tw">of</span>
+          <span class="tw codeTag">C.</span>
+        </h1>
+      </div>
+      <div id="hookGlitch">
+        <div class="gbar" style="left:120px;top:322px;width:280px"></div>
+        <div class="gbar" style="left:610px;top:410px;width:230px;background:#F0ABFC;box-shadow:0 0 14px rgba(240,171,252,.8)"></div>
+        <div class="gbar" style="left:250px;top:505px;width:200px;background:#FBBF24;box-shadow:0 0 14px rgba(251,191,36,.8)"></div>
+      </div>
+
+      <div class="slab-wrap hook-slab-wrap" id="hookSlabWrap">
+        <div class="slab hook-slab" id="hookSlab">
+          <div class="slab-bar"><span class="dots"><i></i><i></i><i></i></span><span class="slab-name">hello.c</span><span class="slab-tag">SOURCE</span></div>
+          <div class="code"><span class="c-dim">1</span><span class="c-pink">#include</span> <span class="c-amber">&lt;stdio.h&gt;</span>
+<span class="c-dim">2</span>
+<span class="c-dim">3</span><span class="c-cyan">int</span> <span class="c-lime">main</span>(<span class="c-cyan">void</span>) {
+<span class="c-dim">4</span>  <span class="c-lime">printf</span>(<span class="c-amber">"Hello, World!\n"</span>);
+<span class="c-dim">5</span>  <span class="c-pink">return</span> <span class="c-amber">0</span>;
+<span class="c-dim">6</span>}</div>
+        </div>
+      </div>
+
+      <div class="chip-mount" id="hookChip" style="left:540px;top:592px;width:440px;height:440px"></div>
+      <div class="hook-x" id="hookX">✕</div>
+      <div class="ftag hook-tagA" id="hookTagA">hello.c<em>C source · text</em></div>
+      <div class="ftag hook-tagB" id="hookTagB">x86-64 CPU<em>runs bytes only</em></div>
+      <div id="hookSparks"></div>
+
+      <div class="term hook-term" id="hookTerm">
+        <span class="t-prompt">$</span> <span id="hookCmd"></span><span class="caret" id="hookCaret"></span>
+        <span class="t-res" id="hookRes">→ a.out</span>
+      </div>
+    </section>
+
+    <!-- ═══════════ SCENE 2 · PIPELINE ═══════════ -->
+    <section class="scene" id="sc-pipeline">
+      <div class="s-head">
+        <div class="kicker">One Command · Four Tools</div>
+        <h1 class="big"><span class="pk">gcc</span> is just a driver.</h1>
+        <div class="subline">It runs four separate tools, handing a file from one to the next.</div>
+      </div>
+      <div class="pl-wrap">
+        <div class="pl-rail"></div>
+        <div class="pl-packet" id="plPacket"></div>
+
+        <div class="pl-row" style="top:0px;--c:#CBD5E1">
+          <span class="pl-file">hello.c</span><span class="pl-desc">the C source you wrote</span><span class="pl-badge">TEXT</span>
+        </div>
+        <div class="pl-tool" style="top:98px;--c:#22D3EE"><b>cpp</b><span>preprocessor</span><span class="pl-arrow">↓</span></div>
+
+        <div class="pl-row" style="top:140px;--c:#22D3EE">
+          <span class="pl-file">hello.i</span><span class="pl-desc">headers pasted · macros expanded</span><span class="pl-badge">STILL C</span>
+        </div>
+        <div class="pl-tool" style="top:238px;--c:#FBBF24"><b>cc1</b><span>compiler</span><span class="pl-arrow">↓</span></div>
+
+        <div class="pl-row" style="top:280px;--c:#FBBF24">
+          <span class="pl-file">hello.s</span><span class="pl-desc">real x86-64 assembly</span><span class="pl-badge">TEXT</span>
+        </div>
+        <div class="pl-tool" style="top:378px;--c:#E879F9"><b>as</b><span>assembler</span><span class="pl-arrow">↓</span></div>
+
+        <div class="pl-row" style="top:420px;--c:#E879F9">
+          <span class="pl-file">hello.o</span><span class="pl-desc">ELF object · bytes + relocations</span><span class="pl-badge">ELF · ET_REL</span>
+        </div>
+        <div class="pl-tool" style="top:518px;--c:#A3E635"><b>ld</b><span>linker</span><span class="pl-arrow">↓</span></div>
+
+        <div class="pl-row" style="top:560px;--c:#A3E635">
+          <span class="pl-file">a.out</span><span class="pl-desc">ELF executable · ready to run</span><span class="pl-badge">ELF · PIE</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════ SCENE 3 · PREPROCESS ═══════════ -->
+    <section class="scene" id="sc-preprocess">
+      <div class="s-head">
+        <div class="kicker">Step 1 of 4 · Preprocessor</div>
+        <h1 class="big"><span class="cy">cpp</span> pastes in headers.</h1>
+      </div>
+
+      <div class="slab-wrap pp-src-wrap" id="ppSrcWrap">
+        <div class="slab pp-src" id="ppSrc">
+          <div class="slab-bar"><span class="dots"><i></i><i></i><i></i></span><span class="slab-name">hello.c</span><span class="slab-tag" style="color:#CBD5E1;border-color:rgba(255,255,255,.2)">5 LINES</span></div>
+          <div class="code"><span class="c-dim">1</span><span class="c-pink">#include</span> <span class="c-amber">&lt;stdio.h&gt;</span>
+<span class="c-dim">2</span>
+<span class="c-dim">3</span><span class="c-cyan">int</span> <span class="c-lime">main</span>(<span class="c-cyan">void</span>) {
+<span class="c-dim">4</span>  <span class="c-lime">printf</span>(<span class="c-amber">"Hello, World!\n"</span>);
+<span class="c-dim">5</span>  <span class="c-pink">return</span> <span class="c-amber">0</span>;
+<span class="c-dim">6</span>}</div>
+        </div>
+      </div>
+      <div class="pp-note" id="ppNote">source: <b>5 lines</b> · still C</div>
+
+      <div class="pp-fly" id="ppFly0">/usr/include/stdio.h</div>
+      <div class="pp-fly" id="ppFly1">bits/types.h</div>
+      <div class="pp-fly" id="ppFly2">bits/stddef.h</div>
+      <div class="pp-fly" id="ppFly3">bits/features.h</div>
+
+      <div class="pp-deck-wrap">
+        <div class="pp-deck" id="ppDeck">
+          <div class="pp-face">
+            <div class="pp-head">
+              <span class="dots"><i></i><i></i><i></i></span>
+              <span class="pp-file">hello.i</span>
+              <span class="pp-still">STILL C</span>
+              <span class="pp-count"><u id="ppCount">5</u> lines</span>
+            </div>
+            <div class="pp-body"><div class="pp-scroll" id="ppScroll"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="pp-pills">
+        <div class="pp-pill" id="ppPill0"><b>#include</b> <i>→</i> paste the file</div>
+        <div class="pp-pill" id="ppPill1"><b>#define</b> <i>→</i> expand macros</div>
+        <div class="pp-pill" id="ppPill2"><b>//</b> <i>→</i> strip comments</div>
+      </div>
+      <div class="term pp-term">
+        <span class="t-prompt">$</span> <span>gcc -E hello.c -o hello.i</span>
+        <span class="t-res">hello.i ✓</span>
+      </div>
+    </section>
+
+    <!-- ═══════════ SCENE 4 · COMPILE ═══════════ -->
+    <section class="scene" id="sc-compile">
+      <div class="s-head">
+        <div class="kicker">Step 2 of 4 · Compiler (cc1)</div>
+        <h1 class="big">C becomes <span class="am">assembly.</span></h1>
+      </div>
+
+      <div class="slab-wrap cp-in-wrap" id="cpInWrap">
+        <div class="slab cp-in" id="cpIn">
+          <div class="slab-bar"><span class="dots"><i></i><i></i><i></i></span><span class="slab-name">hello.i</span><span class="slab-tag">STILL C</span></div>
+          <div class="code"><span class="c-dim">812</span><span class="c-cyan">int</span> <span class="c-lime">main</span>(<span class="c-cyan">void</span>) {
+<span class="c-dim">813</span>{
+<span class="c-dim">814</span>  <span class="c-lime">printf</span>(<span class="c-amber">"Hello, World!\n"</span>);
+<span class="c-dim">815</span>  <span class="c-pink">return</span> <span class="c-amber">0</span>;
+<span class="c-dim">816</span>}</div>
+        </div>
+      </div>
+
+      <div class="cp-arrow" id="cpArrow">
+        <div class="cp-tool">cc1</div>
+        <div class="cp-line"></div><div class="cp-head"></div>
+      </div>
+
+      <div class="cp-out-wrap">
+        <div class="cp-out" id="cpOut">
+          <div class="slab-bar"><span class="dots"><i></i><i></i><i></i></span><span class="slab-name">hello.s</span><span class="slab-tag" style="color:#FDE68A;border-color:rgba(251,191,36,.45)">x86-64 ASM · TEXT</span></div>
+          <div class="asm">
+<span class="ln"><span class="lbl">main:</span></span>
+<span class="ln">  <span class="op">endbr64</span></span>
+<span class="ln">  <span class="op">subq</span>   <span class="num">$8</span>, <span class="reg">%rsp</span></span>
+<span class="ln">  <span class="op">leaq</span>   <span class="lbl">.LC0</span>(<span class="reg">%rip</span>), <span class="reg">%rdi</span></span>
+<span class="ln" id="cpPutsLine">  <span class="op">call</span>   <span class="lbl">puts@PLT</span></span>
+<span class="ln">  <span class="op">xorl</span>   <span class="reg">%eax</span>, <span class="reg">%eax</span></span>
+<span class="ln">  <span class="op">addq</span>   <span class="num">$8</span>, <span class="reg">%rsp</span></span>
+<span class="ln">  <span class="op">ret</span></span>
+<span class="ln"><span class="lbl">.LC0:</span> <span class="op">.string</span> <span class="num">"Hello, World!\n"</span></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="cp-note" id="cpNote">
+        <span class="cp-o2">-O2</span>
+        <span class="cp-note-t"><b>printf("…\n")</b> with no format specifiers gets optimized into <b>puts("…")</b></span>
+      </div>
+      <div class="term cp-term">
+        <span class="t-prompt">$</span> <span>gcc -S hello.i -o hello.s</span>
+        <span class="t-res">hello.s ✓</span>
+      </div>
+    </section>
+
+    <!-- ═══════════ SCENE 5 · ASSEMBLE ═══════════ -->
+    <section class="scene" id="sc-assemble">
+      <div class="s-head">
+        <div class="kicker">Step 3 of 4 · Assembler</div>
+        <h1 class="big"><span class="pk">as</span> encodes the bytes.</h1>
+      </div>
+
+      <div class="as-wrap">
+        <div class="as-panel" id="asPanel">
+          <div class="as-head">
+            <span class="dots"><i></i><i></i><i></i></span>
+            <span class="f">hello.o</span>
+            <span class="as-tag hot">ELF64</span><span class="as-tag">ET_REL</span><span class="as-tag">x86-64</span>
+            <span class="as-tag" style="margin-left:auto">machine code + symbols + relocations</span>
+          </div>
+          <div class="as-cols"><span>assembly</span><span>machine-code bytes</span><span>linker note</span></div>
+
+          <div class="as-row"><span class="a"><b>endbr64</b></span><span class="by">f3 0f 1e fa</span><span class="nt">CET landing pad</span></div>
+          <div class="as-row"><span class="a"><b>sub</b>   rsp, 0x8</span><span class="by">48 83 ec 08</span><span class="nt">align the stack</span></div>
+          <div class="as-row reloc" id="asReloc0"><span class="a"><b>lea</b>   rdi, [rip+<span style="color:#FBBF24">disp</span>]</span><span class="by">48 8d 3d 00 00 00 00</span><span class="nt">R_X86_64_PC32 → .rodata</span></div>
+          <div class="as-row reloc" id="asReloc1"><span class="a"><b>call</b>  puts@PLT</span><span class="by">e8 00 00 00 00</span><span class="nt">R_X86_64_PLT32 → puts</span></div>
+          <div class="as-row"><span class="a"><b>xor</b>   eax, eax</span><span class="by">31 c0</span><span class="nt">return 0</span></div>
+          <div class="as-row"><span class="a"><b>add</b>   rsp, 0x8</span><span class="by">48 83 c4 08</span><span class="nt">restore stack</span></div>
+          <div class="as-row"><span class="a"><b>ret</b></span><span class="by">c3</span><span class="nt">back to caller</span></div>
+        </div>
+      </div>
+
+      <div class="as-chips" id="asChips">
+        <span class="as-chip on">.text <span style="opacity:.65">· bytes</span></span>
+        <span class="as-chip amb">.rela.text <span style="opacity:.7">· patches</span></span>
+        <span class="as-chip">.rodata <span style="opacity:.65">· "Hello, World!\n"</span></span>
+        <span class="as-chip">.data</span>
+        <span class="as-chip">.bss <span style="opacity:.65">· zero-init, no bytes</span></span>
+        <span class="as-chip">.symtab</span>
+      </div>
+      <div class="term as-term">
+        <span class="t-prompt">$</span> <span>gcc -c hello.s -o hello.o</span>
+        <span class="t-res">hello.o ✓</span>
+      </div>
+    </section>
+
+    <!-- ═══════════ SCENE 6 · LINK ═══════════ -->
+    <section class="scene" id="sc-link">
+      <div class="s-head">
+        <div class="kicker">Step 4 of 4 · Linker</div>
+        <h1 class="big"><span class="lm">ld</span> builds the ELF.</h1>
+      </div>
+
+      <div class="lk-ins">
+        <div class="lk-in" id="lkIn0" style="left:0;--c:#E879F9"><div class="f">hello.o</div><div class="d">your main + relocations</div></div>
+        <div class="lk-in" id="lkIn1" style="left:327px;--c:#FBBF24"><div class="f">crt*.o</div><div class="d">startup · defines _start</div></div>
+        <div class="lk-in" id="lkIn2" style="left:654px;--c:#22D3EE"><div class="f">libc.so.6</div><div class="d">puts · printf · write</div></div>
+      </div>
+
+      <div class="lk-links" id="lkLinks">
+        <svg width="940" height="86" viewBox="0 0 940 86" fill="none">
+          <path d="M143 0 C143 52 380 44 470 82" stroke="rgba(232,121,249,.65)" stroke-width="3" stroke-linecap="round"/>
+          <path d="M470 0 L470 82" stroke="rgba(251,191,36,.65)" stroke-width="3" stroke-linecap="round"/>
+          <path d="M797 0 C797 52 560 44 470 82" stroke="rgba(34,211,238,.65)" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="470" cy="82" r="6" fill="#F8FAFC"/>
+        </svg>
+        <div class="lk-tool"><b>ld</b> · merges sections, resolves symbols, fixes relocations</div>
+      </div>
+
+      <div class="lk-out-wrap">
+        <div class="lk-out" id="lkOut">
+          <div class="lk-head">
+            <span class="dots"><i></i><i></i><i></i></span>
+            <span class="f">a.out</span>
+            <span class="lk-b"><span class="lk-badge pk">ELF · PIE</span><span class="lk-badge">x86-64</span></span>
+          </div>
+          <div class="lk-rows">
+            <div class="row" id="lkRow0"><span class="k">Type</span><span class="v">ET_DYN</span>  position-independent executable</div>
+            <div class="row" id="lkRow1"><span class="k">Entry</span><span class="v am">0x1060</span>  →  _start  (from crt*.o)</div>
+            <div class="row" id="lkRow2"><span class="k">Interp</span><span class="v cy">/lib64/ld-linux-x86-64.so.2</span></div>
+            <div class="row" id="lkRow3"><span class="k">NEEDED</span><span class="v pk">libc.so.6</span></div>
+            <div class="row" id="lkRow4"><span class="k">call</span>  <span class="v" style="color:#64748B">e8 03 ff ff ff</span>  →  <span class="v lm">puts@plt</span>  ✓ patched</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="term lk-term">
+        <span class="t-prompt">$</span> <span>gcc hello.o -o a.out</span>
+        <span class="t-res">ELF executable ✓</span>
+      </div>
+    </section>
+
+    <!-- ═══════════ SCENE 7 · LOAD ═══════════ -->
+    <section class="scene" id="sc-load">
+      <div class="s-head">
+        <div class="kicker">At Runtime · Kernel + Dynamic Linker</div>
+        <h1 class="big" style="font-size:82px">The kernel maps the ELF.</h1>
+      </div>
+
+      <div class="ld-pills">
+        <div class="ld-pill" id="ldPill0"><b>01</b> execve → binfmt_elf</div>
+        <div class="ld-pill" id="ldPill1"><b>02</b> mmap PT_LOAD + ASLR</div>
+        <div class="ld-pill" id="ldPill2"><b>03</b> ld.so → entry _start</div>
+      </div>
+
+      <div class="ld-stage">
+        <div class="ld-rig" id="ldRig">
+          <div class="ld-board"></div>
+          <div class="ld-grid"></div>
+
+          <div class="mblk" id="mb0" style="left:6%;top:4%;width:30%;height:10%;--c:#22D3EE"><span>ELF header</span></div>
+          <div class="mblk" id="mb2" style="left:6%;top:18.5%;width:48%;height:26%;--c:#E879F9"><span>.text</span><small>R-X · instruction bytes</small></div>
+          <div class="mblk" id="mb3" style="left:60%;top:18.5%;width:34%;height:26%;--c:#A78BFA"><span>libc.so.6</span><small>puts · printf · write</small></div>
+          <div class="mblk" id="mb4" style="left:6%;top:50%;width:34%;height:15%;--c:#FBBF24"><span>.rodata</span><small>R · "Hello, World!\n"</small></div>
+          <div class="mblk" id="mb5" style="left:43%;top:50%;width:14.5%;height:15%;--c:#22D3EE"><span>.data</span><small>.bss</small></div>
+          <div class="mblk" id="mb6" style="left:6%;top:71%;width:48%;height:12.5%;--c:#A3E635"><span>_start &lt;entry&gt;</span><small>RIP ← load_bias + 0x1060</small></div>
+          <div class="mblk" id="mb1" style="left:66%;top:52%;width:28%;height:15%;--c:#94A3B8"><span>[stack]</span><small>RSP · RW</small></div>
+
+          <svg class="ld-svg" viewBox="0 0 100 100" preserveAspectRatio="none">
+            <path id="ldLinkPath" d="M 74 32 C 68 58 52 66 34 72" fill="none" stroke="#67E8F9" stroke-width="1.3" stroke-dasharray="3 2.2" stroke-linecap="round" opacity="0"/>
+          </svg>
+        </div>
+
+        <div class="ld-aslr" id="ldAslr">ASLR · load base randomized</div>
+        <div class="ld-entry" id="ldEntry">RIP ← <b>0x1060</b> · _start</div>
+      </div>
+
+      <div class="ld-legend">
+        <div class="ld-lg" style="--c:#E879F9"><i></i>.text · R-X</div>
+        <div class="ld-lg" style="--c:#FBBF24"><i></i>.rodata · R</div>
+        <div class="ld-lg" style="--c:#22D3EE"><i></i>.data/.bss · RW</div>
+        <div class="ld-lg" style="--c:#A78BFA"><i></i>libc.so.6</div>
+        <div class="ld-lg" style="--c:#A3E635"><i></i>_start entry</div>
+      </div>
+
+      <div class="term ld-term">
+        <span class="t-prompt">$</span> <span>./a.out</span>
+        <span class="t-res" id="ldRes">execve → ELF loader</span>
+      </div>
+    </section>
+
+    <!-- ═══════════ SCENE 8 · EXECUTE ═══════════ -->
+    <section class="scene" id="sc-execute">
+      <div class="s-head">
+        <div class="kicker">Inside the Processor · x86-64</div>
+        <h1 class="big" style="font-size:78px">Code runs in a <span class="cy">CPU loop</span>.</h1>
+      </div>
+
+      <div class="ex-cycle">
+        <div class="ex-step" id="cyc0"><i>01</i> FETCH</div>
+        <div class="ex-arr">→</div>
+        <div class="ex-step cy" id="cyc1"><i>02</i> DECODE</div>
+        <div class="ex-arr">→</div>
+        <div class="ex-step am" id="cyc2"><i>03</i> EXECUTE</div>
+        <div class="ex-clk"><span>CLK</span><svg viewBox="0 0 130 26" width="130" height="26"><path id="exClkWave" d="M1 21 H14 V5 H36 V21 H58 V5 H80 V21 H102 V5 H126" fill="none" stroke="#22D3EE" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="7 5"/></svg></div>
+      </div>
+
+      <div class="ex-core" id="exCore">
+        <div class="ex-board" id="exBoard">
+
+          <div class="ex-mod ex-fetch" id="exFetch">
+            <div class="ex-mh"><b>1</b> FETCH <em>L1 I-cache</em></div>
+            <div class="ex-pc"><span>RIP</span><b id="exRip">0x1148</b></div>
+            <div class="ex-mem" id="exMem">
+              <div class="ex-mrow" id="exMr0"><div><span class="ma">0x1148</span><span class="mb">48 8d 3d ac 0e 00 00</span></div><small>lea&nbsp;&nbsp;&nbsp;rdi, [rip+0xeac]</small></div>
+              <div class="ex-mrow" id="exMr1"><div><span class="ma">0x114f</span><span class="mb">e8 03 ff ff ff</span></div><small>call&nbsp;&nbsp;puts@plt</small></div>
+              <div class="ex-mrow" id="exMr2"><div><span class="ma">0x1154</span><span class="mb">31 c0</span></div><small>xor&nbsp;&nbsp;&nbsp;eax, eax</small></div>
+              <div class="ex-mrow" id="exMr3"><div><span class="ma">0x115a</span><span class="mb">c3</span></div><small>ret</small></div>
+            </div>
+            <div class="ex-modfoot"><i class="ex-led" id="exFetchLed"></i>reading bytes from <b>.text</b></div>
+          </div>
+
+          <div class="ex-mid">
+            <div class="ex-mod ex-decode" id="exDecode">
+              <div class="ex-mh"><b>2</b> DECODE <em id="exDecSub">split bytes into fields</em></div>
+              <div class="ex-ir" id="exIr"></div>
+              <div class="ex-fields" id="exFields"></div>
+              <div class="ex-dec" id="exDec"></div>
+            </div>
+            <div class="ex-mod ex-exec" id="exExec">
+              <div class="ex-mh"><b>3</b> EXECUTE <em>ALU · move data</em></div>
+              <div class="ex-act" id="exAct"></div>
+              <div class="ex-act2" id="exAct2"></div>
+            </div>
+          </div>
+
+          <div class="ex-mod ex-regs" id="exRegs">
+            <div class="ex-mh">REGISTERS <em>live</em><i class="ex-sig" id="exSig"></i></div>
+            <div class="ex-rg" id="exRg0"><span>RIP</span><b>0x1148</b></div>
+            <div class="ex-rg" id="exRg1"><span>RSP</span><b>0x7ffd4a20</b></div>
+            <div class="ex-rg" id="exRg2"><span>RDI</span><b>0x0</b></div>
+            <div class="ex-rg" id="exRg3"><span>RSI</span><b>0x0</b></div>
+            <div class="ex-rg" id="exRg4"><span>RDX</span><b>0x0</b></div>
+            <div class="ex-rg" id="exRg5"><span>RAX</span><b>0x0</b></div>
+            <div class="ex-note" id="exNote">each row is one 64-bit register</div>
+          </div>
+
+          <div class="ex-pk" id="exPk">48 8d 3d</div>
+          <div class="ex-ring" id="exRing"></div>
+        </div>
+      </div>
+
+      <div class="ex-term">
+        <div class="ex-th">
+          <span class="dot"></span><span>stdout · fd 1</span>
+          <span class="ex-wr" id="exWr">syscall write(1, buf, 14)</span>
+        </div>
+        <div class="ex-out">
+          <div class="ex-line"><span id="exOut"></span><span class="cur" id="exCur"></span></div>
+          <div class="ex-hex" id="exHex"></div>
+        </div>
+      </div>
+      <div id="exSparks"></div>
+    </section>
+
+    <!-- ═══════════ SCENE 9 · END CARD ═══════════ -->
+    <section class="scene" id="sc-end">
+      <div class="s-head">
+        <div class="kicker">Myth-Busted · Takeaways</div>
+        <h1 class="big"><span class="lm">Linux</span> runs ELF.</h1>
+        <div class="end-sub"><span class="m">.hex</span>? That's Intel HEX — for microcontroller firmware.</div>
+      </div>
+
+      <div class="myths">
+        <div class="myth" style="--c:#A3E635"><span class="tok-t">.exe</span><span class="tok-d">Windows PE format — Linux ignores file extensions</span><span class="tok-b" id="mythB0">→ ELF instead</span></div>
+        <div class="myth" style="--c:#FBBF24"><span class="tok-t">.hex</span><span class="tok-d">ASCII Intel HEX — flashed to MCUs via objcopy</span><span class="tok-b" id="mythB1">→ MCU only</span></div>
+        <div class="myth" style="--c:#22D3EE"><span class="tok-t">.bin</span><span class="tok-d">raw firmware bytes — no headers, no addresses</span><span class="tok-b" id="mythB2">→ ROM / flash</span></div>
+      </div>
+
+      <div class="tk-box">
+        <div class="tk-h">3 THINGS TO REMEMBER</div>
+        <div class="tk" id="tk0"><span class="n">01</span><span><b>gcc is a driver</b> — <span class="r">cpp → cc1 → as → ld</span></span></div>
+        <div class="tk" id="tk1"><span class="n">02</span><span><b>Every stage is inspectable</b> — <code>gcc -save-temps hello.c</code></span></div>
+        <div class="tk" id="tk2"><span class="n">03</span><span><b>CPU executes bytes</b> — Linux loads <span class="r">ELF</span>, the kernel maps it</span></div>
+      </div>
+
+      <div class="end-cli" id="endCli">
+        <div>
+          <div class="ln1"><span>$</span> gcc -save-temps hello.c &amp;&amp; ./a.out</div>
+          <div class="ln2">Hello, World!</div>
+        </div>
+        <div class="ok">✓ it runs</div>
+      </div>
+
+      <div class="end-cta" id="endCta"><span>Follow @thelinux.dev</span><span class="ar">→</span></div>
+      <div class="end-comment" id="endComment"><span>Comment</span><span class="pill">"BYTES"</span><span>and save this for your next build</span></div>
+    </section>
+
+  </main>
+
+  <div id="capWrap"><div id="captions"></div></div>
+
+  <div id="flash"></div>
+  <div id="scanlines"></div>
+</div>
+
+<!-- ═══════════ COVER (renderCover) ═══════════ -->
+<div id="cover">
+  <div class="cv-grid"></div>
+  <div class="cv-kicker">LINUX INTERNALS · C → BYTES</div>
+  <div class="cv-title">How <span class="lm">C</span> becomes <span class="pk">bytes</span><br>your CPU runs</div>
+  <div class="cv-pipe" id="cvPipe">
+    <span style="--c:#CBD5E1;color:#CBD5E1">hello.c</span><i>→</i>
+    <span style="color:#22D3EE">hello.i</span><i>→</i>
+    <span style="color:#FBBF24">hello.s</span><i>→</i>
+    <span style="color:#E879F9">hello.o</span><i>→</i>
+    <span style="color:#A3E635">a.out · ELF</span>
+  </div>
+  <div class="chip-mount cv-chip" id="cvChip"></div>
+  <div class="cv-foot">
+    <div class="cv-brand">@<em>thelinux</em>.dev</div>
+    <div class="cv-cta">Comment "BYTES"</div>
+  </div>
+  <div class="cv-sub">gcc -save-temps hello.c &nbsp;→&nbsp; <b>cpp → cc1 → as → ld → ELF → bytes → CPU</b></div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

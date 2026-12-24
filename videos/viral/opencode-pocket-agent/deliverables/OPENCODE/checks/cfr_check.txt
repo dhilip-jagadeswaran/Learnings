@@ -1,0 +1,4 @@
+frames 1697 last_pts 56.53333 duration 56.566666
+interval histogram [(0.03333, 1696)]
+max deviation from 1/30: 0.000003333333
+CFR PASS

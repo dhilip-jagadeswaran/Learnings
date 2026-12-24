@@ -1,0 +1,7 @@
+﻿Project: education/adk
+Drive Folder: https://drive.google.com/drive/folders/1Ef8dsdqFOS5F2s3lvuBau2ywPEDTpD8n
+Account: thelinux.dev1804@gmail.com
+
+Google-ADK-Cover-IG.png: https://drive.google.com/file/d/1JPs_g7pCoFCzyYLNc7-ExU0AvmTx2n_n/view
+Google-ADK-Explainer-IG.mp4: https://drive.google.com/file/d/1JxGBg9ZNIGQIUiinhJtTk1pWMYEyoWLz/view
+

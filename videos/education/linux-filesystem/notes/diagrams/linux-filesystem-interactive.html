@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Linux File System — Interactive Kernel &amp; Tree Explorer</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #070B14; color: #F8FAFC;
+    font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+    padding: 28px; line-height: 1.5;
+  }
+  .mono { font-family: "Cascadia Code", "Consolas", monospace; }
+  .wrap { max-width: 1120px; margin: 0 auto; }
+  header {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+    gap: 16px; margin-bottom: 24px; padding-bottom: 18px; border-bottom: 1px solid #1E293B;
+  }
+  h1 { font-size: 28px; font-weight: 800; }
+  .cyan { color: #22D3EE; } .emerald { color: #10B981; } .amber { color: #F59E0B; }
+  .rose { color: #F43F5E; } .violet { color: #A78BFA; }
+  .tabs { display: flex; gap: 10px; flex-wrap: wrap; }
+  .tab {
+    padding: 10px 18px; border-radius: 12px; border: 1.5px solid #334155;
+    background: #0F172A; color: #CBD5E1; font-weight: 700; cursor: pointer; font-size: 14px;
+  }
+  .tab.active { border-color: #10B981; background: rgba(16,185,129,0.16); color: #10B981; }
+  .pane { display: none; }
+  .pane.active { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  @media (max-width: 820px) { .pane.active { grid-template-columns: 1fr; } }
+  .card {
+    background: #0F172A; border: 1.5px solid #1E293B; border-radius: 18px; padding: 22px;
+  }
+  .card h2 { font-size: 18px; margin-bottom: 10px; }
+  .btn {
+    padding: 9px 15px; border-radius: 10px; border: 1.5px solid #22D3EE;
+    background: rgba(34,211,238,0.12); color: #A5F3FC; font-weight: 700;
+    cursor: pointer; font-size: 13px; margin: 4px 6px 4px 0;
+  }
+  .btn:hover { background: rgba(34,211,238,0.24); }
+  .btn-warn { border-color: #F43F5E; background: rgba(244,63,94,0.12); color: #FDA4AF; }
+  .btn-ok { border-color: #10B981; background: rgba(16,185,129,0.14); color: #6EE7B7; }
+  .box {
+    background: #070B14; border: 1px solid #334155; border-radius: 12px;
+    padding: 14px; margin-top: 12px; font-size: 13.5px;
+  }
+  .node-btn {
+    display: block; width: 100%; text-align: left; padding: 10px 14px; margin-bottom: 8px;
+    border-radius: 10px; border: 1px solid #334155; background: #0B1221; color: #E2E8F0;
+    cursor: pointer; font-size: 14px;
+  }
+  .node-btn:hover, .node-btn.sel { border-color: #10B981; background: rgba(16,185,129,0.14); }
+  .pill {
+    display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 700;
+    background: rgba(34,211,238,0.15); color: #22D3EE; margin-left: 8px;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>Linux File System <span class="emerald">Interactive Explorer</span></h1>
+      <p style="color:#94A3B8; font-size:14px;">Click through VFS mounts, Dentries vs Inodes, and 0-byte Kernel Virtual Files (@thelinux.dev)</p>
+    </div>
+    <div class="tabs">
+      <button class="tab active" onclick="switchTab('tab1', this)">1. VFS Tree &amp; Mounts</button>
+      <button class="tab" onclick="switchTab('tab2', this)">2. Dentry ↔ Inode Lab</button>
+      <button class="tab" onclick="switchTab('tab3', this)">3. /proc &amp; /dev Inspector</button>
+    </div>
+  </header>
+
+  <!-- TAB 1: VFS & MOUNTS -->
+  <section id="tab1" class="pane active">
+    <div class="card">
+      <h2>Root Tree (<span class="mono emerald">/</span>)</h2>
+      <p style="color:#94A3B8; font-size:13.5px; margin-bottom:14px;">Click any directory to see which backing filesystem handles it via VFS.</p>
+      <button class="node-btn sel" onclick="inspectDir('/', this)">/ <span class="pill">ext4 · Root</span></button>
+      <button class="node-btn" onclick="inspectDir('/boot', this)">/boot <span class="pill">vmlinuz · GRUB</span></button>
+      <button class="node-btn" onclick="inspectDir('/bin', this)">/bin /sbin /lib <span class="pill">symlink &rarr; /usr</span></button>
+      <button class="node-btn" onclick="inspectDir('/usr', this)">/usr &amp; /opt <span class="pill">Apps &amp; 3rd-Party</span></button>
+      <button class="node-btn" onclick="inspectDir('/etc', this)">/etc <span class="pill">ext4 · Settings</span></button>
+      <button class="node-btn" onclick="inspectDir('/var', this)">/var &amp; /srv <span class="pill">Logs &amp; Service Data</span></button>
+      <button class="node-btn" onclick="inspectDir('/run', this)">/run &amp; /tmp <span class="pill">tmpfs · RAM</span></button>
+      <button class="node-btn" onclick="inspectDir('/lost+found', this)">/lost+found <span class="pill">fsck Recovery</span></button>
+      <button class="node-btn" onclick="inspectDir('/mnt/usb', this)">/mnt/usb <span class="pill" id="usb-pill">empty folder</span></button>
+      <div style="margin-top:12px;">
+        <button class="btn btn-ok" onclick="toggleMount()">Toggle: mount /dev/sdb1 /mnt/usb</button>
+      </div>
+    </div>
+    <div class="card">
+      <h2>VFS Routing Inspector</h2>
+      <div id="vfs-detail" class="box mono"></div>
+    </div>
+  </section>
+
+  <!-- TAB 2: DENTRY & INODE LAB -->
+  <section id="tab2" class="pane">
+    <div class="card">
+      <h2>Directory Phonebook (<span class="cyan">dentries</span>)</h2>
+      <div id="dentry-view" class="box mono"></div>
+      <div style="margin-top:14px;">
+        <button class="btn" onclick="doRename()">mv app.py main.py (Instant)</button>
+        <button class="btn btn-ok" onclick="doHardLink()">ln app.py backup.py (Hard Link)</button>
+        <button class="btn" onclick="doSymLink()">ln -s app.py shortcut (Symlink)</button>
+        <button class="btn btn-warn" onclick="doToggleOpen()">Toggle App Reading File (open_fd)</button>
+        <button class="btn btn-warn" onclick="doDeleteOriginal()">rm original entry</button>
+        <button class="btn" onclick="resetLab()">Reset Lab</button>
+      </div>
+    </div>
+    <div class="card">
+      <h2>Kernel Inode &amp; Disk Blocks</h2>
+      <div id="inode-view" class="box mono"></div>
+    </div>
+  </section>
+
+  <!-- TAB 3: VIRTUAL FILES -->
+  <section id="tab3" class="pane">
+    <div class="card">
+      <h2>Virtual Kernel Files (<span class="amber">0 Bytes on SSD</span>)</h2>
+      <button class="node-btn sel" onclick="showVirt('cpu', this)">/proc/cpuinfo <span class="pill">procfs · 0 B</span></button>
+      <button class="node-btn" onclick="showVirt('mem', this)">/proc/meminfo <span class="pill">procfs · 0 B</span></button>
+      <button class="node-btn" onclick="showVirt('sys', this)">/sys/class/net <span class="pill">sysfs · 0 B</span></button>
+      <button class="node-btn" onclick="showVirt('nvme', this)">/dev/nvme0n1 <span class="pill">block · 259, 0</span></button>
+      <button class="node-btn" onclick="showVirt('null', this)">/dev/null <span class="pill">char · 1, 3</span></button>
+    </div>
+    <div class="card">
+      <h2>Kernel Syscall Trace</h2>
+      <div id="virt-view" class="box mono"></div>
+    </div>
+  </section>
+</div>
+
+<script>
+let mounted = false, currentDir = '/';
+function switchTab(id, btn) {
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.pane').forEach(p => p.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById(id).classList.add('active');
+}
+
+const DIR_INFO = {
+  '/': { fs: 'ext4 (/dev/nvme0n1p2)', note: 'Top-level root of the entire VFS tree. No C:\\ drive exists.' },
+  '/boot': { fs: 'ext4 / vfat (EFI)', note: 'Static Linux kernel (vmlinuz), initramfs, and GRUB bootloader loaded before / mounts.' },
+  '/bin': { fs: 'symlink -> /usr/*', note: 'Modern UsrMerge: /bin -> usr/bin, /sbin -> usr/sbin, /lib -> usr/lib.' },
+  '/usr': { fs: 'ext4 (/dev/nvme0n1p2)', note: 'Shared OS programs (/usr/bin) & libs; /opt holds standalone vendor suites like Chrome.' },
+  '/etc': { fs: 'ext4 (/dev/nvme0n1p2)', note: 'Host-specific editable text configuration files (fstab, hosts, nginx.conf).' },
+  '/var': { fs: 'ext4 (/dev/nvme0n1p2)', note: 'Growing runtime files (/var/log, DBs, caches); /srv holds site service data (/srv/www); /var/tmp survives reboots.' },
+  '/run': { fs: 'tmpfs (RAM)', note: '/run stores early-boot PIDs/sockets in RAM (FHS 3.0); /tmp uses sticky bit 1777 so users cannot delete others\' scratch files.' },
+  '/lost+found': { fs: 'ext4 recovery', note: 'Orphaned inode blocks salvaged by fsck after crash or power failure (not a backup; recovery not guaranteed).' }
+};
+function inspectDir(dir, btn) {
+  currentDir = dir;
+  if (btn) {
+    document.querySelectorAll('#tab1 .node-btn').forEach(b => b.classList.remove('sel'));
+    btn.classList.add('sel');
+  }
+  const el = document.getElementById('vfs-detail');
+  if (dir === '/mnt/usb') {
+    el.innerHTML = mounted
+      ? `<span class="emerald">PATH: /mnt/usb</span>\nDRIVER: vfat (/dev/sdb1 USB Stick)\nSTATUS: MOUNTED\nNOTE: Files previously inside /mnt/usb are SHADOWED until umount.`
+      : `<span class="amber">PATH: /mnt/usb</span>\nDRIVER: ext4 (Main SSD folder)\nSTATUS: UNMOUNTED\nCONTENTS: [local_readme.txt] (visible now, hidden when USB mounts)`;
+    return;
+  }
+  const info = DIR_INFO[dir];
+  el.innerHTML = `<span class="cyan">PATH: ${dir}</span>\nFILESYSTEM: ${info.fs}\nROLE: ${info.note}`;
+}
+function toggleMount() {
+  mounted = !mounted;
+  document.getElementById('usb-pill').textContent = mounted ? 'vfat · USB MOUNTED' : 'empty folder';
+  inspectDir(currentDir);
+}
+inspectDir('/');
+
+let lab = {};
+function resetLab() {
+  lab = { names: [{name: 'app.py', inode: 48291, type: 'hard'}], openFd: 0, blocksAlive: true, log: 'Initialized inode #48291 with 1 dentry.' };
+  renderLab();
+}
+function doRename() {
+  const item = lab.names.find(n => n.type === 'hard');
+  if (!item) return;
+  item.name = item.name === 'app.py' ? 'main.py' : 'app.py';
+  lab.log = 'Updated dentry name without copying disk blocks! (Same filesystem only.)';
+  renderLab();
+}
+function doHardLink() {
+  if (!lab.blocksAlive) { lab.log = 'Target blocks already freed.'; renderLab(); return; }
+  if (!lab.names.some(n => n.name === 'backup.py')) {
+    lab.names.push({name: 'backup.py', inode: 48291, type: 'hard'});
+    lab.log = 'Hard link created: nlink incremented; shares inode #48291.';
+  }
+  renderLab();
+}
+function doSymLink() {
+  if (!lab.names.some(n => n.name === 'shortcut')) {
+    const tgt = (lab.names.find(n => n.type === 'hard') || {name: 'app.py'}).name;
+    lab.names.push({name: 'shortcut', inode: 48305, type: 'sym', target: tgt});
+    lab.log = `Symlink created at new inode #48305 -> "${tgt}".`;
+  }
+  renderLab();
+}
+function doToggleOpen() {
+  lab.openFd = lab.openFd ? 0 : 1;
+  const nlink = lab.names.filter(n => n.type === 'hard').length;
+  if (nlink === 0 && lab.openFd === 0) {
+    lab.blocksAlive = false;
+    lab.log = 'Both nlink==0 and open_fd==0 -> Kernel reclaimed disk blocks!';
+  } else {
+    lab.log = lab.openFd ? 'Process opened file (open_fd = 1).' : 'Process closed file (open_fd = 0).';
+  }
+  renderLab();
+}
+function doDeleteOriginal() {
+  const idx = lab.names.findIndex(n => n.type === 'hard');
+  if (idx === -1) { lab.log = 'No hard dentries left.'; renderLab(); return; }
+  const removed = lab.names.splice(idx, 1)[0];
+  const nlink = lab.names.filter(n => n.type === 'hard').length;
+  if (nlink === 0 && lab.openFd === 0) {
+    lab.blocksAlive = false;
+    lab.log = `Removed "${removed.name}". nlink=0 & open_fd=0 -> Blocks freed!`;
+  } else if (nlink === 0 && lab.openFd > 0) {
+    lab.log = `Removed "${removed.name}" (nlink=0), BUT open_fd=1 keeps data alive!`;
+  } else {
+    lab.log = `Removed "${removed.name}". Remaining hard link keeps nlink=${nlink}!`;
+  }
+  renderLab();
+}
+function renderLab() {
+  const nlink = lab.names.filter(n => n.type === 'hard').length;
+  document.getElementById('dentry-view').innerHTML = lab.names.length
+    ? lab.names.map(n => n.type === 'hard'
+        ? `<div>"${n.name}" &rarr; <span class="violet">inode #${n.inode}</span></div>`
+        : `<div>"${n.name}" &rarr; <span class="cyan">inode #${n.inode} (path="${n.target}")</span> ${nlink ? '' : '<span class="rose">[DANGLING]</span>'}</div>`
+      ).join('')
+    : '<span class="rose">[no directory entries left]</span>';
+  document.getElementById('inode-view').innerHTML = `
+    <div><span class="violet">Inode #48291</span> (NO filename stored here!)</div>
+    <div>nlink (hard links): <span class="amber">${nlink}</span></div>
+    <div>open_fd (running apps): <span class="cyan">${lab.openFd}</span></div>
+    <div>Disk Blocks [0x1A, 0x1B]: ${lab.blocksAlive ? '<span class="emerald">ALLOCATED &amp; READABLE</span>' : '<span class="rose">FREED TO DISK</span>'}</div>
+    <div style="margin-top:10px; color:#94A3B8;">${lab.log}</div>
+  `;
+}
+resetLab();
+
+const VIRT = {
+  cpu: `$ ls -lh /proc/cpuinfo\n-r--r--r-- 1 root root <span class="amber">0</span> Dec 21 /proc/cpuinfo\n\n<span class="emerald">ON read():</span> Kernel walks live CPU structs in RAM -> formats text on the fly.`,
+  mem: `$ cat /proc/meminfo | head -2\nMemTotal:     32768 MB\nMemAvailable: 21410 MB\n\n<span class="emerald">ON read():</span> Zero SSD reads. Real-time kernel memory counters.`,
+  sys: `$ ls /sys/class/net/eth0/address\n02:42:ac:11:00:02\n\n<span class="cyan">ON read():</span> Structured sysfs view of hardware buses, drivers, and power states (0 bytes on disk).`,
+  nvme: `$ ls -l /dev/nvme0n1\n<span class="amber">b</span>rw-rw---- 1 root disk <span class="amber">259, 0</span> /dev/nvme0n1\n\n<span class="cyan">'b' = Block device</span> (Major 259 = NVMe driver, Minor 0 = disk 0).`,
+  null: `$ ls -l /dev/null /dev/urandom\n<span class="rose">c</span>rw-rw-rw- 1 root root <span class="rose">1, 3</span> /dev/null\n<span class="rose">c</span>rw-rw-rw- 1 root root <span class="cyan">1, 9</span> /dev/urandom\n\n<span class="cyan">'c' = Character stream</span>. Share major driver 1 (mem) with distinct minors.`
+};
+function showVirt(k, btn) {
+  if (btn) {
+    document.querySelectorAll('#tab3 .node-btn').forEach(b => b.classList.remove('sel'));
+    btn.classList.add('sel');
+  }
+  document.getElementById('virt-view').innerHTML = VIRT[k];
+}
+showVirt('cpu');
+</script>
+</body>
+</html>

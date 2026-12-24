@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>A Program Is Not a Process (@thelinux.dev · S4 Amber)</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="frame">
+  <div id="bg"></div>
+  <div id="dots"></div>
+  <div id="scanlines"></div>
+  <div id="beatGlow"></div>
+  <div id="flash"></div>
+
+  <header id="hud">
+    <div class="hud-l"><span class="dot"></span>OS INTERNALS 01 <b>/</b> PROGRAM VS PROCESS</div>
+    <div class="hud-r">@thelinux.dev</div>
+  </header>
+
+  <main id="stage">
+    <!-- SCENE 1: HOOK (Crystal clear fundamentals opening, Frame 0.00s visible) -->
+    <section id="sc-hook" class="scene">
+      <div class="kicker">LINUX FUNDAMENTALS · PART 1/10</div>
+      <h1 class="h1" id="hookTitle">
+        A <span class="cy">program</span> is not<br>a <span class="am">process.</span>
+      </h1>
+      <p class="sub" id="hookSub">A file sitting on your disk does nothing — until Linux brings it alive in memory.</p>
+
+      <div class="hk-arena">
+        <div class="hk-card disk" id="hkDisk">
+          <div class="hk-badge cy">PROGRAM · ON DISK</div>
+          <div class="hk-svg">
+            <svg viewBox="0 0 120 96" fill="none">
+              <rect x="18" y="10" width="84" height="76" rx="10" fill="#0B1324" stroke="#22D3EE" stroke-width="3"/>
+              <path d="M36 32 H84 M36 48 H84 M36 64 H68" stroke="#22D3EE" stroke-width="3" stroke-linecap="round" opacity="0.75"/>
+              <rect x="18" y="10" width="12" height="76" rx="4" fill="#22D3EE" opacity="0.25"/>
+            </svg>
+          </div>
+          <div class="hk-title">Closed Book</div>
+          <div class="hk-meta dm">Passive bytes · 0% CPU</div>
+        </div>
+
+        <div class="hk-mid" id="hkMid">
+          <div class="hk-arr">→</div>
+          <div class="hk-lbl">LAUNCH</div>
+        </div>
+
+        <div class="hk-card proc" id="hkProc">
+          <div class="hk-badge am">PROCESS · IN MEMORY</div>
+          <div class="hk-svg">
+            <svg viewBox="0 0 120 96" fill="none">
+              <rect x="10" y="12" width="100" height="72" rx="12" fill="#0B1324" stroke="#F59E0B" stroke-width="3"/>
+              <rect x="22" y="24" width="34" height="22" rx="5" fill="rgba(34,211,238,0.22)" stroke="#22D3EE" stroke-width="2"/>
+              <rect x="64" y="24" width="34" height="22" rx="5" fill="rgba(245,158,11,0.22)" stroke="#F59E0B" stroke-width="2"/>
+              <rect x="22" y="54" width="76" height="18" rx="5" fill="rgba(167,139,250,0.22)" stroke="#A78BFA" stroke-width="2"/>
+            </svg>
+          </div>
+          <div class="hk-title am">Live Workspace</div>
+          <div class="hk-meta lm">● Active RAM + CPU</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCENE 2: PASSIVE PROGRAM ON DISK -->
+    <section id="sc-program" class="scene">
+      <div class="stepper">
+        <span class="st on">01 PROGRAM</span><span class="st">02 MEMORY</span><span class="st">03 TWO APPS</span><span class="st">04 PYTHON</span>
+      </div>
+      <div class="kicker">STEP 1 · SITTING ON YOUR DRIVE</div>
+      <h1 class="h1">Passive <span class="cy">bytes</span> on disk.</h1>
+      <p class="sub">Before you open it, a program is just a closed recipe book waiting on storage.</p>
+
+      <div class="disk-tray" id="pgTray">
+        <div class="tray-head">
+          <span class="cy">SSD / STORAGE FILE</span>
+          <span class="tag-idle" id="pgIdle">SLEEPING · 0% CPU</span>
+        </div>
+        <div class="book-wrap">
+          <div class="book-icon" id="pgBook">
+            <svg viewBox="0 0 180 150" fill="none">
+              <rect x="14" y="14" width="152" height="122" rx="14" fill="#0B1324" stroke="#22D3EE" stroke-width="3.5"/>
+              <line x1="90" y1="20" x2="90" y2="130" stroke="rgba(255,255,255,0.2)" stroke-width="2"/>
+              <rect x="28" y="34" width="48" height="36" rx="6" fill="rgba(34,211,238,0.18)" stroke="#22D3EE" stroke-width="2"/>
+              <rect x="28" y="82" width="48" height="36" rx="6" fill="rgba(245,158,11,0.18)" stroke="#F59E0B" stroke-width="2"/>
+              <path d="M106 42 H148 M106 58 H142 M106 74 H148 M106 96 H138" stroke="#94A3B8" stroke-width="3" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="book-parts">
+            <div class="bp" id="bpCode">
+              <span class="bp-tag cy">1. CODE</span>
+              <div><b>Stored Instructions</b><small>What the CPU will run step by step</small></div>
+            </div>
+            <div class="bp" id="bpData">
+              <span class="bp-tag am">2. DATA</span>
+              <div><b>Starting Values</b><small>Built-in text &amp; initial numbers</small></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="zero-row" id="pgZeros">
+        <div class="zp">✕ Zero Memory</div>
+        <div class="zp">✕ Zero CPU</div>
+        <div class="zp">✕ No Running State</div>
+      </div>
+    </section>
+
+    <!-- SCENE 3: PROCESS & 4 MEMORY ZONES -->
+    <section id="sc-memory" class="scene">
+      <div class="stepper">
+        <span class="st done">01</span><span class="st on">02 MEMORY</span><span class="st">03 TWO APPS</span><span class="st">04 PYTHON</span>
+      </div>
+      <div class="kicker">STEP 2 · INSIDE ACTIVE MEMORY</div>
+      <h1 class="h1">Four zones of a <span class="am">process.</span></h1>
+      <p class="sub">When you open a program, Linux copies it into RAM and gives it workspace to grow.</p>
+
+      <div class="mem-layout">
+        <div class="mem-box" id="memBox0">
+          <div class="mb-head"><span class="cy">1. TEXT (Locked)</span><em>Fixed · Read-Only 🔒</em></div>
+          <div class="mb-desc">Your program instructions pinned safely so nothing overwrites code.</div>
+        </div>
+        <div class="mem-box" id="memBox1">
+          <div class="mb-head"><span class="am">2. DATA</span><em>Fixed Size</em></div>
+          <div class="mb-desc">Global variables and starting constants loaded with the app.</div>
+        </div>
+        <div class="mem-box grow" id="memBox2">
+          <div class="mb-head"><span class="lm">3. HEAP ↑</span><em>Grows &amp; Shrinks</em></div>
+          <div class="mb-desc">Extra workspace allocated while running — like opening large files.</div>
+          <div class="heap-meter"><div class="heap-fill" id="heapFill"></div></div>
+        </div>
+        <div class="mem-box" id="memBox3">
+          <div class="mb-head"><span class="vi">4. STACK ↓</span><em>Grows Per Call</em></div>
+          <div class="mb-desc">Tracks active function steps and temporary local variables.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCENE 4: TWO WINDOWS OF ONE EDITOR (from notes.md) -->
+    <section id="sc-two_windows" class="scene">
+      <div class="stepper">
+        <span class="st done">01</span><span class="st done">02</span><span class="st on">03 TWO APPS</span><span class="st">04 PYTHON</span>
+      </div>
+      <div class="kicker">STEP 3 · REAL EVERYDAY EXAMPLE</div>
+      <h1 class="h1">One editor. <span class="cy">Two</span> processes.</h1>
+      <p class="sub">Opening two files creates two separate worlds with their own memory.</p>
+
+      <div class="two-top">
+        <div class="src-prog" id="twSrc">1 PROGRAM FILE ON DISK · <b>text-editor</b></div>
+        <svg class="split-wires" viewBox="0 0 760 56" fill="none">
+          <path id="wireL" d="M 380 2 V 26 H 175 V 54" stroke="#22D3EE" stroke-width="3" stroke-dasharray="280" stroke-dashoffset="0"/>
+          <path id="wireR" d="M 380 2 V 26 H 585 V 54" stroke="#F59E0B" stroke-width="3" stroke-dasharray="280" stroke-dashoffset="0"/>
+        </svg>
+      </div>
+
+      <div class="two-cols">
+        <div class="tw-win" id="twWin1">
+          <div class="tw-bar"><span class="cy">PROCESS 1</span><em>small.txt</em></div>
+          <div class="tw-seg same"><b>TEXT</b><span>Same Code ✓</span></div>
+          <div class="tw-seg priv"><b>DATA + STACK</b><span>Own Space</span></div>
+          <div class="tw-heap-wrap">
+            <div class="tw-hlbl"><span>HEAP</span><em class="lm">2 KB</em></div>
+            <div class="tw-hbar sm"></div>
+          </div>
+        </div>
+
+        <div class="tw-win big" id="twWin2">
+          <div class="tw-bar"><span class="am">PROCESS 2</span><em>huge_log.csv</em></div>
+          <div class="tw-seg same"><b>TEXT</b><span>Same Code ✓</span></div>
+          <div class="tw-seg priv"><b>DATA + STACK</b><span>Own Space</span></div>
+          <div class="tw-heap-wrap">
+            <div class="tw-hlbl"><span>HEAP (EXPANDS)</span><em class="am" id="twBigMb">48 MB ↑</em></div>
+            <div class="tw-hbar lg" id="twBigBar"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="tw-rule" id="twRule">Huge file grows ONLY Process 2's heap — Process 1 stays untouched.</div>
+    </section>
+
+    <!-- SCENE 5: INTERPRETED PYTHON TWIST (from notes.md) -->
+    <section id="sc-python" class="scene">
+      <div class="stepper">
+        <span class="st done">01</span><span class="st done">02</span><span class="st done">03</span><span class="st on">04 PYTHON</span>
+      </div>
+      <div class="kicker">STEP 4 · INTERPRETED LANGUAGES</div>
+      <h1 class="h1"><span class="am">app.py</span> is not the program.</h1>
+      <p class="sub">Your Python file is plain text — your CPU only understands the Python engine.</p>
+
+      <div class="py-stage">
+        <div class="py-cmd" id="pyCmd">$ python3 app.py</div>
+
+        <div class="py-diagram">
+          <div class="py-left">
+            <div class="py-item eng" id="pyEng">
+              <span class="cy">COMPILED ENGINE</span>
+              <b>python3</b>
+              <small>Real CPU binary</small>
+            </div>
+            <div class="py-item scr" id="pyScr">
+              <span class="am">PLAIN TEXT SCRIPT</span>
+              <b>app.py</b>
+              <small>Human-readable text</small>
+            </div>
+          </div>
+
+          <div class="py-arrows">
+            <div class="pa cy">maps →</div>
+            <div class="pa am">loads →</div>
+          </div>
+
+          <div class="py-right">
+            <div class="pr-zone text" id="pyZoneText">
+              <b class="cy">TEXT (Code)</b>
+              <span>Runs <code>python3</code> engine</span>
+            </div>
+            <div class="pr-zone data">
+              <b class="dm">DATA</b>
+              <span>Engine globals</span>
+            </div>
+            <div class="pr-zone heap" id="pyZoneHeap">
+              <b class="am">HEAP (Data)</b>
+              <span>Holds <code>app.py</code> script!</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCENE 6: SUMMARY + CTA -->
+    <section id="sc-end" class="scene">
+      <div class="kicker">CORE TAKEAWAY · SAVE THIS</div>
+      <h1 class="h1">Disk vs. <span class="am">Memory.</span></h1>
+      <p class="sub">One rule explains every running app on Linux, macOS, and Windows.</p>
+
+      <div class="end-split">
+        <div class="es-card disk" id="esDisk">
+          <div class="es-badge cy">PROGRAM</div>
+          <div class="es-big">Passive on Disk</div>
+          <div class="es-list">
+            <div>✓ Stored code + starting data</div>
+            <div>✓ Sitting quietly on storage</div>
+          </div>
+        </div>
+        <div class="es-card proc" id="esProc">
+          <div class="es-badge am">PROCESS</div>
+          <div class="es-big">Active in Memory</div>
+          <div class="es-list">
+            <div>✓ TEXT, DATA, HEAP, STACK</div>
+            <div>✓ Isolated per launch</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="cta-btn" id="endCta">Follow @thelinux.dev →</div>
+      <div class="cta-sub" id="endComment">Comment <span class="kw">"PROCESS"</span> for the visual notes &amp; diagrams</div>
+    </section>
+  </main>
+
+  <!-- COVER RENDER TARGET (1:1 center safe zone y: 420..1500) -->
+  <section id="cover">
+    <div class="cv-box">
+      <div class="cv-kicker">OS INTERNALS 01 · LINUX FUNDAMENTALS</div>
+      <h1 class="cv-h1">A PROGRAM<br>IS NOT A <span class="am">PROCESS.</span></h1>
+      <p class="cv-sub">Why 1 file on disk creates isolated memory workspaces — and what Python hides</p>
+
+      <div class="cv-visual">
+        <div class="cv-card disk">
+          <div class="cv-tag cy">PROGRAM · ON DISK</div>
+          <div class="cv-name">Closed Book</div>
+          <div class="cv-line">Passive code + data · 0% CPU</div>
+        </div>
+        <div class="cv-arrow">→</div>
+        <div class="cv-card proc">
+          <div class="cv-tag am">PROCESS · IN RAM</div>
+          <div class="cv-segs">
+            <span class="cy">TEXT (locked code)</span>
+            <span class="am">DATA + HEAP ↑</span>
+            <span class="vi">STACK ↓ (isolated)</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="cv-foot">
+        <span class="cv-handle">@thelinux.dev</span>
+        <span class="cv-pill">Comment "PROCESS"</span>
+      </div>
+    </div>
+  </section>
+
+  <div id="capWrap"><div id="captions"></div></div>
+</div>
+
+<script src="timeline.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

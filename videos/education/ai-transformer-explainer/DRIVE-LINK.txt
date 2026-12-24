@@ -1,0 +1,9 @@
+﻿Project: education/ai-transformer-explainer
+Drive Folder: https://drive.google.com/drive/folders/14jLZQKNJK0rZa8MA-6_SVnZ1oX2P0hO4
+Account: thelinux.dev1804@gmail.com
+
+AI-Next-Token-Visualizer-Cover.png: https://drive.google.com/file/d/11wQFc1l6ulPvFRTuKc13rZraA4ihWmAl/view
+AI-Next-Token-Visualizer-Cover-Liam.png: https://drive.google.com/file/d/1I2aRvx5nB3lTmNPatzv8QpCPXKyuweT_/view
+AI-Next-Token-Visualizer-Explainer.mp4: https://drive.google.com/file/d/1omhr6CNBuYIAjz3A1DQrq8kfVx2ZQpPz/view
+AI-Next-Token-Visualizer-Explainer-Liam.mp4: https://drive.google.com/file/d/1xLQXTHkkYiGLNsh4XyPMTsL4U_M5gP9V/view
+

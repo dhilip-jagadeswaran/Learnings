@@ -5,3 +5,19 @@ __pycache__/
 *.pyc
 .venv/
 node_modules/
+
+# Video studio intermediates & heavy media (upload final MP4s to Google Drive)
+**/scripts/_tmp/
+**/build/
+**/raw_capture/
+**/frames/
+**/preview/
+**/video/*.mp4
+*.mp4
+*.mov
+*.mkv
+*.wav
+**/tts_*.mp3
+**/premaster.wav
+**/master.wav
+

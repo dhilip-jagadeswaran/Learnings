@@ -1,0 +1,28 @@
+# Glossary — every ADK word in one line
+
+- **Agent** — model + instructions + tools + callbacks = one job-doer.
+- **ADK (Agent Development Kit)** — Google's open-source Python framework for building agents.
+- **Harness** — your app around the agent (UI, API, auth, storage, deployment). You build it.
+- **Model** — the LLM brain (e.g. Gemini). Suggests; cannot act by itself.
+- **LLM** — Large Language Model; the model.
+- **Instruction** — the agent's system prompt (personality + rules). Advice to the model, not enforcement.
+- **Tool** — a Python function the model may call. Returns a dict.
+- **Function call** — the model's request "please run tool X with these arguments".
+- **Function response** — the dict your tool (or guardrail) returned to the model.
+- **Session** — one conversation, identified by (app_name, user_id, session_id).
+- **State** — the session's notebook (`tool_context.state`): your source of truth between turns.
+- **SessionService** — where sessions/state live. `InMemorySessionService` = RAM (demo); DB versions survive restarts.
+- **Runner** — ADK's engine: sends messages to the model, runs requested tools, loops until a final reply.
+- **Event** — one item streamed by `run_async`: model text, a tool call, or a tool result.
+- **Callback** — your hook that runs at a step (e.g. before a tool). Return a dict to block; `None` to allow.
+- **Guardrail / policy gate** — a callback enforcing rules with data the model can't forge.
+- **Audit log** — record of every tool call, allowed or denied. Your first debugging stop.
+- **root_agent** — the variable ADK loads from an agent folder's `agent.py`.
+- **sub_agents** — specialist agents under a lead; enables transfers.
+- **transfer_to_agent** — built-in tool that hands the turn to another agent by name.
+- **Coordinator / lead** — the agent that routes work and rarely uses tools itself.
+- **Shared state** — sub-agents read/write the same session state (the team's notebook).
+- **Hallucination** — model inventing facts/numbers. Mitigated by tools + "quote results exactly".
+- **Quota / 429 / 503** — provider limits/overload. Free tier ≈ 15 requests/min per model.
+- **Eval** — testing an agent against example conversations (`adk eval`) before shipping.
+- **A2A** — Agent-to-Agent protocol for agents built by different frameworks talking to each other (mention only; not needed for these lessons).

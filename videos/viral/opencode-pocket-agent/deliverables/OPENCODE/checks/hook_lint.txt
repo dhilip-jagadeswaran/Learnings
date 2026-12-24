@@ -1,0 +1,9 @@
+[STRONG]  87/100  7w/41c  1 command: can your phone steer OpenCode?
+          LENGTH_GOOD      7 words - tight.
+          KEYWORD          Keyword 'OpenCode' present.
+          SPECIFIC         Concrete tokens: 1
+          QUESTION         Question hook - opens a loop.
+          CONTRAST         Contrast/setup punctuation (':' or dash).
+          NUMBER           Number in the hook.
+          PAYOFF           Payoff terms in hook: phone
+

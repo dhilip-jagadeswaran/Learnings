@@ -1,0 +1,17 @@
+MUSIC BEATGRID 119.82 BPM · beat 0.50075 s · half-beat 0.25037 s
+Scene starts vs half-beat grid:
+  hook       0.030s  nearest   0.000  delta +0.030s
+  what       2.754s  nearest   2.754  delta +0.000s
+  features  14.271s  nearest  14.271  delta +0.000s
+  connect   19.279s  nearest  19.278  delta +0.000s
+  pivot     24.035s  nearest  24.036  delta -0.000s
+  pair      28.292s  nearest  28.292  delta -0.000s
+  secure    39.308s  nearest  39.308  delta +0.000s
+  steer     44.065s  nearest  44.065  delta -0.000s
+  cta       52.828s  nearest  52.828  delta +0.000s
+
+SFX CUES: 37
+unique files: 33
+total duration: 56.584 s (0.94 min)
+hook: 2.544 s
+lines: 12 · phrases: 34 · words: 148

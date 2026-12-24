@@ -1,0 +1,9 @@
+Caption lint: C:\Dhilip\Learnings\opencode-pocket-agent\caption.txt
+  chars: 819/2200 | words: 133 | lines: 14
+  first line: 77 chars | fold preview: 125 chars
+  hashtags: 5 | emoji: 0
+  tags: #opencode #codingagent #opensource #ai #developer
+
+  All checks passed.
+
+  PASS - 0 error(s), 0 warning(s), score 100/100

@@ -1,0 +1,7 @@
+﻿Project: education/c-compilation
+Drive Folder: https://drive.google.com/drive/folders/10cekh4F-bWTfihyJL2TpsK9HGixVFot_
+Account: thelinux.dev1804@gmail.com
+
+Hello-C-Compilation-Cover.png: https://drive.google.com/file/d/1yDCtHWxzD_rqn1ECMZXiuzz8E5pahJDP/view
+Hello-C-Compilation-Explainer.mp4: https://drive.google.com/file/d/1E87ZOaV4rUZCNSKekqoXNVCAfVhgi5qo/view
+

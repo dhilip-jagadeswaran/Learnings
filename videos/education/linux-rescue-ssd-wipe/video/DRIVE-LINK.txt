@@ -1,0 +1,7 @@
+﻿Project: education/linux-rescue-ssd-wipe
+Drive Folder: https://drive.google.com/drive/folders/1Em5G-yJaMDnQXrUQkdQvpc3tWreHTIsd
+Account: thelinux.dev1804@gmail.com
+
+Linux-SSD-Rescue-Cover.png: https://drive.google.com/file/d/1Z6xcgyYaDSS8oswA91RvSdFEySa9r-b7/view
+Linux-SSD-Rescue-Explainer.mp4: https://drive.google.com/file/d/1jAEFANqnfVszQA_zY6O1RwkS00SE00RB/view
+

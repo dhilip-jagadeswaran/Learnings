@@ -1,0 +1,15 @@
+{
+  "name": "thelinuxdev-studio",
+  "displayName": "TheLinuxDev Reel & Study Studio",
+  "version": "1.0.0",
+  "description": "Dedicated role-specific subagents and handoff rules for faceless viral Reels, live browser UI captures, -14 LUFS motion rendering, Instagram SEO/Carousels, brutal human watch-test roasting & fixing, PDF study notes, and skill repo syncing.",
+  "logo": "assets/logo.svg",
+  "author": {
+    "name": "Dhilip (@thelinux.dev)"
+  },
+  "suggestedPrompts": [
+    "Produce a new 9:16 faceless viral Reel using the studio pipeline from fact-check to -14 LUFS render and CAPTIONS-SEO.md",
+    "Capture an unbranded live browser sequence and composite a Daylight S8 zoom explainer",
+    "Generate a visual 5-page study PDF and sync updated skills into dhilip-skills"
+  ]
+}

@@ -1,4 +1,4 @@
----
+﻿---
 name: browser-ui-capturer
 description: >-
   Live browser UI recorder and studio hardware/diagram visual asset specialist.

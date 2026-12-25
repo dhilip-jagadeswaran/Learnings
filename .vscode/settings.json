@@ -1,0 +1,25 @@
+{
+  "chat.agentFilesLocations": {
+    ".vscode/agents": true
+  },
+  "chat.instructionsFilesLocations": {
+    ".vscode/instructions": true
+  },
+  "chat.agentSkillsLocations": {
+    ".agents/skills": true
+  },
+  "chat.useCustomizationsInParentRepositories": true,
+  "files.exclude": {
+    "**/.git": true,
+    "**/__pycache__": true,
+    "**/scripts/_tmp": true
+  },
+  "search.exclude": {
+    "**/scripts/_tmp": true,
+    "**/node_modules": true
+  },
+  "python.analysis.extraPaths": [
+    ".agents/skills/reel-hook-lab/scripts",
+    ".agents/skills/instagram-viral-captions/scripts"
+  ]
+}

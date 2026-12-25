@@ -21,4 +21,4 @@ When executing content-production, study-note, or skill-repo workflows in this w
 - Follow `videos/VOICE.md` and run `.agents/skills/ig-human/` (`detect.py` / `humanize.py`), `.agents/skills/reel-hook-lab/scripts/` (`hook_lint.py`, `hookscore.py`, `beats.py`), and `.agents/skills/instagram-viral-captions/scripts/` (`caption_lint.py --strict`, `caption.py`) before shipping any copy (`0` em dashes `—`, `0` AI slop words, `0` stacked emoji bullets).
 - Use `.agents/skills/ig-profile/` and `.agents/skills/reel-analytics-loop/` (`references/ig-audit.md`, `retention-audit.md`, `channel-formula.md`) whenever reviewing `@thelinux.dev` insights.
 - Never leak hidden URLs/brand names in public Reel visuals, Covers, Captions, or Pinned Comments when using a `Comment "<KEYWORD>"` DM funnel.
-- Always run network tools (`edge_tts`, Playwright `msedge` launch, `yt-dlp`) outside sandbox if sandbox blocks loopback/pipes/DNS, and run FFmpeg audits and Python linters locally.
+- Always run network tools (`edge_tts`, Playwright browser launch, `yt-dlp`) outside sandbox if sandbox blocks loopback/pipes/DNS, and run FFmpeg audits and Python linters locally.

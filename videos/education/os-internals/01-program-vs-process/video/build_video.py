@@ -9,6 +9,7 @@ import argparse
 import asyncio
 import json
 import math
+import os
 import re
 import shutil
 import subprocess
@@ -23,7 +24,8 @@ BUILD = ROOT / "build"
 AUDIO_DIR = BUILD / "audio"
 FRAMES_DIR = BUILD / "frames"
 PREVIEW_DIR = BUILD / "preview"
-SFX_KIT = Path(r"c:\Dhilip\.agents\skills\sound-effects\sfx\kit")
+LEARN_ROOT = next(p for p in Path(__file__).resolve().parents if (p / ".agents").is_dir())
+SFX_KIT = LEARN_ROOT / ".agents" / "skills" / "sound-effects" / "sfx" / "kit"
 OUT_MP4 = ROOT / "Program-vs-Process-Explainer.mp4"
 OUT_COVER = ROOT / "Program-vs-Process-Cover.png"
 
@@ -424,7 +426,10 @@ def build_audio(tl, vdata, ffmpeg):
 def open_page():
     from playwright.sync_api import sync_playwright
     pw = sync_playwright().start()
-    browser = pw.chromium.launch(channel="msedge", headless=True, args=["--force-color-profile=srgb", "--hide-scrollbars", "--disable-lcd-text"])
+    launch_kw = {"headless": True, "args": ["--force-color-profile=srgb", "--hide-scrollbars", "--disable-lcd-text"]}
+    if os.name == "nt":
+        launch_kw["channel"] = "msedge"
+    browser = pw.chromium.launch(**launch_kw)
     page = browser.new_page(viewport={"width": W, "height": H}, device_scale_factor=1)
     page.goto((ROOT / "index.html").resolve().as_uri(), wait_until="load")
     page.wait_for_function("window.__ready === true", timeout=30000)

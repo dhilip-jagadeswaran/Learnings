@@ -28,11 +28,12 @@ BUILD.mkdir(parents=True, exist_ok=True)
 PROJ_ROOT = HERE.parent
 FRAMES = BUILD / "frames"
 PREVIEW = BUILD / "preview"
-SFX_ROOT = Path(r"C:\Dhilip\.agents\skills\sound-effects\sfx")
+LEARN_ROOT = next(p for p in Path(__file__).resolve().parents if (p / ".agents").is_dir())
+SFX_ROOT = LEARN_ROOT / ".agents" / "skills" / "sound-effects" / "sfx"
 
 VIDEO_OUT = HERE / "Linux-SSD-Rescue-Explainer.mp4"
 COVER_OUT = HERE / "Linux-SSD-Rescue-Cover.png"
-NOTES_GEN = Path(r"C:\Dhilip\Learnings\os-internals\scripts\generate_notes_pdf.py")
+NOTES_GEN = LEARN_ROOT / "videos" / "education" / "os-internals" / "scripts" / "generate_notes_pdf.py"
 
 W, H, FPS = 1080, 1920, 30
 SR = 48000
@@ -418,7 +419,9 @@ def render(preview_times: list[float] | None = None, force_tts: bool = False) ->
     out_dir.mkdir(parents=True, exist_ok=True)
 
     with sync_playwright() as p:
-        browser = p.chromium.launch(channel="msedge", headless=True, args=["--autoplay-policy=no-user-gesture-required"])
+        launch_kw = {"headless": True, "args": ["--autoplay-policy=no-user-gesture-required"]}
+        if os.name == "nt": launch_kw["channel"] = "msedge"
+        browser = p.chromium.launch(**launch_kw)
         page = browser.new_page(viewport={"width": W, "height": H}, device_scale_factor=1)
         page.goto(url, wait_until="load")
         page.wait_for_function("() => window.__ready === true && document.fonts && document.fonts.status === 'loaded'", timeout=15000)

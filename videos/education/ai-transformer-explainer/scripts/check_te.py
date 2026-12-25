@@ -10,8 +10,9 @@ if not m:
 tf = Path(tempfile.gettempdir()) / "te_caption.txt"
 tf.write_text(m.group(1).strip() + "\n", encoding="utf-8")
 
-cap_lint = Path(r"C:\Dhilip\Learnings\.agents\skills\instagram-viral-captions\scripts\caption_lint.py")
-hook_lint = Path(r"C:\Dhilip\Learnings\.agents\skills\reel-hook-lab\scripts\hook_lint.py")
+LEARN_ROOT = next(p for p in Path(__file__).resolve().parents if (p / ".agents").is_dir())
+cap_lint = LEARN_ROOT / ".agents" / "skills" / "instagram-viral-captions" / "scripts" / "caption_lint.py"
+hook_lint = LEARN_ROOT / ".agents" / "skills" / "reel-hook-lab" / "scripts" / "hook_lint.py"
 
 r1 = subprocess.run(["python", str(cap_lint), str(tf), "--keyword", "AI", "--term", "GPT-2", "--term", "Temperature", "--strict"])
 r2 = subprocess.run(["python", str(hook_lint), "--text", m.group(1).splitlines()[0].strip(), "--keyword", "AI", "--payoff", "50,000,scores,word"])

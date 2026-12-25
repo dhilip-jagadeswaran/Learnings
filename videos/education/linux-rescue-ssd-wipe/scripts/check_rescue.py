@@ -14,8 +14,9 @@ if not m:
 cap_txt = Path(tempfile.gettempdir()) / "rescue_caption_check.txt"
 cap_txt.write_text(m.group(1).strip() + "\n", encoding="utf-8")
 
-cap_lint = Path(r"C:\Dhilip\Learnings\.agents\skills\instagram-viral-captions\scripts\caption_lint.py")
-hook_lint = Path(r"C:\Dhilip\Learnings\.agents\skills\reel-hook-lab\scripts\hook_lint.py")
+LEARN_ROOT = next(p for p in Path(__file__).resolve().parents if (p / ".agents").is_dir())
+cap_lint = LEARN_ROOT / ".agents" / "skills" / "instagram-viral-captions" / "scripts" / "caption_lint.py"
+hook_lint = LEARN_ROOT / ".agents" / "skills" / "reel-hook-lab" / "scripts" / "hook_lint.py"
 
 r1 = subprocess.run([
     "python", str(cap_lint), str(cap_txt),

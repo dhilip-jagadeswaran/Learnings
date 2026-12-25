@@ -745,7 +745,7 @@ def build_audio(tl, vdata, ffmpeg):
 def open_page():
     from playwright.sync_api import sync_playwright
     pw = sync_playwright().start()
-    browser = pw.chromium.launch(channel="msedge", headless=True,
+    browser = pw.chromium.launch(headless=True, **({"channel": "msedge"} if os.name == "nt" else {}),
                                  args=["--force-color-profile=srgb", "--hide-scrollbars", "--disable-lcd-text"])
     page = browser.new_page(viewport={"width": W, "height": H}, device_scale_factor=1)
     page.goto((ROOT / "index.html").resolve().as_uri(), wait_until="load")

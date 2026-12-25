@@ -1,16 +1,17 @@
+import os
 from pathlib import Path
 import time
 from playwright.sync_api import sync_playwright
 
-out = Path(r"C:\Dhilip\Learnings\ai-transformer-explainer\raw_capture")
+out = Path(__file__).resolve().parent / "_tmp" / "raw_capture"
 out.mkdir(parents=True, exist_ok=True)
-cache_dir = Path(r"C:\Users\dhiva\.gemini\antigravity\brain\1e7f8052-8b63-4647-b28b-6525e09bcdb4\scratch\te_edge_profile")
+cache_dir = Path(__file__).resolve().parent / "_tmp" / "edge_cache"
 cache_dir.mkdir(parents=True, exist_ok=True)
 
 with sync_playwright() as p:
     ctx = p.chromium.launch_persistent_context(
         user_data_dir=str(cache_dir),
-        channel="msedge",
+        **({"channel": "msedge"} if os.name == "nt" else {}),
         headless=True,
         viewport={"width": 1360, "height": 900},
         device_scale_factor=1.5,

@@ -9,6 +9,7 @@ interactions while capturing a crisp 24fps JPEG stream + capture_marks.json -> M
 from __future__ import annotations
 
 import json
+import os
 import shutil
 import subprocess
 import time
@@ -86,7 +87,7 @@ def main():
     with sync_playwright() as p:
         ctx = p.chromium.launch_persistent_context(
             user_data_dir=str(CACHE),
-            channel="msedge",
+            **({"channel": "msedge"} if os.name == "nt" else {}),
             headless=True,
             viewport={"width": 1360, "height": 860},
             device_scale_factor=1.5,

@@ -5,7 +5,7 @@ for any OS Internals episode (01..10) from its notes/, REEL-SCRIPT.md, cheatshee
 and examples/.
 
 Usage:
-    python generate_notes_pdf.py C:/Dhilip/Learnings/os-internals/01-program-vs-process
+    python generate_notes_pdf.py videos/education/os-internals/01-program-vs-process
     python generate_notes_pdf.py --all
 """
 from __future__ import annotations
@@ -13,11 +13,12 @@ from __future__ import annotations
 import argparse
 import base64
 import html
+import os
 import re
 import sys
 from pathlib import Path
 
-ROOT = Path(r"C:\Dhilip\Learnings\os-internals")
+ROOT = Path(__file__).resolve().parent.parent
 
 
 def slug_to_pdf_name(ep_dir: Path) -> str:
@@ -629,7 +630,9 @@ def render_pdf_for_episode(ep_dir: Path, full: bool = False) -> Path:
 
     try:
         pw = sync_playwright().start()
-        browser = pw.chromium.launch(channel="msedge", headless=True, args=["--hide-scrollbars"])
+        launch_kw = {"headless": True, "args": ["--hide-scrollbars"]}
+        if os.name == "nt": launch_kw["channel"] = "msedge"
+        browser = pw.chromium.launch(**launch_kw)
         page = browser.new_page()
         page.goto(tmp_html.resolve().as_uri(), wait_until="load")
         page.pdf(

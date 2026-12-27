@@ -148,3 +148,7 @@ The user's brand overrides these.
 - Keep the cursor inside the frame at every camera zoom, including during morphs.
 - Word estimates from an SRT drift within a cue; put important changes on the first or last word of a cue when you can.
 - A clip ends by holding its last state; the composite holds the last frame if its slot is longer.
+
+## Rendering lessons
+
+Before writing or changing a render script, read [render-learnings.md](../insta-viral-tech-reels/references/render-learnings.md): deterministic frames, parallel encode, pre-render checks, audio mix.

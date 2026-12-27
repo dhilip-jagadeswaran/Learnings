@@ -438,3 +438,7 @@ Use this whenever the plan needs an image, texture, photo, footage clip, icon, m
 
 **Logins & safety:** if a site needs sign-in (Pinterest often does), ask the user to sign in themselves in the Playwright browser window (the persistent `--user-data-dir` keeps them logged in next time); never ask for passwords in chat. Respect the site's terms and robots rules, go slowly (no bulk scraping, ≤ ~30 downloads per session unless asked), never remove watermarks or bypass paywalls/DRM.
 **License rule:** Pinterest/Behance/Dribbble images belong to their creators. Without a clear license at the original source, mark the file `reference-only` — use it for style matching, moodboards and §13-style analysis, then recreate the look in code — and ask the user before putting it in a published video.
+
+## Rendering lessons
+
+Before writing or changing a render script, read [render-learnings.md](../insta-viral-tech-reels/references/render-learnings.md): deterministic frames, parallel encode, pre-render checks, audio mix.

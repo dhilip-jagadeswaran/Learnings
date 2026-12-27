@@ -191,3 +191,7 @@ npx remotion render Race out/race.mp4 --props='{"data":[...]}'
 
 - `references/bar-chart-race.md` — a complete runnable Remotion bar-chart-race component: sparse-row keyframe interpolation, per-frame ranking, gliding y-positions, animated value labels, and a D3-scale axis. Plus a vanilla canvas variant.
 - `references/data-pipeline.md` — CSV/JSON → typed props parsing and validation, the theme object pattern, animated counters/line-reveal recipes, and the template×data batch render script for N videos.
+
+## Rendering lessons
+
+Before writing or changing a render script, read [render-learnings.md](../insta-viral-tech-reels/references/render-learnings.md): deterministic frames, parallel encode, pre-render checks, audio mix.

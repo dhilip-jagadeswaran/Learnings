@@ -134,3 +134,7 @@ If the user only asks which style to use, give the top pick, one runner-up, and 
 - [../viral-tech-video-styles/references/styles.md](../viral-tech-video-styles/references/styles.md) - read only the chosen style entry plus any runner-up (palette, type, rhythm, sound, hook, build recipe, avoid).
 - [references/playbook.md](./references/playbook.md) - read before writing the beat sheet or testing: platform matrix, retention skeletons, hook formulas, caption/audio specs, 2026 trend snapshot, tool routing, QA checklist.
 - [../viral-tech-video-styles/references/research-2026.md](../viral-tech-video-styles/references/research-2026.md) - read when the user questions a recommendation or wants sources; contains article notes, definitions and YouTube signal.
+
+## Rendering lessons
+
+Before writing or changing a render script, read [render-learnings.md](../insta-viral-tech-reels/references/render-learnings.md): deterministic frames, parallel encode, pre-render checks, audio mix.

@@ -348,3 +348,7 @@ ffmpeg -encoders | grep -E "^.V|^.A"
 # Show filter options
 ffmpeg -help filter=loudnorm
 ```
+
+## Rendering lessons
+
+Before writing or changing a render script, read [render-learnings.md](../insta-viral-tech-reels/references/render-learnings.md): deterministic frames, parallel encode, pre-render checks, audio mix.

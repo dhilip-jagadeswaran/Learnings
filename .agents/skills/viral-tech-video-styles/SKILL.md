@@ -137,3 +137,7 @@ Before building, lock: one palette (3-5 hex values), two fonts maximum, one capt
 - [scripts/pick-style.mjs](./scripts/pick-style.mjs) - ranking CLI; `--help` prints flags, examples and exit codes.
 - [references/research-2026.md](./references/research-2026.md) - sources, definitions and YouTube signal behind the catalog.
 - [../viral-tech-video-feels/SKILL.md](../viral-tech-video-feels/SKILL.md) - planning, hook, storyboard, production and QA workflow that builds on this style library.
+
+## Rendering lessons
+
+Before writing or changing a render script, read [render-learnings.md](../insta-viral-tech-reels/references/render-learnings.md): deterministic frames, parallel encode, pre-render checks, audio mix.

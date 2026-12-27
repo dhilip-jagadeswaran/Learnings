@@ -37,3 +37,8 @@ Before writing or running render scripts, follow:
 4. **Post-Render Archival & `FOLDER-STANDARD.md` Handoff:**
    - Place projects inside `videos/education/<slug>/` (keep `scripts/`, `notes/` + PDFs, `cheatsheet.md`, `REEL-SCRIPT.md`, `CAPTIONS-SEO.md`, Cover PNG) or `videos/viral/<slug>/` (keep `STYLE-AND-RENDER-SPEC.md`, `REEL-SCRIPT.md`, `CAPTIONS-SEO.md`, Cover PNG; scripts stay local only).
    - Once approved, upload `.mp4` + Cover PNG to Google Drive `thelinuxdev-videos/<track>/<slug>/` (`thelinux.dev1804@gmail.com`), verify exact Drive file IDs, save `DRIVE-LINK.txt`, remove local `.mp4`, and wipe `scripts/_tmp/` only when user says *"done, no more changes"*.
+
+## Rendering lessons
+
+- Read `.agents/skills/insta-viral-tech-reels/references/render-learnings.md` before writing or changing a render script.
+- For calm beginner explainers, `references/calm-explainer-playbook.md` in the same skill overrides the runtime, pacing, motion, music and voice rules above.

@@ -89,3 +89,7 @@ For a "how X works" reel aimed at beginners, follow [calm-explainer-playbook.md]
 ### 6. SEO Package, Publishing, Trial Reels & 24h/72h KPI Loop
 - **Caption + Meta:** Line 1 `<= 125 chars` (`<= 12` words, keyword early for `...more` fold + Google SERP), `300–800+` char searchable body (zero raw Markdown backticks), 3-line Save rule, DM-Share line (`"📤 Send this to..."`), `Follow @handle & Comment "<KEYWORD>"`, **`<= 5` hashtags total (caption + comments combined)**, **Pinned Comment** (0 hashtags), **Alt Text**, and **3 IG Topics**. Keep Search Engine Indexing enabled on Public Creator/Business accounts.
 - **Publish & Amplify:** Default Reels to **Original Audio** (voice + SFX; optional `1–5%` trending bed) with zero third-party watermarks; attach subtle native IG music on **Carousels** for Reels-tab indexing; stay active 30–60m replying (`> 3–4` words) and repost to Stories without covering the preview; use **Link a Reel** / Collabs cleanly; follow ManyChat/Meta API & Trial Reel (`1–3/day`, 24h eval before 72h graduation) rules and diagnose performance via the **24h/72h KPI Tree** in [audio-and-seo.md](./references/audio-and-seo.md).
+
+## Rendering lessons
+
+Before writing or changing a render script, read [render-learnings.md](./references/render-learnings.md): deterministic frames, parallel encode, pre-render checks, audio mix.

@@ -36,7 +36,7 @@ python3 beats.py script.txt --target 30     # timed beat sheet before you shoot
 3. If the idea is thin, do not pad it. Ask one batched question: what happened,
    to whom, and what did it cost or return. A Reel needs one specific true
    thing. Get it before writing.
-4. If `~/.claude/instagram/swipe.md` exists, read it. `/ig-viral` writes that
+4. If `~/.claude/instagram/swipe.md` exists, read it. `tech-booster-research` writes that
    file, and it is the user's own evidence about which formulas are working in
    their niche right now. It beats the defaults in this file.
 
@@ -75,7 +75,7 @@ rehearse.
 a hook past 3 seconds, any beat over 4 seconds, a run of beats with nothing
 concrete in them, no loop. Re-run until it is clean.
 
-**5. Humanize it.** Run the script through `/ig-human` before showing it. A
+**5. Humanize it.** Run the script through `ig-human` before showing it. A
 written-sounding line is obvious the moment someone says it out loud.
 
 **6. Print the block.** The script in a fenced block, the on-screen text as a
@@ -87,14 +87,14 @@ hook:       #3 Nobody Tells You, scored 86 STRONG
 length:     28.4s across 9 beats at 165 wpm
 on-screen:  6 cards
 humanizer:  4 artefacts stripped, human score 81 PASS
-caption:    run /ig-caption next
+caption:    run `instagram-viral-captions` next
 
 Reply "yes" to log it, or tell me what to change.
 ```
 
 **7. Never publish.** This skill produces a script. The user shoots it and
 posts it. On "yes", append to `~/.claude/instagram/log.md` with the date, the
-hook formula used and the first line, so `/ig-audit` has a history later.
+hook formula used and the first line, so `reel-analytics-loop` has a history later.
 
 ## On-screen text is a separate script
 
@@ -130,7 +130,7 @@ Write it separately, every time. It is read before it is heard.
 ## Example
 
 ```
-/ig-reel we cut proposal time from 5 hours to 20 minutes with one template
+`reel-hook-lab` we cut proposal time from 5 hours to 20 minutes with one template
 ```
 
 ```

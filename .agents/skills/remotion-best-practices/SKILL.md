@@ -1,6 +1,6 @@
 ---
 name: remotion-best-practices
-description: Router for all Remotion skills
+description: Makes videos with Remotion (React) - create a project, compositions, animation, effects, captions, audio, maps, ready-made Elements, Studio preview, and export to video, still or timeline. Use for any Remotion task.
 version: 4.0.549
 ---
 

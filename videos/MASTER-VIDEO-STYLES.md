@@ -3,7 +3,7 @@
 A reusable **100% faceless** technical content playbook powered by our installed
 skills (`insta-viral-tech-reels`, `hyperframes`, `hyperframes-registry`,
 `style-sampling`, `media-use`, `reverse-any-video`, `remotion-best-practices`,
-`remotion-elements`, `ffmpeg-video-editor`) and synced with `insta-viral-tech-reels`.
+`remotion-best-practices`, `ffmpeg-video-editor`) and synced with `insta-viral-tech-reels`.
 
 > **Golden Rule:** Never ship two consecutive Reels in the same visual grammar,
 > never open with raw `/paths` or a 3-item table of contents, and never hold a

@@ -6,7 +6,7 @@ the FYP swipes fast, the seed cohort is small, and the second-3 drop is the
 cleanest signal the algorithm reads. If the hook fails, nothing else in the
 script matters.
 
-The general hook archetypes in `viral-hooks` still apply. This file covers
+The general hook archetypes in [`viral-hooks`](../../reel-hook-lab/references/viral-hooks/SKILL.md) still apply. This file covers
 what shifts when you write for TikTok specifically.
 
 ## What changes on TikTok

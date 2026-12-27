@@ -1,6 +1,6 @@
 ---
 name: sound-effects
-description: Add a measured sound pass to a motion-graphics video made with Claude Code (HyperFrames, Remotion, GSAP, Claude Motion or the motion-broll skill). Builds a cue list, checks the music's beat grid against the kick drums, lands cuts on the beat, places one real sound effect per cue from a bundled CC0 library, mixes to -16 LUFS with true peaks below -4 dBFS measured on the exported MP4, and proves it with frames, waveforms and 5 timestamps for a human to check. Use when someone wants sound effects, sound design or music added to a motion-graphics video, or says their AI video sounds like cheap beeps.
+description: Add a measured sound pass to a motion-graphics video made with Claude Code (HyperFrames, Remotion, GSAP, Claude Motion or the talking-head-b-roll skill). Builds a cue list, checks the music's beat grid against the kick drums, lands cuts on the beat, places one real sound effect per cue from a bundled CC0 library, mixes to -16 LUFS with true peaks below -4 dBFS measured on the exported MP4, and proves it with frames, waveforms and 5 timestamps for a human to check. Use when someone wants sound effects, sound design or music added to a motion-graphics video, or says their AI video sounds like cheap beeps.
 ---
 
 # Sound effects
@@ -125,6 +125,8 @@ Only CC0 sounds may be added to this repo's `sfx/` folder, each with a manifest 
 .sound-effects/bin/python scripts/sound_pass.py --video silent.mp4 --cues cues.json \
   --music track.mp3 --manifest sfx/manifest.json --out out/
 ```
+**Narrated video:** pass `--voice voice.wav` (already EQ'd, starting at 0 s). Without it the output has no voice, because the MP4's own audio is replaced. The music drops `--duck-db` (default 6) under speech. For Reels at -14 LUFS add `--target-lufs -14 --max-peak -1`.
+
 Add `--use-case "..."`, and `--music-source`/`--music-license` once confirmed. It outputs `after.mp4`, `report.html`, `SOUND.md` (licence check, log, cue → file table, LUFS and peak numbers, the 5 timestamps), `CREDITS.txt`, `beatgrid.png` and `checks/`. Read its log and fix anything over target. If you changed the animation timings, re-render first.
 
 ## 7. Swap report

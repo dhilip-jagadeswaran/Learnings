@@ -115,6 +115,6 @@ quality test. Recut the CTA and the hook before reshooting.
 
 The sends playbook depends on the hook making a shareable promise
 (`reels-hook.md`), the body delivering on it (see retention in
-`viral-short-form`), and the caption reinforcing the named-persona angle
+[`viral-short-form`](../../viral-short-form/SKILL.md)), and the caption reinforcing the named-persona angle
 (`caption-and-search.md`). Sends are the metric, but they're earned by the
 whole script. The CTA alone doesn't carry them.

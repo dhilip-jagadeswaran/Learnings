@@ -1,0 +1,96 @@
+{
+  "skills": {
+    "baoyu-youtube-transcript": {
+      "commit": "bf1ff076e25f8da4a339eb1c8cf03361fea5ea4c",
+      "computedHash": "91f17e97ca2b82a6a34fc9fd30710121d9f93907982af75f9b8eef244af620e0",
+      "skillPath": "skills/baoyu-youtube-transcript/SKILL.md",
+      "source": "JimLiu/baoyu-skills",
+      "sourceType": "github"
+    },
+    "changelog-video": {
+      "commit": "c4167f976934083b7245c5c01fce1df52d387021",
+      "computedHash": "88d0166bb758eccce313cfc66787c4247d4a883dc022d1d30f89fe28fffbef0a",
+      "skillPath": ".agents/skills/changelog-video/SKILL.md",
+      "source": "heygen-com/hyperframes",
+      "sourceType": "github"
+    },
+    "copywriting": {
+      "commit": "52e78c716af775e50b80f72025413872aa0b09b5",
+      "computedHash": "2446a866518cae9503a96bb691c7233521bb99d0fc54b33a18d8bd8c4555609b",
+      "skillPath": "skills/copywriting/SKILL.md",
+      "source": "coreyhaines31/marketingskills",
+      "sourceType": "github"
+    },
+    "find-skills": {
+      "commit": "cf40f6eb937e8ec9212250622e95d59b276f6802",
+      "computedHash": "049631f8f56e3cab50f24a50e0f05aaa2ba8f0181e68e15b4566dad0e5c03883",
+      "skillPath": "skills/find-skills/SKILL.md",
+      "source": "vercel-labs/skills",
+      "sourceType": "github"
+    },
+    "frontend-design": {
+      "commit": "719bc4d770751e89b8937629f83a2f87bcdef070",
+      "computedHash": "83485963700bcf11d5bf78118facb301676b69d918fee2e45a95e7f1a2840f6c",
+      "skillPath": "skills/frontend-design/SKILL.md",
+      "source": "anthropics/skills",
+      "sourceType": "github"
+    },
+    "marketing-psychology": {
+      "commit": "52e78c716af775e50b80f72025413872aa0b09b5",
+      "computedHash": "9542dca644cf683b8d171b962054679a51b2e740bfad0692c2edcfd85d129c9c",
+      "skillPath": "skills/marketing-psychology/SKILL.md",
+      "source": "coreyhaines31/marketingskills",
+      "sourceType": "github"
+    },
+    "motion-doctrine": {
+      "commit": "c4167f976934083b7245c5c01fce1df52d387021",
+      "computedHash": "081e5f0dd2da758cc1b9e74b18ce39959ba6f4e6a298af8bf1051eade57eb5fc",
+      "skillPath": ".agents/skills/motion-doctrine/SKILL.md",
+      "source": "heygen-com/hyperframes",
+      "sourceType": "github"
+    },
+    "playwright-cli": {
+      "commit": "e21cc1fbaaff0f57dedc4e1a07f174978f729403",
+      "computedHash": "96f6387ae279535deef88f8cb397c60b5bc4a3902c7f987e1b44920f746cd277",
+      "skillPath": "skills/playwright-cli/SKILL.md",
+      "source": "microsoft/playwright-cli",
+      "sourceType": "github"
+    },
+    "playwright-recording": {
+      "commit": "8395c26aedc430ed3f9a73737b4c12833df27b6f",
+      "computedHash": "518936ba2f43ed0efac54eaa163bf01e703335e7a537ee3fd9eb7988286727ac",
+      "skillPath": ".claude/skills/playwright-recording/SKILL.md",
+      "source": "digitalsamba/agent-video-toolkit",
+      "sourceType": "github"
+    },
+    "seo-audit": {
+      "commit": "52e78c716af775e50b80f72025413872aa0b09b5",
+      "computedHash": "387228e77445bde085ab9ed4041283af5209c412ad7e594f6b49cef4084d68ea",
+      "skillPath": "skills/seo-audit/SKILL.md",
+      "source": "coreyhaines31/marketingskills",
+      "sourceType": "github"
+    },
+    "synthetic-ui-demo": {
+      "commit": "8395c26aedc430ed3f9a73737b4c12833df27b6f",
+      "computedHash": "89b708107d612716615e9ad842d2e61f2072511951eb3baab35381d48f385dc1",
+      "skillPath": ".claude/skills/synthetic-ui-demo/SKILL.md",
+      "source": "digitalsamba/agent-video-toolkit",
+      "sourceType": "github"
+    },
+    "video-design": {
+      "commit": "8395c26aedc430ed3f9a73737b4c12833df27b6f",
+      "computedHash": "14166883547b8798a65af8a84ceab2e82e3f10df95915f2507037b1447505cd9",
+      "skillPath": ".claude/skills/video-design/SKILL.md",
+      "source": "digitalsamba/agent-video-toolkit",
+      "sourceType": "github"
+    },
+    "youtube-stats": {
+      "commit": "8395c26aedc430ed3f9a73737b4c12833df27b6f",
+      "computedHash": "f8705510ff0bb8f4d3730f4e043e1b7799d33fab8a834d723f2b9cb882faa962",
+      "skillPath": ".claude/skills/youtube-stats/SKILL.md",
+      "source": "digitalsamba/agent-video-toolkit",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}

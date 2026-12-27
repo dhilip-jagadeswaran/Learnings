@@ -7,7 +7,9 @@ description: >-
   educational Carousel deck, Google/IG SEO caption, or pre-publish audit
   covering 3s Skip Rate, DM Shares, Saves, pacing, SFX, BT.709/libx264 delivery,
   and broadcast audio loudness (-14.0 LUFS). Also for calm beginner "how it
-  works" explainers.
+  works" explainers, cover design and cover alt text, planning or ending a
+  multi-part Reel series, and turning a Reel into an Instagram or LinkedIn
+  carousel.
 ---
 
 # Viral Instagram Faceless Tech Reels & Carousels
@@ -30,7 +32,7 @@ Every project lives under `videos/education/<slug>/` or `videos/viral/<slug>/`. 
 Pick the rendering engine once during Step 0 (never mix uncalibrated defaults):
 - **Default (`S1–S7, S9` — CLI, Linux, code, architecture series):** `HTML + Playwright + edge_tts` driven by [script-blueprints.md](./references/script-blueprints.md), handed off to `ffmpeg-video-editor` (or Windows PowerShell `ffmpeg` commands in [banks-and-validation.md](./references/banks-and-validation.md)) for audio ducking, two-pass `loudnorm`, `BT.709` color muxing, and atomic `*.rendering.mp4 -> *.mp4` rename.
 - **Motion / Chart / 3D / Remix (`S8`, `reverse-any-video`, `style-sampling`):** Read `hyperframes` + `hyperframes-registry`. Override HyperFrames' default `1920×1080` to **`1080×1920`**, skip its 3-storyline pause once your `insta-viral-tech-reels` blueprint is locked, enforce `@thelinux.dev` stage (`x: 76–940, y: 225–1225`) & caption band (`y: 1245–1395`), obey `<template>` / `window.__timelines`, and finalize audio/colorspace via `ffmpeg-video-editor`.
-- **React / Element Packs (`remotion-elements`):** Use `remotion-create` + `remotion-markup` + `remotion-captions` locked to `1080×1920`, `30 fps`, `libx264 BT.709 tv`, matching the same stage/caption safe zones, then master audio to `-14.0 LUFS`.
+- **React / Element Packs (`remotion-best-practices`):** Use its create, markup, captions and elements guides locked to `1080×1920`, `30 fps`, `libx264 BT.709 tv`, matching the same stage/caption safe zones, then master audio to `-14.0 LUFS`.
 - **Artifact Handoff Interface:** Renderers output `video_silent.mp4` (`1080×1920`, `30 fps` CFR), `voice.wav` (`48 kHz` stereo), `bgm.wav`, and `sfx_cues.json` → FFmpeg mastering pipeline outputs delivery MP4.
 
 ---
@@ -40,6 +42,12 @@ Pick the rendering engine once during Step 0 (never mix uncalibrated defaults):
 For a "how X works" reel aimed at beginners, follow [calm-explainer-playbook.md](./references/calm-explainer-playbook.md). Its runtime, motion, caps and voice rules override the faster defaults below.
 
 Starting a new code-drawn video: follow [new-video-checklist.md](./references/new-video-checklist.md).
+
+## Guides for one part of the job
+
+- Cover image or cover variants: [cover-design.md](./references/cover-design.md)
+- Multi-part series, part-to-part CTAs, finale: [series-architect.md](./references/series-architect.md)
+- Instagram or LinkedIn carousel: [carousel/guide.md](./references/carousel/guide.md)
 
 ## Workflow
 
@@ -81,8 +89,8 @@ Starting a new code-drawn video: follow [new-video-checklist.md](./references/ne
   - `instagram-viral-captions` (`scripts/caption_lint.py --strict`, `scripts/caption.py`, `references/viral-captions-and-ctas/assets/bait-check.md`) + [references/viral-instagram-reels/references/sends-playbook.md](./references/viral-instagram-reels/references/sends-playbook.md) enforcing `<= 5` hashtags, `<= 125`-char fold, named-persona Send triggers, and `<= 3` emojis;
   - `tts-pronunciation` (`references/lexicon.md`) for speak/show token maps before TTS synthesis;
   - `tech-fact-check` for primary-source command/version claim tables;
-  - `cover-design` (`cover-design`, `titles-and-thumbnails`) for `y: 420–1500` (`1:1` crop) and `360px` squint-test compliance;
-  - `series-architect`, `carousel-companion` (`references/carousel-narratives.md`), `trend-radar`, `tech-booster-research` (`scripts/swipe.py`), and `reel-analytics-loop` (`scripts/reel_log.py`, `references/retention-audit.md`, `references/channel-formula.md`, `references/ig-audit.md`) for multi-part arcs, carousel narratives, outlier mining, zone diagnosis, and 24h/72h KPI logging;
+  - [cover-design.md](./references/cover-design.md) (with `titles-and-thumbnails`) for `y: 420–1500` (`1:1` crop) and `360px` squint-test compliance;
+  - [series-architect.md](./references/series-architect.md), [carousel-narratives.md](./references/carousel/carousel-narratives.md), `tech-booster-research` (`scripts/swipe.py`, `references/trend-radar.md`), and `reel-analytics-loop` (`scripts/reel_log.py`, `references/retention-audit.md`, `references/channel-formula.md`, `references/ig-audit.md`) for multi-part arcs, carousel narratives, outlier mining, zone diagnosis, and 24h/72h KPI logging;
   - Local pattern archives inside this skill: [references/faceless-patterns/](./references/faceless-patterns/references/PATTERNS.md), [references/viral-instagram-reels/](./references/viral-instagram-reels/SKILL.md), and [references/viral-short-form/](./references/viral-short-form/SKILL.md).
 - **Pre-render Python gate:** Run `python scripts/preflight_check.py <part_dir>` before Playwright rendering to enforce `RATE`, `gap_after`, `s1`, duration, token merges, contrast, and Blueprint SVG markers.
 - **Post-render media audit:** Run `ffprobe` + `ebur128` verification commands in [banks-and-validation.md](./references/banks-and-validation.md); inspect extracted decoded PNGs at `t=0.0s` (silent Feed/Cover legibility at `360px` width), midpoint (`<= 3.0s` static check + caption clearance), and `t=end-0.5s` (loop continuity).

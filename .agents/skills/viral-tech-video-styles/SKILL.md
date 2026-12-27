@@ -1,16 +1,17 @@
 ---
 name: viral-tech-video-styles
 description: >-
-  Catalogs 27 viral tech-video styles with buildable kits - palette hex values,
-  typography, cut rhythm, captions, sound, hook recipes, best topics, pitfalls
-  and tool recipes - plus a deterministic picker that ranks styles by topic,
-  platform, energy and on-camera constraints. Use when the user asks for a viral
-  tech video style, aesthetic, look, theme or feel; wants the style catalog or a
-  style's palette, fonts, pacing or hook recipe; wants to compare or choose a
-  style for AI news, gadgets, dev tools, SaaS, cybersecurity or commentary; or
-  wants to restyle a tech video on TikTok, Reels, Shorts or YouTube.
+  Plans and builds viral tech videos in one of 27 catalogued styles. Each style
+  is a buildable kit: palette hex values, typography, cut rhythm, captions,
+  sound, hook recipe and pitfalls. Includes a picker that ranks styles by topic,
+  platform, energy and on-camera limits, plus the workflow from brief to hook,
+  beat sheet, production and QA with retention rules for TikTok, Reels, Shorts
+  and YouTube. Use when the user asks for a tech video style, aesthetic, look or
+  feel; wants to compare, choose or restyle; or wants a viral tech video plan,
+  hook variants, shot list, pacing help or a retention check for AI news,
+  gadgets, dev tools, SaaS, cybersecurity or commentary.
 metadata:
-  version: "1.0"
+  version: "2.0"
 includes:
   - references/**
   - scripts/**
@@ -20,7 +21,7 @@ includes:
 
 Pick one recognizable style and get its buildable kit: palette, type, rhythm, captions, sound, hook recipe and pitfalls. A style (also called a feel) is the half-second impression that tells a viewer what kind of tech video they are watching.
 
-This skill covers the style library alone. For the full planning and production workflow - hooks, beat sheets, platform rules, QA - use [../viral-tech-video-feels/SKILL.md](../viral-tech-video-feels/SKILL.md).
+Only need a style? Stay on this page. Planning or building the video too? Follow [references/workflow.md](./references/workflow.md).
 
 ## What is inside
 
@@ -116,7 +117,7 @@ Before building, lock: one palette (3-5 hex values), two fonts maximum, one capt
 
 - **"Which style should I use?"** Give the top pick, one runner-up and a 1-2 line reason each. Do not dump the catalog.
 - **"What is the kit for X?"** Quote palette, fonts, rhythm, captions, sound and the hook recipe from the entry, then one line on what to avoid.
-- **"Build or plan the video too."** Hand off to [../viral-tech-video-feels/SKILL.md](../viral-tech-video-feels/SKILL.md) with the chosen slug; it covers hooks, beat sheets, platform rules and QA.
+- **"Build or plan the video too."** Follow [references/workflow.md](./references/workflow.md) with the chosen slug.
 - **Restyle an existing video.** Identify the current style first, then swap to the chosen style's kit and apply its cut cadence and caption rules.
 
 ## Failure modes and gotchas
@@ -129,6 +130,7 @@ Before building, lock: one palette (3-5 hex values), two fonts maximum, one capt
 - **Silent viewing:** roughly 85% of social video is watched muted. If a style's story does not land with captions and on-screen text alone, it will not land.
 - **Crop trap:** never crop a 16:9 edit to 9:16; styles list the platforms they are composed for.
 - **Rights:** check music, archival clips, screenshots and font licences before export.
+- **Over-cutting and linear keyframes:** motion blur on small text, jump cuts every second and un-eased keyframes are the most common quality killers.
 
 ## References
 
@@ -136,7 +138,8 @@ Before building, lock: one palette (3-5 hex values), two fonts maximum, one capt
 - [references/styles.json](./references/styles.json) - machine index used by `scripts/pick-style.mjs`.
 - [scripts/pick-style.mjs](./scripts/pick-style.mjs) - ranking CLI; `--help` prints flags, examples and exit codes.
 - [references/research-2026.md](./references/research-2026.md) - sources, definitions and YouTube signal behind the catalog.
-- [../viral-tech-video-feels/SKILL.md](../viral-tech-video-feels/SKILL.md) - planning, hook, storyboard, production and QA workflow that builds on this style library.
+- [references/workflow.md](./references/workflow.md) - brief, hook, storyboard, production and delivery steps, with the output format for a video plan.
+- [references/playbook.md](./references/playbook.md) - platform matrix, short and long-form skeletons, 12 hook formulas, caption and sound specs, testing, tool routing, QA checklist.
 
 ## Rendering lessons
 

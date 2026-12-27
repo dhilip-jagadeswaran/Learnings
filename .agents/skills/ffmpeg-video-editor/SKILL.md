@@ -32,6 +32,8 @@ tags:
 
 # FFmpeg Video Editor Agent Skill
 
+**Two ways to work:** plain `ffmpeg` commands, described below, are the default. The one-command `ffmpeg-skill` tool (follow-a-face 9:16 crop, captions from speech, removing pauses and "um"s, talk to short) is in `references/ffmpeg-skill.md`. It is not installed here and is downloaded through `npx`, so use it only when it saves real work.
+
 You are an expert FFmpeg operator. Use this skill to answer any video/audio
 editing request by constructing correct `ffmpeg` command lines. Always probe
 input files first, then select the appropriate operation category below.

@@ -74,26 +74,54 @@ def split_inline_hashtags(text: str) -> tuple[list[str], list[str]]:
     """Return (tag_block, inline_tags).
 
     Instagram turns every #token into a hashtag link, including code directives
-    such as #include. The trailing tag block is the final non-empty line when
-    that line contains nothing but hashtags/separators; every other #token is
-    "inline" and still counts toward the caption's hashtag total.
+    such as #include. A dedicated tag-only line (whether at the very bottom or
+    immediately above a short sign-off like 'Follow @handle for more.') is a
+    tag block; every #token inside prose lines is "inline" and still counts
+    toward the caption's hashtag total.
     """
     lines = text.splitlines()
-    block_start = None
+    block_lines: set[int] = set()
     for idx in range(len(lines) - 1, -1, -1):
         ln = lines[idx].strip()
         if not ln:
             continue
         rest = HASHTAG_RE.sub("", ln)
         if HASHTAG_RE.search(ln) and not re.sub(r"[\s,]+", "", rest):
-            block_start = idx
+            block_lines.add(idx)
+            break
+        # Allow one trailing sign-off line (e.g. "Follow @handle for more.")
+        # below a dedicated hashtag block line.
+        if idx == len(lines) - 1 or all(not lines[j].strip() for j in range(idx + 1, len(lines))):
+            continue
         break
+    if not block_lines and lines:
+        # Check second-to-last non-empty line if last non-empty line is a follow/CTA sign-off.
+        non_empty = [i for i, l in enumerate(lines) if l.strip()]
+        if len(non_empty) >= 2:
+            last_ln = lines[non_empty[-1]].strip().lower()
+            if "follow" in last_ln or "@" in last_ln:
+                cand = non_empty[-2]
+                ln = lines[cand].strip()
+                rest = HASHTAG_RE.sub("", ln)
+                if HASHTAG_RE.search(ln) and not re.sub(r"[\s,]+", "", rest):
+                    block_lines.add(cand)
     tags_all = [(m.group(1), m.start()) for m in HASHTAG_RE.finditer(text)]
-    if block_start is None:
+    if not block_lines:
         return [], [t for t, _ in tags_all]
-    offset = sum(len(ln) + 1 for ln in lines[:block_start])
-    block = [t for t, pos in tags_all if pos >= offset]
-    inline = [t for t, pos in tags_all if pos < offset]
+    line_ranges: list[tuple[int, int]] = []
+    pos = 0
+    for idx, ln in enumerate(lines):
+        end = pos + len(ln)
+        if idx in block_lines:
+            line_ranges.append((pos, end))
+        pos = end + 1
+    block: list[str] = []
+    inline: list[str] = []
+    for tag, mpos in tags_all:
+        if any(a <= mpos <= b for a, b in line_ranges):
+            block.append(tag)
+        else:
+            inline.append(tag)
     return block, inline
 
 
@@ -289,9 +317,10 @@ def lint_caption(
             )
         )
     if n == 0:
-        warnings.append(
-            ("NO_HASHTAGS", "No hashtags found; add the 3-5 tag set from the kit (topic + niche + brand).")
-        )
+        if style != "copy-paste-utility":
+            warnings.append(
+                ("NO_HASHTAGS", "No hashtags found; add the 3-5 tag set from the kit (topic + niche + brand).")
+            )
     else:
         if n > max_hashtags:
             errors.append(
@@ -300,7 +329,7 @@ def lint_caption(
                     f"{n} hashtags exceeds the @thelinux.dev policy of {max_hashtags} focused tags (platform ceiling {HASHTAG_PLATFORM_MAX}).",
                 )
             )
-        if n < min_hashtags:
+        if n < min_hashtags and style != "copy-paste-utility":
             warnings.append(
                 ("HASHTAG_POLICY_MIN", f"Only {n} hashtags; use at least {min_hashtags} (topic + niche + brand).")
             )
@@ -386,6 +415,13 @@ def lint_caption(
             (
                 "VIRAL_TOO_WORDY",
                 "Viral tool captions should stay tight and scannable (<= 1,300 chars).",
+            )
+        )
+    elif style == "copy-paste-utility" and len(text) > 1200:
+        warnings.append(
+            (
+                "UTILITY_TOO_WORDY",
+                "Copy-paste utility captions work best tight and scannable (<= 1,200 chars).",
             )
         )
 
@@ -486,10 +522,21 @@ def _selftest() -> int:
     assert r["info"]["hashtag_count"] == 7, r["info"]
     assert any(w["code"] == "INLINE_HASH_TOKEN" for w in r["warnings"])
 
+    # Standalone hashtag line above a 'Follow @handle' line is a tag block, not inline
+    utility = (
+        "Google's AI coding agent, right inside VS Code, in one command.\n\n"
+        "1. Open a new terminal\n"
+        "2. Paste the command\n\n"
+        "#vscode #ai #coding\n\n"
+        "Follow @thelinux.dev for more."
+    )
+    ru = lint_caption(utility, style="copy-paste-utility", strict=True)
+    assert ru["ok"], ru
+
     # JSON serialisable
     json.dumps(lint_caption(good, keyword="BYTES"))
 
-    print("selftest: 11/11 assertions passed")
+    print("selftest: 12/12 assertions passed")
     return 0
 
 
@@ -505,7 +552,7 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--max-hashtags", type=int, default=DEFAULT_MAX_HASHTAGS, help=f"Policy hashtag ceiling (default {DEFAULT_MAX_HASHTAGS}).")
     p.add_argument("--min-hashtags", type=int, default=DEFAULT_MIN_HASHTAGS, help=f"Policy hashtag floor (default {DEFAULT_MIN_HASHTAGS}).")
     p.add_argument("--fold", type=int, default=DEFAULT_FOLD, help=f"Visible characters before '... more' (default {DEFAULT_FOLD}).")
-    p.add_argument("--style", choices=("learning-series", "viral-tool"), default="learning-series", help="Caption track: numbered learning notes vs punchy viral tool launch.")
+    p.add_argument("--style", choices=("learning-series", "viral-tool", "copy-paste-utility"), default="learning-series", help="Caption track: numbered learning notes, punchy viral tool launch, or copy-paste utility cheatsheet.")
     p.add_argument("--json", action="store_true", help="Print the report as JSON.")
     p.add_argument("--strict", action="store_true", help="Treat warnings as failures.")
     p.add_argument("--selftest", action="store_true", help="Run built-in assertions and exit.")

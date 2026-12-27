@@ -25,13 +25,13 @@ Single source of truth for spoken scripts, captions, pinned comments, replies, D
 - **Show concrete proof early:** Prefer exact commands (`lsblk`, `wipefs --all`), real figures (`685 views`, `32 lanes`, `60.9 MiB/s`, `0.2` vs `1.6`), and exact hardware details (M-key NVMe vs B+M SATA) over abstract claims.
 
 ## 3. Hard Typographic & Slop Bans (`ig-human`)
-Run `python c:\Dhilip\.agents\skills\ig-human\detect.py` on drafts and `humanize.py --report` before shipping:
+Run `python3 .agents/skills/ig-human/detect.py` on drafts and `humanize.py --report` before shipping:
 - **Zero em dashes (`—`):** Never use `—`. Use `, `, `: `, `( )`, or a short period instead.
 - **Zero curly quotes (`“ ” ‘ ’`), ellipses (`…`), or non-breaking spaces.**
 - **Zero stacked emoji bullet blocks (`📤 ...` / `💬 ...` / `📌 ...`):** Write CTA lines as clean plain sentences (max `1–3` emoji total in a caption, `0` in `Line 1`).
 - **Zero AI stock terms:** Never use *"under the hood"*, *"delve"*, *"leverage"*, *"robust"*, *"seamless"*, *"crucial"*, *"game changer"*, *"stop scrolling"*, *"in today's video"*, *"follow for more"*, *"unlock the power"*, *"not just X, it's Y"*.
 
-## 4. Two Caption Tracks (`caption_lint.py` + `ig-caption`)
+## 4. Two Caption Tracks (`caption_lint.py` + `instagram-viral-captions`)
 1. **Track A — Learning Series Reels** *(OS internals, C compilation, AI concepts)*:
    - Concrete Line 1 (`<= 125` chars, lands before `... more`) + short numbered mental model (`1..4`) + **1 single ask** (`Comment "AI"` or `Comment "BYTES"` DM funnel; never leak hidden DM links publicly).
 2. **Track B — Viral Open-Discovery Tool / Fix Reels** *(Prism, hardware rescues)*:
@@ -40,6 +40,6 @@ Run `python c:\Dhilip\.agents\skills\ig-human\detect.py` on drafts and `humanize
 - **Hashtags:** `<= 5` targeted topic tags at the bottom (never `#viral`, `#fyp`, `#reels`).
 
 ## 5. Mandatory Pre-Ship Quality Gates
-- **Voiceover & Hooks:** `hook_lint.py >= 85`, `ig-reel/hookscore.py >= 60`, `ig-reel/beats.py` (beat 1 `<= 3s` or `< 10` words; no static beats `> 4s`), `ig-human/detect.py` (`SLOP DENSITY 100`, `FINGERPRINT 100`, target `>= 70 PASS`).
-- **Captions:** `caption_lint.py --strict 100/100` + `ig-caption/caption.py` (visible fold check, `1` ask) + `ig-human/detect.py` (`0` em dashes, `0` emoji-bullets).
-- **Profile & Retention Audits:** Monthly `ig-profile` check (`rubric.json`) + `ig-audit` outlier/send analysis once a month using live insights.
+- **Voiceover & Hooks:** `hook_lint.py >= 85`, `reel-hook-lab/scripts/hookscore.py >= 60`, `reel-hook-lab/scripts/beats.py` (beat 1 `<= 3s` or `< 10` words; no static beats `> 4s`), `ig-human/detect.py` (`SLOP DENSITY 100`, `FINGERPRINT 100`, target `>= 70 PASS`).
+- **Captions:** `caption_lint.py --strict 100/100` + `instagram-viral-captions/scripts/caption.py` (visible fold check, `1` ask) + `ig-human/detect.py` (`0` em dashes, `0` emoji-bullets).
+- **Profile & Retention Audits:** Monthly `ig-growth` profile check (`rubric.json`) + `reel-analytics-loop` outlier/send analysis once a month using live insights.

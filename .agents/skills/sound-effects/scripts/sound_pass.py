@@ -12,6 +12,10 @@ SR=48000
 ap=argparse.ArgumentParser()
 for a in ['video','cues','music','manifest','out']: ap.add_argument('--'+a,required=True)
 ap.add_argument('--music-db',type=float,default=-12.0)
+ap.add_argument('--voice',default=None,help='finished voiceover starting at 0 s; the music ducks under it')
+ap.add_argument('--duck-db',type=float,default=6.0,help='how far the music drops while the voice speaks')
+ap.add_argument('--target-lufs',type=float,default=-16.0)
+ap.add_argument('--max-peak',type=float,default=-4.0,help='true peak ceiling in dBFS')
 ap.add_argument('--music-source',default=None,help='where the music came from (track, artist, link), for CREDITS.txt')
 ap.add_argument('--music-license',default=None,help='the music licence the user confirmed, e.g. "Mixkit Stock Music Free License"')
 ap.add_argument('--use-case',default=None,help='where the video will be published, e.g. "YouTube and Instagram"; checked against known licence limits')
@@ -21,7 +25,7 @@ A=ap.parse_args(); os.makedirs(A.out,exist_ok=True); os.makedirs(f'{A.out}/check
 random.seed(A.seed)
 run=lambda c:subprocess.run(c,capture_output=True,text=True)
 dur=float(run(['ffprobe','-v','error','-show_entries','format=duration','-of','csv=p=0',A.video]).stdout)
-fps=eval(run(['ffprobe','-v','error','-select_streams','v:0','-show_entries','stream=r_frame_rate','-of','csv=p=0',A.video]).stdout.strip())
+fps=eval(run(['ffprobe','-v','error','-select_streams','v:0','-show_entries','stream=r_frame_rate','-of','csv=p=0',A.video]).stdout.strip().rstrip(','))
 cues=json.load(open(A.cues)); man=json.load(open(A.manifest)); base=os.path.dirname(os.path.abspath(A.manifest))
 log=[]
 # 1. beat grid + sub-120Hz check
@@ -104,6 +108,16 @@ for idx,c in enumerate(cues):
 # music bed
 yt,_=librosa.load(A.music,sr=SR,mono=False); yt=np.atleast_2d(yt); yt=(np.vstack([yt,yt]) if yt.shape[0]==1 else yt).T
 seg=yt[int(mstart*SR):int(mstart*SR)+len(mix)]; seg=seg*10**(A.music_db/20)
+if A.voice:
+  vo=load(A.voice)[:len(mix)]
+  if len(vo)>int(dur*SR)+SR//10: raise SystemExit(f"Voice is longer than the video ({len(vo)/SR:.2f}s vs {dur:.2f}s): its end would be cut off.")
+  vo=np.pad(vo,((0,len(mix)-len(vo)),(0,0))); hop=SR//50
+  rms=np.array([np.sqrt(np.mean(vo[k:k+hop]**2)) for k in range(0,len(vo),hop)]); talk=rms>max(rms.max()*0.05,1e-5)
+  if not talk.any(): raise SystemExit('The voice file is silent.')
+  vo=vo*(0.1/np.sqrt(np.mean(rms[talk]**2)))  # speech sits at -20 dBFS RMS
+  env=np.convolve(np.pad(np.convolve(talk,np.ones(15),'same')>0,7,mode='edge'),np.ones(15)/15,'valid')
+  duck=10**(-A.duck_db*np.interp(np.arange(len(seg)),np.arange(len(env))*hop,env)/20); seg=seg*duck[:,None]
+  mix+=vo; log.append(f"Voice mixed in at -20 dBFS RMS; music drops {A.duck_db:.0f} dB under speech.")
 f=int(.6*SR); seg[-f:]*=np.linspace(1,0,f)[:,None]; mix[:len(seg)]+=seg
 mix=mix[:int(dur*SR)]; sf.write(f'{A.out}/mix_raw.wav',mix,SR)
 # 4. loudness: measure the exported MP4, adjust, repeat
@@ -113,12 +127,12 @@ def export(gain_db,limit):
 def measure(p,mono=False):
   cmd=['ffmpeg','-nostats','-i',p]+(['-ac','1'] if mono else [])+['-af','ebur128=peak=true','-f','null','-']
   o=run(cmd).stderr; I=float(re.findall(r'I:\s+([-\d.]+) LUFS',o)[-1]); P=float(re.findall(r'Peak:\s+([-\d.]+) dBFS',o)[-1]); return I,P
-g=0.0; lim=False
+g=0.0; lim=False; tol=0.5 if A.target_lufs==-16 else 0.2
 for it in range(10):
   export(g,lim); I,P=measure(f'{A.out}/after.mp4'); log.append(f"pass {it+1}: gain {g:+.1f} dB, limiter {lim if lim else 'off'} -> {I:.1f} LUFS, true peak {P:.1f} dBFS")
-  if abs(I+16)<=0.5 and P< -4: break
-  if P>=-4: lim=round((lim or 0.6)*0.9,3)
-  if abs(I+16)>0.5: g+=(-16-I)
+  if abs(I-A.target_lufs)<=tol and P<A.max_peak: break
+  if P>=A.max_peak: lim=round((lim or 0.6)*0.9,3)
+  if abs(I-A.target_lufs)>tol: g+=(A.target_lufs-I)
 Im,Pm=measure(f'{A.out}/after.mp4',mono=True)
 log.append(f"FINAL after.mp4: {I:.1f} LUFS integrated, true peak {P:.1f} dBFS. Mono downmix: {Im:.1f} LUFS, peak {Pm:.1f} dBFS.")
 # 5. proof: frames before/after each cue + waveform window

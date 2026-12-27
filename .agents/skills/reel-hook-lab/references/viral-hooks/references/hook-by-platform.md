@@ -4,7 +4,7 @@ The archetype is portable. The execution isn't. TikTok, Reels, and
 Shorts each reward slightly different pacing, text style, and
 tolerance for setup inside the hook window. For deeper algorithm
 mechanics, see the platform-specific skills (`viral-tiktok-content`,
-`viral-instagram-reels`, `viral-youtube-shorts`). This file is the
+[`viral-instagram-reels`](../../../../insta-viral-tech-reels/references/viral-instagram-reels/SKILL.md), `viral-youtube-shorts`). This file is the
 hook-window cheat sheet.
 
 ## TikTok

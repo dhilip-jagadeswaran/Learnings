@@ -6,7 +6,7 @@ test expands, the sound-off viewer who needs the hook in text on the first
 frame, and the payoff promise that has to read as shareable from the start.
 
 For archetypes themselves (curiosity gap, withhold, stakes, bold claim, named
-viewer, mistake confession, listicle, in media res), see the `viral-hooks`
+viewer, mistake confession, listicle, in media res), see the [`viral-hooks`](../../../../reel-hook-lab/references/viral-hooks/SKILL.md)
 skill. This file is what changes when the surface is Reels.
 
 ## The three-second cliff

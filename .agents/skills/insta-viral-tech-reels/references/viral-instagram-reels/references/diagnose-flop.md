@@ -79,7 +79,7 @@ in the middle. Pull the retention curve and find the drop.
   ("but here's the part nobody talks about") right where attention sags.
 - Cliff just before the payoff: build-up reads as filler. Compress or cut.
 
-See the retention discussion in the `viral-short-form` skill's
+See the retention discussion in the [`viral-short-form`](../../viral-short-form/SKILL.md) skill's
 `references/retention.md` for the failure-mode framework. Reels-specific
 note: the body sag matters more on Reels than on TikTok because the
 auto-play continuation into your next Reel depends on a clean finish.

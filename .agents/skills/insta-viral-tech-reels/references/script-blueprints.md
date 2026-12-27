@@ -23,7 +23,13 @@ visual beats shifting focus every **`1.5–2.5s` (`<= 3.0s` max)**.
 - **`s4` (`31.2–51.0s`, `~48w`):** 3 read-only CLI checks typed one by one (`ss -lnt`, `curl -I`, error log line spotlight).
 - **`s5` (`51.2–55.0s`, `~10w`):** Red→green `200 OK` flip + `"Send to backend on-call"` + loop handoff.
 
-## 4. Timeline & Playwright Frame Contract
+## 4. Format D: `24–40s` Zero-Friction Dev Utility Demo (`@akas.codes` Outlier Pattern)
+- **`s1` (`0.0–2.5s`):** Dark IDE grid + dual tool-logo lockup + 2-line `Tool + Friction-Killer` title (`"Antigravity in VS Code"` / `"one command"` or `"Share localhost"` / `"no deployment"`). No intro, no greeting.
+- **`s2` (`2.5–10.0s`):** Synthetic VS Code / terminal opens inside a realistic mini workspace (`my-app` / `emmas-bakery`); kinetic 2-word callout (`New [TERMINAL]`) as the exact 1-line command types live (`irm ... | iex`, `ngrok http 3000`, `cloudflared tunnel`).
+- **`s3` (`10.0–22.0s`):** Live execution proof (progress bar `100%`, generated URL, or browser preview loading) — or, for multi-item lists (`5–7` tips), flash the preview card early with one middle item blurred (`?`) as a mid-video re-hook.
+- **`s4` (`22.0–26.0s`):** Instant result / free-tier caveat + soft `Save` / `Follow` cue, with exact Windows + Mac/Linux copy-paste commands placed directly in the caption (`Track C: copy-paste-utility`) to maximize DM shares.
+
+## 5. Timeline & Playwright Frame Contract
 - **Per-scene JSON schema:**
   ```json
   {

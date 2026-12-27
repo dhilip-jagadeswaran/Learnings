@@ -52,7 +52,7 @@ and be willing to conclude something the user will not like:
 
 - **Hold at 3 seconds.** If the top and bottom differ here, it is the hook and
   nothing else, and everything downstream is a distraction.
-- **Hook formula.** Which ids from `ig-reel/hooks.json` are in the top five?
+- **Hook formula.** Which ids from `reel-hook-lab/scripts/hooks.json` are in the top five?
 - **Format.** Reel, carousel, single image.
 - **Length.** Group into under 15s, 15 to 30s, 30 to 60s, over 60s.
 - **Theme.**
@@ -69,7 +69,7 @@ better than inventing one.
 **A reel that gets views and no follows is not a failed reel, it is a profile
 problem.** A reel that gets no views is a hook problem. Separate the two before
 recommending anything. If non-follower reach is high and follows per reach is
-low, stop rewriting hooks and go to `/ig-profile`.
+low, stop rewriting hooks and go to `ig-growth` (profile).
 
 ## Output
 
@@ -99,6 +99,6 @@ STOP: listicles.
 DO MORE: the ones with a cost you paid and a number attached.
 ```
 
-Then hand the conclusions to `/ig-plan` so next week is built on the user's own
-evidence rather than on defaults, and to `/ig-viral` so the swipe file gets
+Then hand the conclusions to `ig-growth` (plan) so next week is built on the user's own
+evidence rather than on defaults, and to `tech-booster-research` so the swipe file gets
 filtered to the formulas that work for this account specifically.

@@ -8,7 +8,7 @@ description: Use when writing any short-form video script, hook, opening line, o
 - Short-form content lives or dies in the first 2 seconds.
 - A strong hook stacks 2–3 levers in one line; a full script runs them in order.
 - **A hook has two jobs: stop the scroll AND filter for the right viewer.** A hook that grabs everyone attracts the wrong audience — they leave at second 3, retention tanks, and the algorithm buries the video. Qualifying words ("freelancers", "if you run ads") cost a little reach and buy retention plus the right follows.
-- This is the **core skill** of the storytelling suite. Other skills (long-form-youtube, titles-and-thumbnails, carousel-narratives, email-hooks, wireframe-writer, wireframe-reviewer) recap these levers and link back here.
+- This is the **core skill** of the storytelling suite. Other skills (long-form-youtube, titles-and-thumbnails, carousel-narratives, email-hooks, wireframe) recap these levers and link back here.
 
 ## When to Use
 
@@ -153,4 +153,4 @@ When asked to write a hook or script:
 - **titles-and-thumbnails** — the levers in the click.
 - **carousel-narratives** — the levers slide-by-slide.
 - **email-hooks** — the levers in subject lines and inboxes.
-- **wireframe-writer** / **wireframe-reviewer** — the levers in web page structure.
+- **wireframe** — the levers in web page structure.

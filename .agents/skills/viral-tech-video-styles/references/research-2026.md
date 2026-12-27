@@ -1,6 +1,6 @@
 # Research Notes - Viral Tech-Video Styles (collected 2026-12-21)
 
-These notes are the evidence base for the style catalog in this skill (`styles.md`, `styles.json`) and for the platform playbook in `../viral-tech-video-feels/references/playbook.md`. Numbers and formats change; treat this as a dated snapshot and re-verify before betting a campaign on a trend.
+These notes are the evidence base for the style catalog in this skill (`styles.md`, `styles.json`) and for the platform playbook in `playbook.md`. Numbers and formats change; treat this as a dated snapshot and re-verify before betting a campaign on a trend.
 
 ---
 

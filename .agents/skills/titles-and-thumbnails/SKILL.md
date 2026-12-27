@@ -5,6 +5,8 @@ description: Use when writing YouTube/video titles, designing thumbnail concepts
 
 # Titles & Thumbnails
 
+**Designing the thumbnail itself** (concept, on-image text, layout, A/B test plan): read `references/thumbnail-design/REFERENCE.md`. This page covers the title and how the two work together.
+
 - The click is one decision made in under a second — title and thumbnail are designed **together as a pair**, never in isolation.
 - They must **complement, not repeat**: the thumbnail shows the emotion/stakes, the title names the gap (or vice versa). If both say the same thing, you waste half the real estate.
 - **The pack's job is the right click, not the most clicks.** A title that pulls the wrong viewers spikes CTR and kills retention — which suppresses the video. Keep a qualifying signal (audience, situation, stakes) in the pair.

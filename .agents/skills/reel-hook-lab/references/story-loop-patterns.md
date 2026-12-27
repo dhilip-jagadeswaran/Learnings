@@ -26,3 +26,13 @@ Use these swap-in patterns during the Skip-Point Audit and Re-Hook rewrite pass.
 - **Big Question:** One concrete mechanism mystery (`"how do 32 lanes beat one?"`, `"why does changing one number make AI lie?"`).
 - **Head Fake:** True architectural counter-intuition (`"CPU isn't idle; the server throttles one socket"`, `"AI doesn't think; it scores 50,000 puzzle IDs"`).
 - **Re-Hook -> Payoff:** Show live terminal/browser proof before closing with a bookend loop + `Comment "<KEYWORD>"` DM ask.
+
+## 5. Dev-Utility & Visual Open-Loop Patterns (Decoded from `@akas.codes`, 203K–630K Outliers)
+
+- **Tool + Friction-Killer Frame-0 Pair:** Pair `<Tool / Action>` with `<zero-friction qualifier>` right at `0.0s`:
+  - `"Share your localhost with ngrok: one command, no deployment"` (`239K` views, `4.9K` shares)
+  - `"3 ways to share your localhost: free, without any deployment"` (`220K` views)
+  - `"Antigravity in VS Code: Google's AI agent, one command"` (`630K` views, `11.4K` shares)
+  - `"5 GitHub link tricks: change one word in the link"`
+- **Blurred-Row Preview Card Open Loop (`203K` views):** When teaching `5–7` commands/shortcuts, show the full numbered summary card early (`~2.5s`) with **one middle/late row blurred out as `?`** (`1 ls`, `2 cd`, `3 pwd`, `4 mkdir`, `5 [blurred] ?`, `6 cp/mv`, `7 man`). Viewers stay through the list to unlock the missing item without feeling tricked.
+- **Ranked Spectrum Progression:** Frame comparisons as a visual bar/line progression (`"Hello World in 5 languages, from the easiest to the hardest"` — `1` line → `13` lines) so every beat escalates toward the hardest/fastest entry.

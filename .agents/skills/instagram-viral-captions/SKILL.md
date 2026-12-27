@@ -52,6 +52,11 @@ Never force every Reel into one rigid template — pick the right track for the 
   4. Any quick real-world honesty note in 1 casual line (`Heads up: ...`).
   5. Open URLs directly (Official Site + GitHub) or short action CTA + genuine 1-line debate/share question (`"Send to someone still..."` + `"A, B, or C?"`).
   6. `3–5` crisp hashtags.
+- **Track C · Copy-Paste Utility Cheatsheet** *(CLI setups, shortcuts, 1-command dev tools — zero DM gatekeeping, built for ~0.7–0.9x Share-to-Like ratios)*:
+  1. **Tool + Friction-Killer Hook (`<= 90` chars):** Name the tool + exact zero-friction payoff (`"...in one command"`, `"...no deployment"`).
+  2. **Copy-paste numbered steps (`1️⃣ / 2️⃣ / 3️⃣` or `👉`):** Put the exact command/shortcuts directly in the caption—include OS variants (`Windows PowerShell` vs `Mac / Linux`, or `Windows` vs `Mac` shortcuts).
+  3. **Honest 1-line free-tier/limit note:** (`✅ Free to start... limits apply`) to prevent skeptical comments and boost credibility.
+  4. **Low-friction close:** `📌 Save this for your next project.` + `0–3` exact niche tags (`#vscode #ai #coding`) + `Follow @handle for more.` (Zero tags is also valid when the topic is self-evident in Line 1; lint with `--style copy-paste-utility`).
 
 ### 4. Assemble the rest of the pack
 Pinned comment, alt text (real description with topic keywords), 3 Topics, and the 5-tag set from [hashtag-system.md](./references/hashtag-system.md). For a new video, start from the closest kit in [caption-kits.md](./references/caption-kits.md).

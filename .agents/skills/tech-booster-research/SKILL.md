@@ -4,6 +4,8 @@ description: >-
   Researches high-potential faceless tech Reels, niche outlier winners
   (swipe.py), content pillars/matrices, useful tools, and resource-led
   comment-to-DM ideas that bring in sends, comments, and relevant followers.
+  Also checks current Reels trends: use when asked "what's trending", whether
+  to use trending audio, or how to join a trend without losing the brand.
 metadata:
   version: "2.0"
 includes:
@@ -19,6 +21,7 @@ This skill focuses on research, niche outlier benchmarking, and ideation. Use **
 
 ### Bundled Ideation & Outlier Tools
 - **`scripts/swipe.py` & [references/ig-viral.md](./references/ig-viral.md):** Rank collected niche Reels by outlier multiple over each account's own median (`swipe.py captured.tsv`), auto-classify hook formulas via `reel-hook-lab/scripts/hooks.json`, and build clean Markdown swipe files.
+- **Trend check ([references/trend-radar.md](./references/trend-radar.md)):** Scan audio, format, hook and topic trends, score the fit, and adopt the structure only.
 - **Content Engine ([references/viral-short-form-ideas/](./references/viral-short-form-ideas/SKILL.md)):** Content pillars (`assets/pillar-worksheet.md`), Idea Matrix (`assets/content-matrix.md`), Comment/Reddit/Autocomplete mining (`references/mining.md`), and repurposing templates.
 
 ## Channel context

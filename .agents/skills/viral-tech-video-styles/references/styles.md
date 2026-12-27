@@ -48,7 +48,7 @@ A "style" (also called a "feel") is the half-second impression that makes a view
 - **Sound:** Voice is the star; low or no music under plain speech, add a soft tick only on emphasized words.
 - **Hook recipe:** First 3-5 spoken words are also the first 3-5 caption words; open on the most contrarian or useful line, not the intro.
 - **Best for:** Clipping podcasts, talking-head advice, tutorials, quotes, hot takes from a longer video.
-- **Build recipe:** Remotion or HyperFrames caption components driven by word timestamps; ffmpeg for silence cuts; `remotion-captions` handles SRT import and display.
+- **Build recipe:** Remotion or HyperFrames caption components driven by word timestamps; ffmpeg for silence cuts; the captions guide in `remotion-best-practices` handles SRT import and display.
 - **Avoid:** captions covering faces or UI; 6+ words per line; using three highlight colors so nothing reads as the keyword.
 
 <a id="tech-tiktok-hack"></a>

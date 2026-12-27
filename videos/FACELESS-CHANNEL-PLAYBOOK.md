@@ -67,7 +67,7 @@ Roles chosen from the subagents actually installed in this workspace.
 |---|---|
 | `instagram-viral-captions` | caption/hashtag/alt-text/CTA + linter |
 | `insta-viral-tech-reels` | end-to-end Reels playbook, safe zones, loudness |
-| `viral-tech-video-feels` / `viral-tech-video-styles` | planning workflow + 27 style kits |
+| `viral-tech-video-styles` | planning workflow + 27 style kits |
 | `hyperframes` (+ `cli`, `registry`) | HTML→video motion graphics |
 | `remotion-*` | React-driven video, captions |
 | `ffmpeg-video-editor` | encode, loudness, burn-in, QA |
@@ -81,11 +81,11 @@ Roles chosen from the subagents actually installed in this workspace.
 1. **`reel-hook-lab`** - hook formulas + Trial-Reels A/B protocol + skip-rate targets (<40% weak, >80% strong `[Practitioner]`).
 2. **`reel-analytics-loop`** - logging sheet (sends/1K views, saves/1K, follows/1K, avg watch time), weekly review routine, kill/keep rules.
 3. **`tech-fact-check`** - claim table with source + version + date; stale-claim detector for kernel/distro/version numbers.
-4. **`series-architect`** - multi-part arcs, part-to-part decay handling, "Watch Part 2" linking, finale recap carousel.
-5. **`carousel-companion`** - turn a Reel's 3 takeaways into a 4:5 save-oriented carousel (carousels lead saves).
+4. **`insta-viral-tech-reels` (`references/series-architect.md`)** - multi-part arcs, part-to-part decay handling, "Watch Part 2" linking, finale recap carousel.
+5. **`insta-viral-tech-reels` (`references/carousel/guide.md`)** - turn a Reel's 3 takeaways into a 4:5 save-oriented carousel (carousels lead saves).
 6. **`tts-pronunciation`** - technical vocabulary lexicon (nginx, kubectl, OAuth, SQL, x86-64, ext4…) and a listen-check list.
-7. **`trend-radar`** - monthly check of Reels Trends (US professional accounts only), format patterns, and audio sting usage.
-8. **`cover-design`** - 1080×1920 cover + 1:1 crop-safe variant + title testing.
+7. **`tech-booster-research` (`references/trend-radar.md`)** - monthly check of Reels Trends (US professional accounts only), format patterns, and audio sting usage.
+8. **`insta-viral-tech-reels` (`references/cover-design.md`)** - 1080×1920 cover + 1:1 crop-safe variant + title testing.
 
 ---
 

@@ -76,6 +76,8 @@ STAKES = {
     "before", "until", "instead", "but", "except", "unless", "problem",
     "risk", "danger", "warning", "regret", "wish", "should", "shouldn't",
     "still", "already", "only", "without", "versus", "vs", "actually",
+    "instantly", "instant", "deploy", "deployment", "messy", "clean",
+    "hardest", "easiest", "command", "calculator", "localhost",
 }
 
 # Openers that spend the first second saying nothing.
@@ -93,6 +95,7 @@ IMPERATIVES = {
     "stop", "steal", "copy", "delete", "try", "watch", "read", "save",
     "use", "build", "make", "write", "send", "take", "start", "quit",
     "never", "always", "don't", "dont", "do", "put", "run", "check",
+    "share", "install", "fix", "clean", "connect", "automate", "debug",
 }
 
 DEALBREAKERS = [
@@ -141,7 +144,11 @@ def check_specificity(text):
     propers = set(PROPER_RE.findall(text))
     low = [w.lower().strip("'’") for w in words(text)]
     spoken = [w for w in low if w in SPOKEN_NUMBERS or w in MONEY_WORDS]
-    hits = len(nums) + len(propers) + len(spoken)
+    one_phrases = len(re.findall(
+        r"\b(?:one command|one word|one click|one line|one digit|no deployment)\b",
+        text, re.IGNORECASE
+    ))
+    hits = len(nums) + len(propers) + len(spoken) + one_phrases
     score = 15.0 if hits == 0 else clamp(45 + hits * 30)
     found = ", ".join(nums[:2] + sorted(propers)[:2] + spoken[:2])
     return score, (f"{hits} concrete marker(s)" + (f": {found}" if found else
@@ -181,6 +188,9 @@ def check_frontload(text):
                 or NUMBER_RE.match(w[i]) or (i and PROPER_RE.match(w[i]))):
             payload = i
             break
+    if re.search(r"\b(?:one command|one word|one click|no deployment|for messy code|without a calculator)\b", text, re.IGNORECASE):
+        if payload is None:
+            payload = 0
     if payload is None:
         base = 30.0
         where = "no payload word anywhere in the line"

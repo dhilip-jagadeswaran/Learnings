@@ -1,6 +1,6 @@
 # Universal Video Project Folder Standard (`@thelinux.dev`)
 
-Every Reel/video under `C:\Dhilip\Learnings\videos\` belongs to one of two tracks (`education/` or `viral/`). Completed `.mp4` videos live on Google Drive (`thelinux.dev1804@gmail.com` -> `thelinuxdev-videos/`), never in Git.
+Every Reel/video under `videos/` belongs to one of two tracks (`education/` or `viral/`). Completed `.mp4` videos live on Google Drive (`thelinux.dev1804@gmail.com` -> `thelinuxdev-videos/`), never in Git.
 
 ## Track Comparison
 
@@ -35,14 +35,18 @@ videos/viral/<slug>/
 
 ## End-to-End Lifecycle
 
-1. **Production:** Put all generated intermediates inside `scripts/_tmp/` (`raw_capture/`, `audio/`, `frames/`, `preview/`).
-2. **Completion & Drive Archival:**
+1. **Production:** Put all generated intermediates inside `scripts/_tmp/` (`raw_capture/`, `audio/`, `frames/`, `preview/`). Create the folders with `python3 videos/video_tool.py new <slug> --track <education|viral>`.
+2. **Finish gate:** run `python3 videos/video_tool.py check <slug> --track <education|viral>` (add `--video <name>.mp4` if there are several). It checks the hook, caption and rendered MP4 and writes `QA-GATE.json` only when all pass. The video is not finished until it prints `FINISH GATE PASSED`.
+3. **Completion & Drive Archival:**
    - Upload `video/*.mp4` + Cover PNG into `thelinuxdev-videos/<track>/<slug>/` on Google Drive (`thelinux.dev1804@gmail.com`).
-   - Verify exact unique Drive file IDs (`gdrive readonly ls --json`).
+   - Before any Drive upload run `gws drive about get --params '{"fields":"user(emailAddress)"}'`. If it is not `thelinux.dev1804@gmail.com`, do not upload: leave the MP4 in `video/` and tell the user it is ready for upload from the other laptop.
+   - Verify exact unique Drive file IDs: `gws drive files list --params '{"q":"name = \"<file>.mp4\" and trashed = false","fields":"files(id,name,size,parents)"}'`.
    - Write `DRIVE-LINK.txt` at the project root AND inside `video/DRIVE-LINK.txt`.
    - Delete local `.mp4` **only after** Drive ID verification succeeds. Keep Cover PNG locally.
-3. **Final Sign-Off ("No More Changes"):**
-   - Delete `scripts/_tmp/` (and any stray `*.wav`, `tts_*.mp3`, frame dumps) via `.\video_tool.ps1 -Action clean -Slug <slug>`.
-4. **GitHub Sync:**
+4. **Final Sign-Off ("No More Changes"):**
+   - Delete `scripts/_tmp/` (and any stray `*.wav`, `tts_*.mp3`, frame dumps) via `python3 videos/video_tool.py clean <slug> --track <education|viral>` (`--dry-run` lists first). It refuses if the gate has not passed or a checked file changed since. `--force` skips that and is for the user only.
+5. **GitHub Sync:**
    - Commit & push lightweight artifacts (`REEL-SCRIPT.md`, `CAPTIONS-SEO.md`, `STYLE-AND-RENDER-SPEC.md`, `DRIVE-LINK.txt`, `notes/`, `cheatsheet.md`, Cover PNGs, and Education `scripts/` source). Never commit `.mp4`, `.wav`, or `_tmp/`.
-   - Sync any updated skills across `C:\Dhilip\.agents\skills`, `C:\Dhilip\Learnings\.agents\skills`, and `C:\Dhilip\dhilip-skills\skills`, then push `dhilip-skills`.
+   - Sync any updated skills from `.agents/skills/` to `../dhilip-skills/skills/`, then push `dhilip-skills`.
+
+On Windows use `python` instead of `python3`, or `videos\video_tool.ps1` with the same arguments.

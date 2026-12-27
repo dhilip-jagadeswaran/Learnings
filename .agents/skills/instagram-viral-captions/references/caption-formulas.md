@@ -10,6 +10,9 @@
 | Contrast | "<Thing A> vs <Thing B>: the difference is <one word>." | "Threads vs processes: the difference is one shared address space." |
 | Command | "`<exact command>` explained line by line." | "`ls -li` explained: the number nobody reads." |
 | Question | "Why does <observable> happen when <trigger>?" | "Why does your program print garbage after a free()?" |
+| Tool + Friction-Killer | "<Tool/Action>: <zero-friction qualifier>." | "Share your localhost with ngrok: one command, no deployment." |
+| Ranked Spectrum | "<Topic> in <N> <items>, from easiest to hardest." | "Hello World in 5 languages, from the easiest to the hardest." |
+| Curiosity Mechanism | "Ever wondered how <system> <instant result> without <heavy step>?" | "Ever wondered how checkout catches a card typo without calling your bank?" |
 
 Rules:
 - State the topic term literally - Instagram Search matches caption words.
@@ -40,6 +43,28 @@ Comment "<KEYWORD>" and follow @thelinux.dev for <series promise>.
 ```
 
 Length targets: 450–900 characters for a teaching Reel (well under the 2,200 limit). A caption is not the script - if it needs >1,200 chars, the video is doing too little. Front-load the key detail and even the CTA: only the first sentence is visible in feed `[Reported: Shopify, Dec 2 2026]`, and short captions (<30 words / 120–150 chars) showed the highest ER in a Socialinsider analysis `[Study, n undisclosed]`.
+
+### Track C · Copy-Paste Utility Cheatsheet (`@akas.codes` 630K / 239K Pattern)
+
+When the Reel teaches a CLI setup, shortcut pack, or 1-command workflow, skip DM-gatekeeping (`Comment "X"`) and put the copy-pasteable value directly in the caption so developers DM-share it to teammates immediately (`0.7x–0.93x` share-to-like ratios):
+
+```text
+<Tool or workflow> in <one command / N seconds> 👇
+
+1️⃣ <Step 1 (exact UI path)>
+2️⃣ <Step 2: OS A command + OS B command>
+3️⃣ <Step 3: run command / verify>
+
+✅ <1-line honest free-tier or quota caveat>
+
+📌 Save this for your next project.
+
+#tag1 #tag2 #tag3
+
+Follow @handle for more.
+```
+
+*(Ultra-minimal variant: 1-sentence hook/title + `0` hashtags works when the cover + video already deliver the full command cleanly, e.g. `"Share your local host project with anyone using Ngrok"`, `239K` views in 1 day. Lint both with `--style copy-paste-utility`.)*
 
 ## 3. CTA patterns (ranked by what they feed)
 

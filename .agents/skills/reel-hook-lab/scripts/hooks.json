@@ -148,7 +148,7 @@
       "on_screen": "PHOTOGRAPHERS UNDER $2K",
       "best_for": "Cutting a broad audience down to the one that converts. Send rate goes up because people tag each other.",
       "trap": "A group so large it is not a callout. 'Entrepreneurs' is not a group.",
-      "match": "^\\s*(?:every|all|any)\\s+\\w+|^\\s*[a-z][\\w ]{2,28}(?:ers|ists|ors|ants)\\b\\s*[,:]|^\\s*for (?:viewers|people|anyone|those|everyone)\\b|^\\s*(?:attention|listen up)\\b"
+      "match": "^\\s*(?:every|all)\\s+\\w+(?:s|ers|ists|ors|ants)\\b|^\\s*[a-z][\\w ]{2,28}(?:ers|ists|ors|ants)\\b\\s*[,:]|^\\s*for (?:viewers|people|anyone|those|everyone)\\b|^\\s*(?:attention|listen up)\\b"
     },
     {
       "id": 15,
@@ -168,7 +168,7 @@
       "on_screen": "ASKED EVERY WEEK",
       "best_for": "Search. A question typed the way people type it is what Instagram search is matching against.",
       "trap": "Tidying the question up. The value is that it is in their words, typos and all.",
-      "match": "^\\s*[\\\"“']?(?:how|what|what'?s|why|when|where|who|which|can|should|do|does|did|is|are|have you|would you)\\b[^?]{3,110}\\?"
+      "match": "^\\s*[\\\"“']?(?:how|what|what'?s|why|when|where|who|which|can|should|do|does|did|is|are|have you|would you|ever wondered|have you ever)\\b[^?]{3,140}\\?"
     },
     {
       "id": 17,
@@ -178,7 +178,7 @@
       "on_screen": "CAROUSELS vs REELS",
       "best_for": "Comments. People arrive already holding an opinion, which is the point.",
       "trap": "Refusing to pick. A comparison with a diplomatic ending is a video with no ending.",
-      "match": "\\b(?:vs\\.?|versus)\\b|\\bdifferences? between\\b|\\b(?:a|the) or (?:b|the)\\b"
+      "match": "\\b(?:vs\\.(?=\\s|$)|versus)\\b|\\bvs\\s+(?!code\\b)|\\bdifferences? between\\b"
     },
     {
       "id": 18,
@@ -269,11 +269,44 @@
       "best_for": "One-claim videos with no story attached. It is the most common shape in the wild and the easiest to write badly.",
       "trap": "A superlative with a soft answer. If the second half is 'consistency', you have said nothing and the comments will tell you.",
       "match": "^\\s*(?:the\\s+)?(?:fastest|quickest|best|worst|biggest|greatest|easiest|hardest|only|number one|#1|most important)\\s+\\w+|\\bthe (?:fastest|best|worst|biggest|greatest|only) way to\\b"
+    },
+    {
+      "id": 27,
+      "name": "Tool + Friction-Killer",
+      "template": "{Tool or concrete action}: {zero-friction qualifier (one command, no deployment, free, change one word)}.",
+      "example": "Share your localhost with ngrok: one command, no deployment.",
+      "on_screen": "ONE COMMAND. NO DEPLOY.",
+      "best_for": "Developer utilities and CLI workflows where DM shares approach 1:1 with likes.",
+      "trap": "Naming the tool without the friction-killer sub-line. 'How to use ngrok' is a tutorial title; 'one command, no deployment' is the hook.",
+      "match": "\\b(?:one command|single command|one line|one click|change one word|no deployment|without (?:any )?deployment|without (?:a )?calculator|for messy code)\\b|\\b(?:free|instantly),? without\\b"
+    },
+    {
+      "id": 28,
+      "name": "Ranked Spectrum List",
+      "template": "{Topic} in {N} {items}, from {easiest/simplest} to {hardest/fastest}.",
+      "example": "Hello World in 5 languages, from the easiest to the hardest.",
+      "on_screen": "5 LANGUAGES: EASIEST -> HARDEST",
+      "best_for": "Completion rate across comparisons where viewers wait to see the final extreme entry.",
+      "trap": "Unordered list ('5 languages'). Adding the spectrum ('easiest to hardest') turns a static list into a progression.",
+      "match": "\\bfrom (?:the )?(?:easiest|simplest|cheapest|smallest|fastest|worst) to (?:the )?(?:hardest|most complex|most expensive|biggest|slowest|best)\\b"
+    },
+    {
+      "id": 29,
+      "name": "Curiosity Mechanism",
+      "template": "Ever wondered how {familiar system} {surprising instant result} without {expected heavy step}?",
+      "example": "Ever wondered how a website catches a typo in your card number instantly without contacting your bank?",
+      "on_screen": "NO BANK CALL NEEDED",
+      "best_for": "CS fundamentals, algorithms, and everyday invisible engineering (Luhn, DNS, TLS).",
+      "trap": "Leading with the academic name ('The Luhn Algorithm Explained'). Start with the magic behavior, reveal the algorithm name second.",
+      "match": "^\\s*(?:ever wondered|have you ever wondered)\\s+(?:how|why|what)\\b"
     }
   ],
   "classify_order": [
     1,
     23,
+    29,
+    28,
+    27,
     5,
     4,
     3,

@@ -5,6 +5,8 @@ description: Add b-roll motion graphics to a talking-head video. Transcribes the
 
 # Talking-head b-roll
 
+**Pick the style first.** This page makes the finished video in one go, with overlays and full-frame graphics. If the user wants separate clips for their editor, or one continuous shape that morphs and never cuts, follow `references/motion-broll/REFERENCE.md` instead. Do not mix the two.
+
 The user's recording is already good: the words and delivery are final. A talking head alone is dull to watch, so the film's job is to decide, for each stretch of speech, what the picture shows. The voice never stops; only the picture changes.
 
 The recording is never cut, moved, cropped or scaled. Everything you make is a layer drawn above it: transparent where the speaker should show, opaque where a graphic covers them. `scripts/render.mjs` lays that layer over the recording and keeps its sound.

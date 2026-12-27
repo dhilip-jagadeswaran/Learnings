@@ -160,3 +160,13 @@ Format: `spoken form` → `display form`. Capital letters hint at letter-by-lett
 | comment futex | `Comment "FUTEX"` |
 | comment O O M | `Comment "OOM"` |
 | comment kernel pack | `Comment "KERNELPACK"` |
+
+## Boot and firmware (checked with `en-CA-LiamNeural`)
+| Spoken | Display |
+|---|---|
+| U E F I | `UEFI` |
+| grub | `GRUB` |
+| init RAM F S | `initramfs` |
+| system D | `systemd` |
+
+"Stop, your PC ..." pauses about 0.24 s; "Stop." or "Stop!" leaves about 0.9 s. Show `Stop!` in the caption.

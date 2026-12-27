@@ -101,6 +101,8 @@ Publish hook A and hook B as Trial Reels (non-followers only), compare non-follo
 
 ## Rules that override older advice
 
+- **Keyword in quotes:** write `Comment "BOOT"`, never `Comment Boot`, in the caption, pinned comment, voice card and end card.
+- **Match the channel first:** open the last 2 or 3 `CAPTIONS-SEO.md` files and keep their caption shape.
 - **Max 5 hashtags.** More than 5 on one post can block publishing (Instagram Help Center, 2026). Older packs with 10-30 tags must be trimmed before reuse.
 - **Hashtags do not drive reach.** Instagram's head says they help classification and search at best; put the effort into the hook, the concept and the share trigger.
 - **The fold is the billboard.** First ~125 characters must carry the hook and the primary keyword.

@@ -69,3 +69,9 @@ Make 2–3 covers per video (A: question, B: number, C: contrast). Change the co
 - Cover text without any visual.
 - Forgetting alt text.
 - Different fonts/palette from the video - the feed stops looking like a set.
+
+## Approved explainer layout (@thelinux.dev)
+
+- Problem headline in normal sentence case ("Your PC can't find Linux"), not all caps.
+- One hero image, `@thelinux.dev` bottom left, `Comment "<KEYWORD>"` button bottom right.
+- All inside the 1:1 crop. Compare with the last 2 or 3 covers before showing it.

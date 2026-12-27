@@ -39,6 +39,8 @@ Pick the rendering engine once during Step 0 (never mix uncalibrated defaults):
 
 For a "how X works" reel aimed at beginners, follow [calm-explainer-playbook.md](./references/calm-explainer-playbook.md). Its runtime, motion, caps and voice rules override the faster defaults below.
 
+Starting a new code-drawn video: follow [new-video-checklist.md](./references/new-video-checklist.md).
+
 ## Workflow
 
 ### 0. Scope, Runtime, Visual & Audio Style Rotation

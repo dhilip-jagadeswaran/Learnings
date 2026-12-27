@@ -35,7 +35,7 @@ Which of the 6 steps was new to you? Comment "BOOT" and I'll send the detailed n
 Upload `notes/Linux-Boot-Notes.pdf` to Drive, set it to "anyone with the link", and paste the link below.
 
 ```text
-Here are your Linux boot notes: <PDF LINK>
+Here are your Linux boot notes: https://github.com/dhilip-jagadeswaran/Learnings/blob/main/videos/education/linux-boot/notes/Linux-Boot-Notes.pdf
 All 6 steps, the commands to check each one (they only read), and what to try if a step breaks.
 ```
 

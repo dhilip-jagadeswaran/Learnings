@@ -6,6 +6,9 @@ __pycache__/
 .venv/
 node_modules/
 
+# Exported chat transcripts, never publish
+session-*.md
+
 # Local memory store, never publish
 .ctct-memory/
 

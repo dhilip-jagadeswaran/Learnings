@@ -1,0 +1,1564 @@
+{
+ "_help": "DRAFT from real TTS (en-CA-LiamNeural +0%). Audio: scripts/_tmp/audio/voice.wav. Regenerate with scripts/_tmp/make_timeline.py.",
+ "fps": 30,
+ "duration": 58.63,
+ "captions": [
+  {
+   "t0": 0.03,
+   "t1": 0.624,
+   "words": [
+    [
+     "1",
+     0.03,
+     0.187
+    ],
+    [
+     "button?",
+     0.237,
+     0.624
+    ]
+   ]
+  },
+  {
+   "t0": 1.512,
+   "t1": 2.624,
+   "words": [
+    [
+     "Your",
+     1.512,
+     1.662
+    ],
+    [
+     "PC",
+     1.724,
+     2.074
+    ],
+    [
+     "can't",
+     2.137,
+     2.337
+    ],
+    [
+     "start",
+     2.362,
+     2.624
+    ]
+   ]
+  },
+  {
+   "t0": 2.662,
+   "t1": 3.212,
+   "words": [
+    [
+     "Linux",
+     2.662,
+     2.987
+    ],
+    [
+     "yet.",
+     2.999,
+     3.212
+    ]
+   ]
+  },
+  {
+   "t0": 3.741,
+   "t1": 4.254,
+   "words": [
+    [
+     "how",
+     3.741,
+     3.904
+    ],
+    [
+     "do",
+     3.929,
+     3.954
+    ],
+    [
+     "you",
+     3.979,
+     4.066
+    ],
+    [
+     "get",
+     4.104,
+     4.254
+    ]
+   ]
+  },
+  {
+   "t0": 4.291,
+   "t1": 5.379,
+   "words": [
+    [
+     "to",
+     4.291,
+     4.329
+    ],
+    [
+     "that",
+     4.379,
+     4.491
+    ],
+    [
+     "login",
+     4.529,
+     4.879
+    ],
+    [
+     "screen?",
+     4.891,
+     5.379
+    ]
+   ]
+  },
+  {
+   "t0": 5.739,
+   "t1": 6.299,
+   "words": [
+    [
+     "Hit",
+     5.739,
+     5.849
+    ],
+    [
+     "power.",
+     5.924,
+     6.299
+    ]
+   ]
+  },
+  {
+   "t0": 7.945,
+   "t1": 9.095,
+   "words": [
+    [
+     "Your",
+     7.945,
+     8.108
+    ],
+    [
+     "PC",
+     8.183,
+     8.545
+    ],
+    [
+     "just",
+     8.62,
+     8.758
+    ],
+    [
+     "checks",
+     8.833,
+     9.095
+    ]
+   ]
+  },
+  {
+   "t0": 9.095,
+   "t1": 9.52,
+   "words": [
+    [
+     "itself.",
+     9.095,
+     9.52
+    ]
+   ]
+  },
+  {
+   "t0": 10.47,
+   "t1": 11.42,
+   "words": [
+    [
+     "That's",
+     10.47,
+     10.683
+    ],
+    [
+     "UEFI.",
+     10.708,
+     11.42
+    ]
+   ]
+  },
+  {
+   "t0": 11.84,
+   "t1": 12.778,
+   "words": [
+    [
+     "finds",
+     11.84,
+     12.165
+    ],
+    [
+     "a",
+     12.165,
+     12.203
+    ],
+    [
+     "tiny",
+     12.277,
+     12.565
+    ],
+    [
+     "boot",
+     12.615,
+     12.778
+    ]
+   ]
+  },
+  {
+   "t0": 12.828,
+   "t1": 13.365,
+   "words": [
+    [
+     "partition.",
+     12.828,
+     13.365
+    ]
+   ]
+  },
+  {
+   "t0": 14.252,
+   "t1": 15.328,
+   "words": [
+    [
+     "Still",
+     14.252,
+     14.628
+    ],
+    [
+     "no",
+     14.665,
+     14.803
+    ],
+    [
+     "Linux!",
+     14.877,
+     15.328
+    ]
+   ]
+  },
+  {
+   "t0": 15.764,
+   "t1": 16.879,
+   "words": [
+    [
+     "2,",
+     15.764,
+     15.942
+    ],
+    [
+     "the",
+     16.167,
+     16.229
+    ],
+    [
+     "boot",
+     16.279,
+     16.454
+    ],
+    [
+     "loader.",
+     16.492,
+     16.879
+    ]
+   ]
+  },
+  {
+   "t0": 17.829,
+   "t1": 18.454,
+   "words": [
+    [
+     "Often",
+     17.829,
+     18.092
+    ],
+    [
+     "GRUB,",
+     18.167,
+     18.454
+    ]
+   ]
+  },
+  {
+   "t0": 18.654,
+   "t1": 19.692,
+   "words": [
+    [
+     "that",
+     18.654,
+     18.779
+    ],
+    [
+     "menu",
+     18.792,
+     19.079
+    ],
+    [
+     "you",
+     19.092,
+     19.204
+    ],
+    [
+     "sometimes",
+     19.217,
+     19.692
+    ]
+   ]
+  },
+  {
+   "t0": 19.717,
+   "t1": 19.992,
+   "words": [
+    [
+     "see.",
+     19.717,
+     19.992
+    ]
+   ]
+  },
+  {
+   "t0": 20.334,
+   "t1": 21.193,
+   "words": [
+    [
+     "It",
+     20.334,
+     20.381
+    ],
+    [
+     "loads",
+     20.406,
+     20.718
+    ],
+    [
+     "Linux,",
+     20.756,
+     21.193
+    ]
+   ]
+  },
+  {
+   "t0": 21.343,
+   "t1": 22.431,
+   "words": [
+    [
+     "plus",
+     21.343,
+     21.556
+    ],
+    [
+     "a",
+     21.556,
+     21.593
+    ],
+    [
+     "mystery",
+     21.631,
+     21.981
+    ],
+    [
+     "box.",
+     22.043,
+     22.431
+    ]
+   ]
+  },
+  {
+   "t0": 24.104,
+   "t1": 25.092,
+   "words": [
+    [
+     "The",
+     24.104,
+     24.167
+    ],
+    [
+     "kernel",
+     24.217,
+     24.479
+    ],
+    [
+     "takes",
+     24.542,
+     24.792
+    ],
+    [
+     "over.",
+     24.792,
+     25.092
+    ]
+   ]
+  },
+  {
+   "t0": 26.042,
+   "t1": 26.667,
+   "words": [
+    [
+     "New",
+     26.042,
+     26.229
+    ],
+    [
+     "boss!",
+     26.267,
+     26.667
+    ]
+   ]
+  },
+  {
+   "t0": 27.124,
+   "t1": 27.685,
+   "words": [
+    [
+     "So",
+     27.124,
+     27.223
+    ],
+    [
+     "now",
+     27.248,
+     27.385
+    ],
+    [
+     "it",
+     27.398,
+     27.473
+    ],
+    [
+     "just",
+     27.523,
+     27.685
+    ]
+   ]
+  },
+  {
+   "t0": 27.698,
+   "t1": 28.398,
+   "words": [
+    [
+     "reads",
+     27.698,
+     27.935
+    ],
+    [
+     "your",
+     27.96,
+     28.048
+    ],
+    [
+     "disk,",
+     28.11,
+     28.398
+    ]
+   ]
+  },
+  {
+   "t0": 28.598,
+   "t1": 28.91,
+   "words": [
+    [
+     "right?",
+     28.598,
+     28.91
+    ]
+   ]
+  },
+  {
+   "t0": 29.36,
+   "t1": 30.105,
+   "words": [
+    [
+     "Not",
+     29.36,
+     29.543
+    ],
+    [
+     "always.",
+     29.593,
+     30.105
+    ]
+   ]
+  },
+  {
+   "t0": 30.746,
+   "t1": 31.458,
+   "words": [
+    [
+     "the",
+     30.746,
+     30.808
+    ],
+    [
+     "weird",
+     30.833,
+     31.133
+    ],
+    [
+     "part.",
+     31.196,
+     31.458
+    ]
+   ]
+  },
+  {
+   "t0": 32.421,
+   "t1": 33.146,
+   "words": [
+    [
+     "The",
+     32.421,
+     32.508
+    ],
+    [
+     "tool",
+     32.571,
+     32.758
+    ],
+    [
+     "it",
+     32.771,
+     32.871
+    ],
+    [
+     "needs",
+     32.896,
+     33.146
+    ]
+   ]
+  },
+  {
+   "t0": 33.183,
+   "t1": 33.808,
+   "words": [
+    [
+     "might",
+     33.183,
+     33.383
+    ],
+    [
+     "be",
+     33.433,
+     33.546
+    ],
+    [
+     "on",
+     33.558,
+     33.658
+    ],
+    [
+     "that",
+     33.708,
+     33.808
+    ]
+   ]
+  },
+  {
+   "t0": 33.871,
+   "t1": 34.171,
+   "words": [
+    [
+     "disk.",
+     33.871,
+     34.171
+    ]
+   ]
+  },
+  {
+   "t0": 34.634,
+   "t1": 35.296,
+   "words": [
+    [
+     "keys",
+     34.634,
+     34.809
+    ],
+    [
+     "locked",
+     34.859,
+     35.096
+    ],
+    [
+     "in",
+     35.096,
+     35.171
+    ],
+    [
+     "your",
+     35.196,
+     35.296
+    ]
+   ]
+  },
+  {
+   "t0": 35.359,
+   "t1": 35.684,
+   "words": [
+    [
+     "car!",
+     35.359,
+     35.684
+    ]
+   ]
+  },
+  {
+   "t0": 36.115,
+   "t1": 37.436,
+   "words": [
+    [
+     "4,",
+     36.115,
+     36.449
+    ],
+    [
+     "open",
+     36.649,
+     36.849
+    ],
+    [
+     "the",
+     36.911,
+     36.949
+    ],
+    [
+     "box.",
+     36.999,
+     37.436
+    ]
+   ]
+  },
+  {
+   "t0": 38.349,
+   "t1": 39.986,
+   "words": [
+    [
+     "It's",
+     38.349,
+     38.511
+    ],
+    [
+     "usually",
+     38.536,
+     38.924
+    ],
+    [
+     "initramfs,",
+     38.961,
+     39.986
+    ]
+   ]
+  },
+  {
+   "t0": 40.136,
+   "t1": 40.949,
+   "words": [
+    [
+     "with",
+     40.136,
+     40.249
+    ],
+    [
+     "tools",
+     40.311,
+     40.586
+    ],
+    [
+     "to",
+     40.611,
+     40.674
+    ],
+    [
+     "reach",
+     40.724,
+     40.949
+    ]
+   ]
+  },
+  {
+   "t0": 40.986,
+   "t1": 41.724,
+   "words": [
+    [
+     "your",
+     40.986,
+     41.086
+    ],
+    [
+     "real",
+     41.111,
+     41.349
+    ],
+    [
+     "disk.",
+     41.399,
+     41.724
+    ]
+   ]
+  },
+  {
+   "t0": 43.479,
+   "t1": 44.541,
+   "words": [
+    [
+     "So",
+     43.479,
+     43.654
+    ],
+    [
+     "who",
+     43.679,
+     43.791
+    ],
+    [
+     "starts",
+     43.804,
+     44.141
+    ],
+    [
+     "everything",
+     44.166,
+     44.541
+    ]
+   ]
+  },
+  {
+   "t0": 44.566,
+   "t1": 44.916,
+   "words": [
+    [
+     "else?",
+     44.566,
+     44.916
+    ]
+   ]
+  },
+  {
+   "t0": 45.205,
+   "t1": 45.564,
+   "words": [
+    [
+     "5.",
+     45.205,
+     45.564
+    ]
+   ]
+  },
+  {
+   "t0": 46.489,
+   "t1": 47.902,
+   "words": [
+    [
+     "Mostly,",
+     46.489,
+     46.952
+    ],
+    [
+     "it's",
+     47.189,
+     47.302
+    ],
+    [
+     "systemd,",
+     47.327,
+     47.902
+    ]
+   ]
+  },
+  {
+   "t0": 48.127,
+   "t1": 49.152,
+   "words": [
+    [
+     "starting",
+     48.127,
+     48.489
+    ],
+    [
+     "lots",
+     48.539,
+     48.789
+    ],
+    [
+     "of",
+     48.789,
+     48.852
+    ],
+    [
+     "stuff",
+     48.864,
+     49.152
+    ]
+   ]
+  },
+  {
+   "t0": 49.164,
+   "t1": 50.027,
+   "words": [
+    [
+     "side",
+     49.164,
+     49.464
+    ],
+    [
+     "by",
+     49.489,
+     49.614
+    ],
+    [
+     "side.",
+     49.677,
+     50.027
+    ]
+   ]
+  },
+  {
+   "t0": 50.494,
+   "t1": 51.132,
+   "words": [
+    [
+     "Then",
+     50.494,
+     50.557
+    ],
+    [
+     "it",
+     50.557,
+     50.657
+    ],
+    [
+     "asks,",
+     50.695,
+     51.132
+    ]
+   ]
+  },
+  {
+   "t0": 51.27,
+   "t1": 51.695,
+   "words": [
+    [
+     "who",
+     51.27,
+     51.307
+    ],
+    [
+     "are",
+     51.37,
+     51.482
+    ],
+    [
+     "you?",
+     51.507,
+     51.695
+    ]
+   ]
+  },
+  {
+   "t0": 53.518,
+   "t1": 54.431,
+   "words": [
+    [
+     "Type",
+     53.518,
+     53.756
+    ],
+    [
+     "your",
+     53.768,
+     53.868
+    ],
+    [
+     "password,",
+     53.931,
+     54.431
+    ]
+   ]
+  },
+  {
+   "t0": 54.643,
+   "t1": 55.156,
+   "words": [
+    [
+     "and",
+     54.643,
+     54.743
+    ],
+    [
+     "boom,",
+     54.793,
+     55.156
+    ]
+   ]
+  },
+  {
+   "t0": 55.268,
+   "t1": 56.093,
+   "words": [
+    [
+     "there's",
+     55.268,
+     55.393
+    ],
+    [
+     "your",
+     55.418,
+     55.518
+    ],
+    [
+     "desktop.",
+     55.581,
+     56.093
+    ]
+   ]
+  },
+  {
+   "t0": 56.775,
+   "t1": 57.625,
+   "words": [
+    [
+     "this",
+     56.775,
+     56.987
+    ],
+    [
+     "for",
+     57.012,
+     57.112
+    ],
+    [
+     "when",
+     57.137,
+     57.275
+    ],
+    [
+     "Linux",
+     57.325,
+     57.625
+    ]
+   ]
+  },
+  {
+   "t0": 57.675,
+   "t1": 58.187,
+   "words": [
+    [
+     "gets",
+     57.675,
+     57.837
+    ],
+    [
+     "stuck.",
+     57.85,
+     58.187
+    ]
+   ]
+  }
+ ],
+ "stations": [
+  {
+   "id": "open",
+   "start": 0.0,
+   "end": 1.5,
+   "rail": 5,
+   "kicker": "LINUX BOOT",
+   "title": [
+    "Your Linux:",
+    "never 1 step"
+   ],
+   "say": "One button? Your PC can't start Linux yet.",
+   "beats": []
+  },
+  {
+   "id": "off",
+   "start": 1.5,
+   "end": 2.1,
+   "rail": 5,
+   "kicker": "",
+   "title": [
+    "",
+    ""
+   ],
+   "say": "",
+   "beats": []
+  },
+  {
+   "id": "rewind",
+   "start": 2.1,
+   "end": 5.74,
+   "rail": -1,
+   "kicker": "LINUX BOOT",
+   "title": [
+    "How do you",
+    "get here?"
+   ],
+   "say": "So how do you get to that login screen?",
+   "beats": []
+  },
+  {
+   "id": "power",
+   "start": 5.74,
+   "end": 6.72,
+   "rail": 0,
+   "kicker": "START",
+   "title": [
+    "Hit",
+    "power"
+   ],
+   "say": "Hit power.",
+   "beats": []
+  },
+  {
+   "id": "uefi",
+   "start": 6.72,
+   "end": 11.79,
+   "rail": 0,
+   "kicker": "STEP 1 OF 6",
+   "title": [
+    "It checks",
+    "itself"
+   ],
+   "say": "One. Your PC just checks itself. That's U E F I.",
+   "beats": [
+    {
+     "at": 0.417,
+     "t": 8.833,
+     "num": "health check",
+     "label": "is the hardware OK?"
+    },
+    {
+     "at": 0.787,
+     "t": 10.708,
+     "num": "UEFI",
+     "label": "built into the board"
+    }
+   ]
+  },
+  {
+   "id": "esp",
+   "start": 11.79,
+   "end": 15.76,
+   "rail": 0,
+   "kicker": "STEP 1 OF 6",
+   "title": [
+    "Still",
+    "no Linux"
+   ],
+   "say": "It finds a tiny boot partition. Still no Linux!",
+   "beats": [
+    {
+     "at": 0.123,
+     "t": 12.277,
+     "num": "boot partition",
+     "label": "a small space on disk"
+    },
+    {
+     "at": 0.62,
+     "t": 14.252,
+     "num": "no Linux yet",
+     "label": "who loads it?"
+    }
+   ]
+  },
+  {
+   "id": "grub",
+   "start": 15.76,
+   "end": 22.87,
+   "rail": 1,
+   "kicker": "STEP 2 OF 6",
+   "title": [
+    "Pick Linux,",
+    "load it"
+   ],
+   "say": "Two, the boot loader. Often grub, that menu you sometimes see. It loads Linux, plus a mystery box.",
+   "beats": [
+    {
+     "at": 0.339,
+     "t": 18.167,
+     "num": "GRUB",
+     "label": "or another boot loader"
+    },
+    {
+     "at": 0.653,
+     "t": 20.406,
+     "num": "kernel",
+     "label": "copied into memory"
+    },
+    {
+     "at": 0.826,
+     "t": 21.631,
+     "num": "+ ?",
+     "label": "a mystery box"
+    }
+   ]
+  },
+  {
+   "id": "kernel",
+   "start": 22.87,
+   "end": 27.12,
+   "rail": 2,
+   "kicker": "STEP 3 OF 6",
+   "title": [
+    "New",
+    "boss"
+   ],
+   "say": "Three. The kernel takes over. New boss!",
+   "beats": [
+    {
+     "at": 0.317,
+     "t": 24.217,
+     "num": "kernel",
+     "label": "the core of Linux"
+    },
+    {
+     "at": 0.799,
+     "t": 26.267,
+     "num": "in charge",
+     "label": "memory, then drivers"
+    }
+   ]
+  },
+  {
+   "id": "initramfs",
+   "start": 27.12,
+   "end": 42.2,
+   "rail": 3,
+   "kicker": "STEP 4 OF 6",
+   "title": [
+    "Read the disk?",
+    "Not always"
+   ],
+   "say": "So now it just reads your disk, right? Not always. Here's the weird part. The tool it needs might be on that disk. Like keys locked in your car! Four, open the box. It's usually init RAM F S, with tools to reach your real disk.",
+   "beats": [
+    {
+     "at": 0.498,
+     "t": 34.634,
+     "num": "locked inside",
+     "label": "the tool may be on that disk"
+    },
+    {
+     "at": 0.785,
+     "t": 38.961,
+     "num": "initramfs",
+     "label": "temporary toolbox in RAM"
+    },
+    {
+     "at": 0.902,
+     "t": 40.724,
+     "num": "drivers",
+     "label": "unlock too, if encrypted"
+    }
+   ]
+  },
+  {
+   "id": "switchroot",
+   "start": 42.2,
+   "end": 45.2,
+   "rail": 3,
+   "kicker": "STEP 4 OF 6",
+   "title": [
+    "Disk is",
+    "open"
+   ],
+   "say": "Okay. So who starts everything else?",
+   "beats": [
+    {
+     "at": 0.535,
+     "t": 43.804,
+     "num": "real disk",
+     "label": "now open"
+    }
+   ]
+  },
+  {
+   "id": "systemd",
+   "start": 45.2,
+   "end": 50.49,
+   "rail": 4,
+   "kicker": "STEP 5 OF 6",
+   "title": [
+    "Lots of jobs,",
+    "side by side"
+   ],
+   "say": "Five. Mostly, it's system D, starting lots of stuff side by side.",
+   "beats": [
+    {
+     "at": 0.402,
+     "t": 47.327,
+     "num": "systemd",
+     "label": "PID 1, on most distros"
+    },
+    {
+     "at": 0.693,
+     "t": 48.864,
+     "num": "services",
+     "label": "started in parallel"
+    }
+   ]
+  },
+  {
+   "id": "login",
+   "start": 50.49,
+   "end": 58.63,
+   "rail": 5,
+   "kicker": "STEP 6 OF 6",
+   "title": [
+    "Password in,",
+    "desktop out"
+   ],
+   "say": "Then it asks, who are you? Six. Type your password, and boom, there's your desktop. Save this for when Linux gets stuck.",
+   "beats": [
+    {
+     "at": 0.025,
+     "t": 50.695,
+     "num": "login screen",
+     "label": "who are you?"
+    },
+    {
+     "at": 0.423,
+     "t": 53.931,
+     "num": "password",
+     "label": "Linux checks it"
+    },
+    {
+     "at": 0.625,
+     "t": 55.581,
+     "num": "desktop",
+     "label": "you are in"
+    },
+    {
+     "at": 0.746,
+     "t": 56.565,
+     "num": "SAVE",
+     "label": "Comment BOOT: commands"
+    }
+   ]
+  }
+ ],
+ "lines": [
+  {
+   "id": "L01",
+   "station": "open",
+   "start": 0.03,
+   "end": 3.36,
+   "gap_after": 0.3,
+   "speech": "One button? Your PC can't start Linux yet.",
+   "caps": [
+    "1",
+    "button?",
+    "Your",
+    "PC",
+    "can't",
+    "start",
+    "Linux",
+    "yet."
+   ]
+  },
+  {
+   "id": "L02",
+   "station": "rewind",
+   "start": 3.66,
+   "end": 5.44,
+   "gap_after": 0.3,
+   "speech": "So how do you get to that login screen?",
+   "caps": [
+    "So",
+    "how",
+    "do",
+    "you",
+    "get",
+    "to",
+    "that",
+    "login",
+    "screen?"
+   ]
+  },
+  {
+   "id": "L03",
+   "station": "power",
+   "start": 5.74,
+   "end": 6.42,
+   "gap_after": 0.3,
+   "speech": "Hit power.",
+   "caps": [
+    "Hit",
+    "power."
+   ]
+  },
+  {
+   "id": "L04",
+   "station": "uefi",
+   "start": 6.72,
+   "end": 11.61,
+   "gap_after": 0.18,
+   "speech": "One. Your PC just checks itself. That's U E F I.",
+   "caps": [
+    "1.",
+    "Your",
+    "PC",
+    "just",
+    "checks",
+    "itself.",
+    "That's",
+    "UEFI.|4"
+   ]
+  },
+  {
+   "id": "L05",
+   "station": "esp",
+   "start": 11.79,
+   "end": 15.42,
+   "gap_after": 0.34,
+   "speech": "It finds a tiny boot partition. Still no Linux!",
+   "caps": [
+    "It",
+    "finds",
+    "a",
+    "tiny",
+    "boot",
+    "partition.",
+    "Still",
+    "no",
+    "Linux!"
+   ]
+  },
+  {
+   "id": "L06",
+   "station": "grub",
+   "start": 15.76,
+   "end": 20.15,
+   "gap_after": 0.18,
+   "speech": "Two, the boot loader. Often grub, that menu you sometimes see.",
+   "caps": [
+    "2,",
+    "the",
+    "boot",
+    "loader.",
+    "Often",
+    "GRUB,",
+    "that",
+    "menu",
+    "you",
+    "sometimes",
+    "see."
+   ]
+  },
+  {
+   "id": "L07",
+   "station": "grub",
+   "start": 20.33,
+   "end": 22.53,
+   "gap_after": 0.34,
+   "speech": "It loads Linux, plus a mystery box.",
+   "caps": [
+    "It",
+    "loads",
+    "Linux,",
+    "plus",
+    "a",
+    "mystery",
+    "box."
+   ]
+  },
+  {
+   "id": "L08",
+   "station": "kernel",
+   "start": 22.87,
+   "end": 26.78,
+   "gap_after": 0.34,
+   "speech": "Three. The kernel takes over. New boss!",
+   "caps": [
+    "3.",
+    "The",
+    "kernel",
+    "takes",
+    "over.",
+    "New",
+    "boss!"
+   ]
+  },
+  {
+   "id": "L09",
+   "station": "initramfs",
+   "start": 27.12,
+   "end": 29.06,
+   "gap_after": 0.3,
+   "speech": "So now it just reads your disk, right?",
+   "caps": [
+    "So",
+    "now",
+    "it",
+    "just",
+    "reads",
+    "your",
+    "disk,",
+    "right?"
+   ]
+  },
+  {
+   "id": "L10",
+   "station": "initramfs",
+   "start": 29.36,
+   "end": 30.23,
+   "gap_after": 0.35,
+   "speech": "Not always.",
+   "caps": [
+    "Not",
+    "always."
+   ]
+  },
+  {
+   "id": "L11",
+   "station": "initramfs",
+   "start": 30.58,
+   "end": 34.29,
+   "gap_after": 0.2,
+   "speech": "Here's the weird part. The tool it needs might be on that disk.",
+   "caps": [
+    "Here's",
+    "the",
+    "weird",
+    "part.",
+    "The",
+    "tool",
+    "it",
+    "needs",
+    "might",
+    "be",
+    "on",
+    "that",
+    "disk."
+   ]
+  },
+  {
+   "id": "L12",
+   "station": "initramfs",
+   "start": 34.49,
+   "end": 35.81,
+   "gap_after": 0.3,
+   "speech": "Like keys locked in your car!",
+   "caps": [
+    "Like",
+    "keys",
+    "locked",
+    "in",
+    "your",
+    "car!"
+   ]
+  },
+  {
+   "id": "L13",
+   "station": "initramfs",
+   "start": 36.11,
+   "end": 41.86,
+   "gap_after": 0.34,
+   "speech": "Four, open the box. It's usually init RAM F S, with tools to reach your real disk.",
+   "caps": [
+    "4,",
+    "open",
+    "the",
+    "box.",
+    "It's",
+    "usually",
+    "initramfs,|4",
+    "with",
+    "tools",
+    "to",
+    "reach",
+    "your",
+    "real",
+    "disk."
+   ]
+  },
+  {
+   "id": "L14",
+   "station": "switchroot",
+   "start": 42.2,
+   "end": 45.02,
+   "gap_after": 0.18,
+   "speech": "Okay. So who starts everything else?",
+   "caps": [
+    "Okay.",
+    "So",
+    "who",
+    "starts",
+    "everything",
+    "else?"
+   ]
+  },
+  {
+   "id": "L15",
+   "station": "systemd",
+   "start": 45.2,
+   "end": 50.15,
+   "gap_after": 0.34,
+   "speech": "Five. Mostly, it's system D, starting lots of stuff side by side.",
+   "caps": [
+    "5.",
+    "Mostly,",
+    "it's",
+    "systemd,|2",
+    "starting",
+    "lots",
+    "of",
+    "stuff",
+    "side",
+    "by",
+    "side."
+   ]
+  },
+  {
+   "id": "L16",
+   "station": "login",
+   "start": 50.49,
+   "end": 51.88,
+   "gap_after": 0.3,
+   "speech": "Then it asks, who are you?",
+   "caps": [
+    "Then",
+    "it",
+    "asks,",
+    "who",
+    "are",
+    "you?"
+   ]
+  },
+  {
+   "id": "L17",
+   "station": "login",
+   "start": 52.18,
+   "end": 56.22,
+   "gap_after": 0.35,
+   "speech": "Six. Type your password, and boom, there's your desktop.",
+   "caps": [
+    "6.",
+    "Type",
+    "your",
+    "password,",
+    "and",
+    "boom,",
+    "there's",
+    "your",
+    "desktop."
+   ]
+  },
+  {
+   "id": "L18",
+   "station": "login",
+   "start": 56.57,
+   "end": 58.33,
+   "gap_after": 0.0,
+   "speech": "Save this for when Linux gets stuck.",
+   "caps": [
+    "Save",
+    "this",
+    "for",
+    "when",
+    "Linux",
+    "gets",
+    "stuck."
+   ]
+  }
+ ]
+}

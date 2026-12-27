@@ -1,0 +1,66 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<script type="importmap">{"imports":{"three":"/nm/three/build/three.module.js","three/addons/":"/nm/three/examples/jsm/"}}</script>
+<link rel="stylesheet" href="/nm/@fontsource/sora/800.css">
+<link rel="stylesheet" href="/nm/@fontsource/inter/500.css">
+<link rel="stylesheet" href="/nm/@fontsource/inter/700.css">
+<link rel="stylesheet" href="/nm/@fontsource/inter/800.css">
+<link rel="stylesheet" href="/nm/@fontsource/jetbrains-mono/500.css">
+<link rel="stylesheet" href="/nm/@fontsource/jetbrains-mono/700.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#0b0512;font-family:Inter,sans-serif;color:#fff}
+canvas#gl,#login,svg#lines{position:absolute;left:0;top:0;width:1080px;height:1920px}
+#shade{position:absolute;inset:0;background:
+  linear-gradient(180deg,rgba(9,3,15,.97) 0,rgba(9,3,15,.88) 500px,rgba(9,3,15,0) 700px),
+  linear-gradient(0deg,rgba(9,3,15,.9) 0,rgba(9,3,15,.6) 520px,rgba(9,3,15,0) 700px)}
+#rail{position:absolute;left:52px;top:226px;width:976px;display:flex;gap:8px}
+#rail div{flex:1;text-align:center;font:700 30px Inter;color:#a796bb;padding-top:14px;position:relative;white-space:nowrap}
+#rail div:before{content:'';position:absolute;left:0;right:0;top:0;height:9px;border-radius:5px;background:#2c1f3b}
+#rail div.done{color:#e9dff5}
+#rail div.done:before,#rail div.now:before{background:var(--c)}
+#rail div.now{color:#fff;font-weight:800}
+#rail div.now:before{box-shadow:0 0 18px 3px var(--c)}
+#step{position:absolute;left:0;width:1080px;top:306px;display:flex;justify-content:center}
+#step b{font:700 38px 'JetBrains Mono';letter-spacing:4px;color:#120819;background:var(--a);border-radius:10px;padding:5px 18px}
+#title{position:absolute;left:0;width:1080px;top:372px;text-align:center;font:800 96px/1.03 Sora;letter-spacing:-3px;text-shadow:0 4px 30px rgba(0,0,0,.8)}
+#title div{white-space:nowrap}
+#title .t2{color:var(--a)}
+#real{position:absolute;left:0;width:1080px;top:592px;display:flex;justify-content:center}
+#real .in{font:500 34px Inter;color:#ddd0ee;background:rgba(20,10,30,.92);border:2px solid var(--a);border-radius:40px;padding:8px 28px;white-space:nowrap}
+#real b{font:700 36px 'JetBrains Mono';color:#fff;margin-left:12px}
+#panel{position:absolute;left:100px;top:676px;width:880px;height:390px;border-radius:22px;overflow:hidden;border:3px solid var(--a);box-shadow:0 0 70px -12px var(--a),0 30px 60px rgba(0,0,0,.6);transform-origin:50% 100%}
+#panel canvas{display:block;width:100%;height:100%}
+.callout{position:absolute;background:rgba(17,8,27,.95);border:2px solid var(--a);border-left-width:9px;border-radius:16px;padding:12px 24px 14px;white-space:nowrap;box-shadow:0 10px 30px rgba(0,0,0,.6)}
+.callout b{display:block;font:800 44px Inter}
+.callout span{display:block;font:500 33px Inter;color:#ddd0ee}
+#cap{position:absolute;left:60px;width:960px;top:1310px;display:flex;justify-content:center}
+#cap .in{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 6px;max-width:860px;background:rgba(10,4,18,.9);border-radius:24px;padding:14px 20px}
+#cap span{font:800 56px/1.2 Inter;padding:2px 12px;border-radius:12px;color:#fff}
+#cap span.on{background:var(--a);color:#10061a}
+#cap span.later{color:#9b8cae}
+#rw{position:absolute;left:0;width:1080px;top:1140px;text-align:center;font:700 54px 'JetBrains Mono';letter-spacing:10px;text-shadow:0 0 30px #ff4fb8}
+#black{position:absolute;inset:0;background:#000}
+#crt{position:absolute;left:0;top:958px;width:1080px;height:5px;background:#fff;box-shadow:0 0 46px 14px #ffb8e2}
+</style>
+</head>
+<body>
+<canvas id="gl" width="1080" height="1920"></canvas>
+<div id="shade"></div>
+<canvas id="login" width="1080" height="1920"></canvas>
+<div id="black"></div>
+<div id="crt"></div>
+<div id="panel"><canvas width="880" height="390"></canvas></div>
+<svg id="lines"></svg>
+<div id="callouts"></div>
+<div id="rail"></div>
+<div id="step"><b></b></div>
+<div id="title"><div class="t1"></div><div class="t2"></div></div>
+<div id="real"><div class="in"></div></div>
+<div id="cap"></div>
+<div id="rw">◀◀ REWIND</div>
+<script type="module" src="/main.js"></script>
+</body>
+</html>

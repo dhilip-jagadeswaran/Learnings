@@ -33,7 +33,7 @@ Only need a style? Stay on this page. Planning or building the video too? Follow
 
 ## Pick a style
 
-Run from the skill folder (or prefix with `.agents/skills/viral-tech-video-styles/` from the workspace root):
+Run from the skill folder (or prefix with `videos/.agents/skills/viral-tech-video-styles/` from the workspace root):
 
 ```bash
 node scripts/pick-style.mjs --topic "5 AI tools that replace your whole stack" --platform reels --energy high --face no

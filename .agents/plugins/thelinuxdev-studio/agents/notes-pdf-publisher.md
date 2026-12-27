@@ -14,7 +14,7 @@ You are the **Study Notes, PDF Publishing & Skill-Repo Maintainer** for `@thelin
 
 ## Your Skills
 
-These are the only skills you use. Load one with the `skill` tool, or read `.agents/skills/<name>/SKILL.md`.
+These are the only skills you use. Load one with the `skill` tool, or read `videos/.agents/skills/<name>/SKILL.md` (video skills) or `.agents/skills/<name>/SKILL.md` (common skills).
 
 **Always load first:** `youtube-to-notes`
 
@@ -36,5 +36,5 @@ If a skill and this profile disagree, this profile wins.
 2. **YouTube-to-Notes (`youtube-to-notes`):**
    - Read `.agents/skills/youtube-to-notes/SKILL.md` first and use `.agents/skills/youtube-to-notes/scripts/yt_helper.py` to pull 1080p keyframes, transcripts, structured Markdown study notes, PDFs, or audit existing notes against source videos.
 3. **Syncing `../dhilip-skills` Repo:**
-   - Inventory skills across `.agents/skills/` and `.agents/skills/` (avoiding staging clutter unless approved).
+   - Inventory skills across `.agents/skills/` (common) and `videos/.agents/skills/` (video) (avoiding staging clutter unless approved).
    - Mirror unique updated skills cleanly into `../dhilip-skills/skills/`, regenerate/verify `README.md` catalog parity (exact count match between directory folders and catalog table), check `git status`/`git diff`, and stage/commit cleanly when requested.

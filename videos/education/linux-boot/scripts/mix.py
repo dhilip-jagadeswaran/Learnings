@@ -11,7 +11,7 @@ from pathlib import Path
 import numpy as np
 
 ROOT = Path(__file__).resolve().parent
-SFX = ROOT.parents[3] / ".agents" / "skills" / "sound-effects" / "sfx"
+SFX = ROOT.parents[2] / ".agents" / "skills" / "sound-effects" / "sfx"
 AUDIO = ROOT / "_tmp" / "audio"
 RATE = 48000
 EQ = ("highpass=f=115,equalizer=f=200:width_type=h:width=160:g=-2.5,equalizer=f=3200:width_type=h:width=1400:g=2.4,"

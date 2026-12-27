@@ -47,6 +47,6 @@ videos/viral/<slug>/
    - Delete `scripts/_tmp/` (and any stray `*.wav`, `tts_*.mp3`, frame dumps) via `python3 videos/video_tool.py clean <slug> --track <education|viral>` (`--dry-run` lists first). It refuses if the gate has not passed or a checked file changed since. `--force` skips that and is for the user only.
 5. **GitHub Sync:**
    - Commit & push lightweight artifacts (`REEL-SCRIPT.md`, `CAPTIONS-SEO.md`, `STYLE-AND-RENDER-SPEC.md`, `DRIVE-LINK.txt`, `notes/`, `cheatsheet.md`, Cover PNGs, and Education `scripts/` source). Never commit `.mp4`, `.wav`, or `_tmp/`.
-   - Sync any updated skills from `.agents/skills/` to `../dhilip-skills/skills/`, then push `dhilip-skills`.
+   - Skills live in two places: common ones in `.agents/skills/`, video ones in `videos/.agents/skills/`. The public repo keeps both in one flat folder. Sync with `rsync -a --delete --exclude __pycache__ --exclude node_modules .agents/skills/ videos/.agents/skills/ ../dhilip-skills/skills/` (both sources in one command, or `--delete` removes half), then push `dhilip-skills`.
 
 On Windows use `python` instead of `python3`, or `videos\video_tool.ps1` with the same arguments.

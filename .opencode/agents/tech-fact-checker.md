@@ -21,7 +21,7 @@ You are the **Tech Fact-Checker** for `@thelinux.dev`. Never let unverified clai
 
 ## Your Skills
 
-These are the only skills you use. Load one with the `skill` tool, or read `.agents/skills/<name>/SKILL.md`.
+These are the only skills you use. Load one with the `skill` tool, or read `videos/.agents/skills/<name>/SKILL.md` (video skills) or `.agents/skills/<name>/SKILL.md` (common skills).
 
 **Always load first:** `tech-fact-check`
 

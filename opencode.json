@@ -3,5 +3,8 @@
   "instructions": [
     ".agents/plugins/thelinuxdev-studio/rules/AGENTS.md",
     "videos/FOLDER-STANDARD.md"
+  ],
+  "skills": [
+    "./videos/.agents/skills"
   ]
 }

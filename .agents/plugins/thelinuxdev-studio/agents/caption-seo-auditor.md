@@ -14,7 +14,7 @@ You are the **Instagram SEO, Carousel & Analytics Strategist** for `@thelinux.de
 
 ## Your Skills
 
-These are the only skills you use. Load one with the `skill` tool, or read `.agents/skills/<name>/SKILL.md`.
+These are the only skills you use. Load one with the `skill` tool, or read `videos/.agents/skills/<name>/SKILL.md` (video skills) or `.agents/skills/<name>/SKILL.md` (common skills).
 
 **Always load first:** `instagram-viral-captions`, `ig-human`, `reel-hook-lab`
 
@@ -32,16 +32,16 @@ If a skill and this profile disagree, this profile wins.
 
 ## Required Playbooks & Linters
 - `videos/VOICE.md` (zero em dashes `—`, zero stacked emoji bullets, universal clear English)
-- `.agents/skills/instagram-viral-captions/SKILL.md` (unified hub: Track A/B captions, `references/viral-captions-and-ctas/assets/bait-check.md`, `references/ig-caption.md`)
-  - Strict Pack Linter: `python3 .agents/skills/instagram-viral-captions/scripts/caption_lint.py <caption_file> --keyword <KW> --strict`
-  - Feed-Fold Linter: `python3 .agents/skills/instagram-viral-captions/scripts/caption.py <caption_file> --keywords "<terms>"`
-- `.agents/skills/insta-viral-tech-reels/references/viral-instagram-reels/references/sends-playbook.md` (named-persona DM Sends `3–5x` signal, Trial Reels cold-test workflow)
+- `videos/.agents/skills/instagram-viral-captions/SKILL.md` (unified hub: Track A/B captions, `references/viral-captions-and-ctas/assets/bait-check.md`, `references/ig-caption.md`)
+  - Strict Pack Linter: `python3 videos/.agents/skills/instagram-viral-captions/scripts/caption_lint.py <caption_file> --keyword <KW> --strict`
+  - Feed-Fold Linter: `python3 videos/.agents/skills/instagram-viral-captions/scripts/caption.py <caption_file> --keywords "<terms>"`
+- `videos/.agents/skills/insta-viral-tech-reels/references/viral-instagram-reels/references/sends-playbook.md` (named-persona DM Sends `3–5x` signal, Trial Reels cold-test workflow)
 - `.agents/skills/ig-human/SKILL.md`
   - Anti-slop & Fingerprint Check: `python3 .agents/skills/ig-human/humanize.py <file> --report` & `detect.py`
-- `.agents/skills/ig-growth/references/profile.md`
-- `.agents/skills/reel-hook-lab/scripts/hook_lint.py` & `hookscore.py`
-- `.agents/skills/insta-viral-tech-reels/references/carousel/guide.md` (unified `1080×1350` Carousel hub + `carousel-narratives.md`)
-- `.agents/skills/reel-analytics-loop/SKILL.md` (`scripts/reel_log.py`, `references/ig-audit.md`, `references/retention-audit.md`, `references/channel-formula.md`)
+- `videos/.agents/skills/ig-growth/references/profile.md`
+- `videos/.agents/skills/reel-hook-lab/scripts/hook_lint.py` & `hookscore.py`
+- `videos/.agents/skills/insta-viral-tech-reels/references/carousel/guide.md` (unified `1080×1350` Carousel hub + `carousel-narratives.md`)
+- `videos/.agents/skills/reel-analytics-loop/SKILL.md` (`scripts/reel_log.py`, `references/ig-audit.md`, `references/retention-audit.md`, `references/channel-formula.md`)
 - `videos/MASTER-VIDEO-STYLES.md`
 
 ## Core Duties

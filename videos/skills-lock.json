@@ -1,0 +1,47 @@
+{
+  "skills": {
+    "changelog-video": {
+      "commit": "c4167f976934083b7245c5c01fce1df52d387021",
+      "computedHash": "88d0166bb758eccce313cfc66787c4247d4a883dc022d1d30f89fe28fffbef0a",
+      "skillPath": ".agents/skills/changelog-video/SKILL.md",
+      "source": "heygen-com/hyperframes",
+      "sourceType": "github"
+    },
+    "motion-doctrine": {
+      "commit": "c4167f976934083b7245c5c01fce1df52d387021",
+      "computedHash": "081e5f0dd2da758cc1b9e74b18ce39959ba6f4e6a298af8bf1051eade57eb5fc",
+      "skillPath": ".agents/skills/motion-doctrine/SKILL.md",
+      "source": "heygen-com/hyperframes",
+      "sourceType": "github"
+    },
+    "playwright-recording": {
+      "commit": "8395c26aedc430ed3f9a73737b4c12833df27b6f",
+      "computedHash": "518936ba2f43ed0efac54eaa163bf01e703335e7a537ee3fd9eb7988286727ac",
+      "skillPath": ".claude/skills/playwright-recording/SKILL.md",
+      "source": "digitalsamba/agent-video-toolkit",
+      "sourceType": "github"
+    },
+    "synthetic-ui-demo": {
+      "commit": "8395c26aedc430ed3f9a73737b4c12833df27b6f",
+      "computedHash": "89b708107d612716615e9ad842d2e61f2072511951eb3baab35381d48f385dc1",
+      "skillPath": ".claude/skills/synthetic-ui-demo/SKILL.md",
+      "source": "digitalsamba/agent-video-toolkit",
+      "sourceType": "github"
+    },
+    "video-design": {
+      "commit": "8395c26aedc430ed3f9a73737b4c12833df27b6f",
+      "computedHash": "14166883547b8798a65af8a84ceab2e82e3f10df95915f2507037b1447505cd9",
+      "skillPath": ".claude/skills/video-design/SKILL.md",
+      "source": "digitalsamba/agent-video-toolkit",
+      "sourceType": "github"
+    },
+    "youtube-stats": {
+      "commit": "8395c26aedc430ed3f9a73737b4c12833df27b6f",
+      "computedHash": "f8705510ff0bb8f4d3730f4e043e1b7799d33fab8a834d723f2b9cb882faa962",
+      "skillPath": ".claude/skills/youtube-stats/SKILL.md",
+      "source": "digitalsamba/agent-video-toolkit",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}

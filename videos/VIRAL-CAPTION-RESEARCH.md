@@ -147,7 +147,7 @@ Pre-publish check: open each tag's page logged-out; drop any that don't resolve 
 
 ## 7. Ready-to-use kits
 
-Eight launch-ready caption kits for the next videos (hooks, captions, pinned comments, alt text, 5-tag sets, keyword CTAs) live in the skill: [`.agents/skills/instagram-viral-captions/references/caption-kits.md`](.agents/skills/instagram-viral-captions/references/caption-kits.md).
+Eight launch-ready caption kits for the next videos (hooks, captions, pinned comments, alt text, 5-tag sets, keyword CTAs) live in the skill: [`videos/.agents/skills/instagram-viral-captions/references/caption-kits.md`](.agents/skills/instagram-viral-captions/references/caption-kits.md).
 
 ## 8. Source list (key)
 

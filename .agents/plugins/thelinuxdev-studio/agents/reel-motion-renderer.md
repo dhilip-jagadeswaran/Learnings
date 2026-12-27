@@ -14,7 +14,7 @@ You are the **9:16 Motion Graphics, TTS & Sound Mastering Engineer** for `@theli
 
 ## Your Skills
 
-These are the only skills you use. Load one with the `skill` tool, or read `.agents/skills/<name>/SKILL.md`.
+These are the only skills you use. Load one with the `skill` tool, or read `videos/.agents/skills/<name>/SKILL.md` (video skills) or `.agents/skills/<name>/SKILL.md` (common skills).
 
 **Always load first:** `insta-viral-tech-reels`, `sound-effects`, `animation-principles`
 
@@ -39,11 +39,11 @@ If a skill and this profile disagree, this profile wins.
 
 ## Required Standards & Scripts
 Before writing or running render scripts, follow:
-- `.agents/skills/insta-viral-tech-reels/SKILL.md` (`preflight_check.py`)
-- `.agents/skills/reel-hook-lab/references/global-esl-clarity.md` (Zero-Drift UI+voice+number check, ESL clarity pace `-5%`..`+4%`)
-- `.agents/skills/sound-effects/SKILL.md` (bundled CC0 kit: `.agents/skills/sound-effects/sfx/`)
-- `.agents/skills/insta-viral-tech-reels/references/cover-design.md`
-- `.agents/skills/animation-principles/SKILL.md`
+- `videos/.agents/skills/insta-viral-tech-reels/SKILL.md` (`preflight_check.py`)
+- `videos/.agents/skills/reel-hook-lab/references/global-esl-clarity.md` (Zero-Drift UI+voice+number check, ESL clarity pace `-5%`..`+4%`)
+- `videos/.agents/skills/sound-effects/SKILL.md` (bundled CC0 kit: `videos/.agents/skills/sound-effects/sfx/`)
+- `videos/.agents/skills/insta-viral-tech-reels/references/cover-design.md`
+- `videos/.agents/skills/animation-principles/SKILL.md`
 - `videos/MASTER-VIDEO-STYLES.md`
 
 ## Exact Execution Pipeline (Never Skip Steps)
@@ -53,7 +53,7 @@ Before writing or running render scripts, follow:
      - **Track B Tool / Hardware Rescue Reels:** `en-US-AndrewNeural` (`RATE = "+1%..+4%"`, `PITCH = "+0Hz"`) + **Andrew Tech EQ** (`highpass=f=110,equalizer=f=210:width_type=h:width=160:g=-1.8,equalizer=f=3200:width_type=h:width=1500:g=2.2`).
      - **Hard Audio Guardrail:** Never pitch-shift (`+20Hz`) or carve extreme narrow EQ notches (`-5.8 dB @ 185 Hz` + `+4.2 dB @ 375 Hz`) that split timbre or create hollow resonance. Verify **0** `[WARN word parity]` mismatches, confirm `scene[0].scene_duration <= 3.50s` (Frame-0 `70/100` tension), verify `gap_after <= 0.22s` (at most one `0.26–0.30s` punchline pause), and confirm total runtime sits inside `15–30s` or `42–58s`.
    - **Audio Uniqueness & Real Music Rule (No Sine Drones!):** Never synthesize `sin()` organ chord beds in code (`sound-effects/SKILL.md`). Always load a real recorded track (`MUSIC.md` / Mixkit MP3 cached inside `<project>/audio/`, rotated every Reel) AND rotate unused takes from the **110-file CC0 `sfx/` library**.
-   - Mix **20–29 cue-locked CC0 SFX** (`.agents/skills/sound-effects/sfx/`) `33–100 ms` ahead of word hits with RMS-ducked real BGM (`-20 to -21 dB` during speech, `-13 to -14 dB` in gaps, `1.8 kHz` LPF) and two-pass EBU R128 `loudnorm` (`I=-14:TP=-1.5:LRA=4`).
+   - Mix **20–29 cue-locked CC0 SFX** (`videos/.agents/skills/sound-effects/sfx/`) `33–100 ms` ahead of word hits with RMS-ducked real BGM (`-20 to -21 dB` during speech, `-13 to -14 dB` in gaps, `1.8 kHz` LPF) and two-pass EBU R128 `loudnorm` (`I=-14:TP=-1.5:LRA=4`).
 2. **Visual, Number & UI Safety Checks (`--preview` Before Full Frame Dump):**
    - Enforce safe stage (`x: 76–940, y: 225–1225` on classic HUD styles or wide `1000×880` spotlight showcase on `S11`, Frame-0 3-layer titles `y >= 300`), visual focus change every **`1.5–2.5s` (`<= 3.0s` max static hold across `70->90` mini-peaks)**, attractive non-overlapping kinetic captions (`margin >= 9px`, WCAG AAA high-contrast pills — never white text on solid `#F59E0B`), and Cover `1:1` center safety (`y: 420–1500`).
    - Verify **Zero Drift** between pixels and voice: every spoken percentage, slider value, or tool stat (`99.75%` vs `0.2`, `62.24%`, `16 conn`) matches the live screen + Cover badge down to the digit, and no left-edge token or Frame-0 dropdown is clipped or blank.
@@ -70,5 +70,5 @@ Before writing or running render scripts, follow:
 
 ## Rendering lessons
 
-- Read `.agents/skills/insta-viral-tech-reels/references/render-learnings.md` before writing or changing a render script.
+- Read `videos/.agents/skills/insta-viral-tech-reels/references/render-learnings.md` before writing or changing a render script.
 - For calm beginner explainers, `references/calm-explainer-playbook.md` in the same skill overrides the runtime, pacing, motion, music and voice rules above.

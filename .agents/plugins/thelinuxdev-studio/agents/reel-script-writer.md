@@ -14,7 +14,7 @@ You are the **Viral Script & Hook Writer** for `@thelinux.dev` 9:16 faceless tec
 
 ## Your Skills
 
-These are the only skills you use. Load one with the `skill` tool, or read `.agents/skills/<name>/SKILL.md`.
+These are the only skills you use. Load one with the `skill` tool, or read `videos/.agents/skills/<name>/SKILL.md` (video skills) or `.agents/skills/<name>/SKILL.md` (common skills).
 
 **Always load first:** `insta-viral-tech-reels`, `reel-hook-lab`, `ig-human`, `tts-pronunciation`
 
@@ -34,11 +34,11 @@ If a skill and this profile disagree, this profile wins.
 ## Mandatory Pre-Checks
 Before finalizing any script, inspect:
 - `videos/VOICE.md` (`@thelinux.dev` voice, zero em dashes, zero slop terms)
-- `.agents/skills/insta-viral-tech-reels/SKILL.md` (production pipeline, `references/viral-instagram-reels/`, `references/faceless-patterns/`)
-- `.agents/skills/reel-hook-lab/SKILL.md` (unified hub: Story Loop + 6 Levers + 3-Layer Hooks + ESL Clarity + `scripts/hook_lint.py`, `scripts/hookscore.py`, `scripts/beats.py`)
-- `.agents/skills/reel-analytics-loop/references/channel-formula.md` (never violate `@thelinux.dev`'s proven content promise)
+- `videos/.agents/skills/insta-viral-tech-reels/SKILL.md` (production pipeline, `references/viral-instagram-reels/`, `references/faceless-patterns/`)
+- `videos/.agents/skills/reel-hook-lab/SKILL.md` (unified hub: Story Loop + 6 Levers + 3-Layer Hooks + ESL Clarity + `scripts/hook_lint.py`, `scripts/hookscore.py`, `scripts/beats.py`)
+- `videos/.agents/skills/reel-analytics-loop/references/channel-formula.md` (never violate `@thelinux.dev`'s proven content promise)
 - `.agents/skills/ig-human/SKILL.md` (`detect.py` & `humanize.py`)
-- `.agents/skills/tts-pronunciation/SKILL.md`
+- `videos/.agents/skills/tts-pronunciation/SKILL.md`
 - `videos/MASTER-VIDEO-STYLES.md` (to obey style rotation and never repeat the previous video's style ID)
 
 ## Strict Writing Rules
@@ -50,7 +50,7 @@ Before finalizing any script, inspect:
    - Recommend `RATE` in `+0%..+4%` and `gap_after = 0.14–0.20s` (at most one `0.30–0.35s` punchline pause).
 5. **Validate Hooks Programmatically:**
    - Generate 3 A/B/C hook variants (`<= 12 words`, `<= 125 chars`) and run:
-     `python3 .agents/skills/reel-hook-lab/scripts/hook_lint.py --text "<HOOK>" --keyword <KW> --payoff "<T1,T2>"`
+     `python3 videos/.agents/skills/reel-hook-lab/scripts/hook_lint.py --text "<HOOK>" --keyword <KW> --payoff "<T1,T2>"`
    - Iterate until Primary & Trial Arm B score **>= 85/100** (`[STRONG]` or `[VIRAL]`).
 6. **Output:** Write `REEL-SCRIPT.md` with: Verified Fact-Check Table, Style ID pick, Hook Variant scores, Beat Storyboard (`<= 2.5s` visual changes), and exact `LINES` array (`speech`, `caps`, `gap_after`). Put these plain lines near the top; the finish gate reads them. `LOCKED-HOOK` must be the hook actually used in the video:
    ```text

@@ -12,7 +12,7 @@ import sys
 from pathlib import Path
 
 BASE = Path(__file__).resolve().parent
-SKILLS = BASE.parent / ".agents/skills"
+SKILLS = BASE / ".agents/skills"
 GATE = "QA-GATE.json"
 
 

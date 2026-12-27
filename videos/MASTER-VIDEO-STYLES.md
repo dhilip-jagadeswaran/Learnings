@@ -58,7 +58,7 @@ skills (`insta-viral-tech-reels`, `hyperframes`, `hyperframes-registry`,
 - **Visual Assets + 3D Depth:** Pair bespoke dark-studio hardware PNGs (`#080C12`/`#09090B` feathered with radial masks + flood-filled transparent cutouts for moving components like `nvme_ssd.png`) with continuous 3D `perspective(1500px)` drift so no element stays static `> 1.5s`.
 - **Caption Pill Contrast (WCAG AAA):** `#121216` (`92%` alpha) rounded bar + `#27272A` hairline; `#09090B` ink on `#D4FF00` active pill; `#09090B` on `#FAFAFA` `.mono` commands; `#FAFAFA` on `#990D2B` warning pills.
 - **Sound Design (`sound-effects`):** Mix 20–25 cue-locked CC0 `.ogg` recordings (`glitch`, `impact`, `typing`, `riser`, `whoosh`, `ding`, `pop`) `33–80 ms` ahead of word hits over an RMS-ducked `1800 Hz` low-passed bed (`-19.5 dB` under speech, `-13.0 dB` in gaps, `80 ms / 350 ms`).
-- **Full `S10` Reference Spec:** [s10-cinema-hardware-teardown.md](file:///c:/Dhilip/.agents/skills/insta-viral-tech-reels/references/s10-cinema-hardware-teardown.md) (proven project: `C:\Dhilip\Learnings\linux-rescue-ssd-wipe\video\`).
+- **Full `S10` Reference Spec:** [s10-cinema-hardware-teardown.md](.agents/skills/insta-viral-tech-reels/references/s10-cinema-hardware-teardown.md) (proven project: `C:\Dhilip\Learnings\linux-rescue-ssd-wipe\video\`).
 
 ---
 

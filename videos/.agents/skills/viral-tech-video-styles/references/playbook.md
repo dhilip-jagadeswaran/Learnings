@@ -137,7 +137,7 @@ Re-run a quick search before a major campaign: formats age fast, while structure
 | Word-timed captions, SRT import, karaoke display | Remotion captions | `../../remotion-best-practices/remotion-captions/REFERENCE.md` |
 | Rebuild a specific reference video frame by frame | reverse-any-video | `../../reverse-any-video/SKILL.md` |
 | Paid, proven episode templates (Collage, Finance, Animated Science, 3D Brand, 3D True Crime) | style-sampling (HyperFrames Pro) | `../../style-sampling/SKILL.md` |
-| Research a reference video before copying its grammar | youtube-to-notes | `../../youtube-to-notes/SKILL.md` |
+| Research a reference video before copying its grammar | youtube-to-notes | load the `youtube-to-notes` skill |
 
 If a user names a specific video or channel as the reference, do not clone identity. Rebuild its grammar on the user's topic, or route to `reverse-any-video` for a frame-level rebuild.
 

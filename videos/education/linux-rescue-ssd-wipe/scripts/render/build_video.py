@@ -33,7 +33,7 @@ SFX_ROOT = LEARN_ROOT / ".agents" / "skills" / "sound-effects" / "sfx"
 
 VIDEO_OUT = HERE / "Linux-SSD-Rescue-Explainer.mp4"
 COVER_OUT = HERE / "Linux-SSD-Rescue-Cover.png"
-NOTES_GEN = LEARN_ROOT / "videos" / "education" / "os-internals" / "scripts" / "generate_notes_pdf.py"
+NOTES_GEN = LEARN_ROOT / "education" / "os-internals" / "scripts" / "generate_notes_pdf.py"
 
 W, H, FPS = 1080, 1920, 30
 SR = 48000

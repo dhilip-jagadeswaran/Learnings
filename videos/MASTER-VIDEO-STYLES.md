@@ -73,6 +73,7 @@ skills (`insta-viral-tech-reels`, `hyperframes`, `hyperframes-registry`,
 | **AI Never Thinks: 50,000 Score Your Word (42.5s)** (`AI-Next-Token-Visualizer-Explainer-Liam.mp4`) | **S8** (Daylight Editorial Live-UI Zoom · `70->90` Modern Arc · `en-CA-LiamNeural` `+0%` Track A Clarity EQ) · Music: **Mixkit #634 ("Your Breath")** + 28 CC0 SFX | **S11** or **S6** |
 | **Stop Paying for IDM: Meet Free Prism (51.5s)** (`Prism-Download-Manager-Reel.mp4`) | **S11** (Spectral Prism Showcase: live `app_seq` + IDM 6.38 contrast + borderless blue-pop captions) · Music: **Mixkit #702 ("Pop 09")** + Freesound/Digital CC0 SFX rotation | **S3** or **S4** |
 | **The Pocket Agent: OpenCode + OpenTunnel (57.6s)** (`OpenCode-Pocket-Agent-Reel.mp4`) | **S8** (Daylight Editorial Split Comparison: cream paper, PC/phone panes, top progress bar, official OpenCode Mobile/Terminal/Desktop captures, `opencode pair --remote` terminal, blind-TLS diagram, numbered install end card) · Music: **Mixkit #69 ("Ramp It Up", 119.82 BPM)** + 37 CC0 SFX cues | **S11** or **S6** |
+| **How Linux Boots** (`videos/education/linux-boot`, 94.5s, `Linux-Boot-V3.mp4`) | **S4** (Lifecycle Stepper Pipeline, calm 3D: 6-step boot rail, black stage, sentence-case headlines, `en-CA-LiamNeural` body `-6%`) | **S6** or **S11** |
 
 ---
 

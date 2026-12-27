@@ -6,7 +6,8 @@ description: >-
   Use when creating or upgrading a tech Reel, 9:16 explainer, Reels cover image,
   educational Carousel deck, Google/IG SEO caption, or pre-publish audit
   covering 3s Skip Rate, DM Shares, Saves, pacing, SFX, BT.709/libx264 delivery,
-  and broadcast audio loudness (-14.0 LUFS).
+  and broadcast audio loudness (-14.0 LUFS). Also for calm beginner "how it
+  works" explainers.
 ---
 
 # Viral Instagram Faceless Tech Reels & Carousels
@@ -34,10 +35,14 @@ Pick the rendering engine once during Step 0 (never mix uncalibrated defaults):
 
 ---
 
+## Calm beginner explainers: read this first
+
+For a "how X works" reel aimed at beginners, follow [calm-explainer-playbook.md](./references/calm-explainer-playbook.md). Its runtime, motion, caps and voice rules override the faster defaults below.
+
 ## Workflow
 
 ### 0. Scope, Runtime, Visual & Audio Style Rotation
-- **Runtime discipline:** Either **`15–30s`** (Prod Bug Paradox / Flag Myth-Buster / CLI Benchmark Race) OR **`42–58s` (`<= 60s`)** (Single-Mechanism Deep Dive). Never bloat into `70–95s` multi-topic dumps or vague `30–42s` pacing.
+- **Runtime discipline:** Either **`15–30s`** (Prod Bug Paradox / Flag Myth-Buster / CLI Benchmark Race) OR **`42–58s` (`<= 60s`)** (Single-Mechanism Deep Dive). Never bloat into `70–95s` multi-topic dumps or vague `30–42s` pacing. Exception: a step-by-step explainer on one topic may run `90–95s` (see the calm explainer playbook).
 - **Visual & Audio Rotation:** Consult [video-style-rotation.md](./references/video-style-rotation.md) and `MASTER-VIDEO-STYLES.md` (if absent in another repo, maintain a local `.reel-rotation.json` log) — never repeat a visual style ID, color mood, **music bed track, or SFX take palette** back-to-back. Rotate distinct BGM genres/tempos (`MUSIC.md` / CC0 stems) and distinct SFX takes (`fs-*` vs `kenney-*` from `sound-effects/sfx/`) per Reel.
 
 ### 0.5. Technical Fact-Check & Deliverable Folder (Resource-First Gate)

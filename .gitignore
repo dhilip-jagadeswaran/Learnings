@@ -6,6 +6,9 @@ __pycache__/
 .venv/
 node_modules/
 
+# Local memory store, never publish
+.ctct-memory/
+
 # Video studio intermediates & heavy media (upload final MP4s to Google Drive)
 **/scripts/_tmp/
 **/build/

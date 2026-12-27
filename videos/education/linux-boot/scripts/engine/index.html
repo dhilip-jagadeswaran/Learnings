@@ -1,0 +1,91 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<script type="importmap">{"imports":{"three":"/nm/three/build/three.module.js","three/addons/":"/nm/three/examples/jsm/"}}</script>
+<link rel="stylesheet" href="/nm/@fontsource/libre-franklin/600.css">
+<link rel="stylesheet" href="/nm/@fontsource/libre-franklin/800.css">
+<link rel="stylesheet" href="/nm/@fontsource/libre-franklin/900.css">
+<link rel="stylesheet" href="/nm/@fontsource/cascadia-mono/500.css">
+<link rel="stylesheet" href="/nm/@fontsource/cascadia-mono/600.css">
+<link rel="stylesheet" href="/nm/@fontsource/cascadia-mono/700.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:var(--bg);font-family:'Libre Franklin','Cascadia Mono';font-weight:600;color:var(--text)}
+canvas#gl,canvas#xfade{position:absolute;left:0;top:0;width:1080px;height:1920px}
+#xfade{opacity:0}
+#panel{position:absolute;left:190px;top:782px;width:700px;border:4px solid var(--a);border-radius:22px;box-shadow:0 24px 50px rgba(0,0,0,.7);opacity:0}
+.abs{position:absolute}
+#shade{position:absolute;inset:0;background:
+  linear-gradient(180deg,color-mix(in srgb,var(--bg) 97%,transparent) 0,color-mix(in srgb,var(--bg) 86%,transparent) 420px,transparent 690px),
+  linear-gradient(0deg,color-mix(in srgb,var(--bg) 90%,transparent) 0,color-mix(in srgb,var(--bg) 42%,transparent) 420px,transparent 620px)}
+/* progress rail */
+#rail{position:absolute;left:50px;top:226px;width:980px;display:flex;gap:7px}
+#rail div{flex:auto;text-align:center;font:700 30px 'Cascadia Mono';color:var(--soft);padding-top:18px;border-top:8px solid #2c2c34;white-space:nowrap;position:relative}
+#rail small{position:absolute;left:50%;top:100%;transform:translateX(-50%);font:600 30px 'Cascadia Mono';color:var(--a)}
+#rail div.done{color:var(--text);border-top-color:var(--a)}
+#rail div.now{color:var(--a);border-top-color:var(--a);text-shadow:0 0 14px var(--a)}
+#kicker{position:absolute;left:0;width:1080px;top:298px;text-align:center;font:600 32px 'Cascadia Mono';letter-spacing:2px;color:var(--soft)}
+#kicker::before{content:'';display:inline-block;width:16px;height:16px;border-radius:50%;background:var(--a);margin-right:18px;vertical-align:4px}
+#title{position:absolute;left:0;width:1080px;top:356px;text-align:center;font:900 76px/1.14 'Libre Franklin','Cascadia Mono';letter-spacing:-0.025em}
+#title div{white-space:nowrap}
+#title .t2{background:var(--a);color:var(--ink);border-radius:12px;padding:0 20px;margin-top:8px!important}
+#chip{position:absolute;left:0;width:1080px;top:582px;display:flex;justify-content:center}
+#chip .in{box-shadow:0 0 26px color-mix(in srgb,var(--a) 45%,transparent);display:flex;align-items:center;gap:20px;background:rgba(22,22,26,.94);border:2px solid var(--a);border-radius:18px;padding:12px 26px}
+#chip b{font:700 34px 'Cascadia Mono';color:var(--a);white-space:nowrap}
+#chip span{font:600 32px 'Libre Franklin','Cascadia Mono';color:var(--text);white-space:nowrap}
+#cap{position:absolute;left:62px;width:916px;top:1440px;display:flex;justify-content:center}
+#cap .in{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 6px;max-width:916px;background:rgba(18,18,22,.92);border:1px solid #27272a;border-radius:22px;padding:14px 18px}
+#cap span{font:600 48px/1.2 'Libre Franklin','Cascadia Mono';padding:2px 12px;border-radius:12px;color:var(--text)}
+#cap span.on{background:var(--warm);color:var(--ink)}
+#cap span.later{color:var(--soft)}
+#batontag{position:absolute;font:700 30px 'Cascadia Mono';white-space:nowrap;color:var(--ink);background:var(--warm);border-radius:40px;padding:8px 30px;opacity:0}
+#rw{position:absolute;left:0;width:1080px;top:1200px;text-align:center;font:700 52px 'Cascadia Mono';color:var(--text);letter-spacing:8px;opacity:0}
+#chart{position:absolute;left:0;top:0;opacity:0}
+#handle{position:absolute;right:72px;top:82px;font:700 28px 'Cascadia Mono';letter-spacing:.08em;color:var(--a);text-shadow:0 2px 8px #000,0 0 4px #000}
+#follow{position:absolute;left:0;width:1080px;top:482px;display:flex;justify-content:center;opacity:0}
+#follow span{font:700 44px 'Cascadia Mono';text-transform:none;letter-spacing:0}
+#follow div{font:900 52px 'Libre Franklin';letter-spacing:-0.025em;color:var(--ink);background:var(--warm);border-radius:60px;padding:22px 46px;white-space:nowrap}
+/* real terminal output */
+#term{position:absolute;left:0;width:1080px;top:608px;display:flex;justify-content:center;opacity:0}
+#term .in{position:relative;display:flex;flex-direction:column;background:rgba(16,16,20,.96);border:2px solid var(--a);border-radius:14px;padding:20px 26px 14px;font:500 30px/1.36 'Cascadia Mono';color:var(--text);white-space:pre}
+#term .in:empty{display:none}
+#term b{font-weight:700;color:var(--a)}
+#term i{position:absolute;right:18px;top:-21px;font:700 28px/1.3 'Cascadia Mono';background:var(--a);color:var(--ink);border-radius:8px;padding:0 12px}
+/* the hook's one big verdict */
+#stamp{position:absolute;left:0;width:1080px;top:1136px;display:flex;justify-content:center;opacity:0}
+#stamp span{font:900 64px/1.15 'Libre Franklin';letter-spacing:.02em;text-transform:uppercase;white-space:nowrap;background:#ff4a3d;color:var(--ink);border-radius:12px;padding:4px 34px;outline:5px solid #ff4a3d;outline-offset:6px;box-shadow:0 14px 40px #000}
+/* cover: title and handle inside the central 1:1 crop (y 420-1500) */
+.cover #rail,.cover #cap,.cover #chip,.cover #batontag,.cover #term{display:none}
+.cover #kicker{top:447px;font-size:40px}
+.cover #title{top:502px;font-size:118px;line-height:1.08}
+.cover #stamp{top:1272px}
+.cover #stamp span{font-size:76px}
+.cover #handle{color:var(--text);letter-spacing:0;top:1418px;right:auto;left:72px;font-size:38px}
+#cta{display:none}
+.cover #cta{display:block;position:absolute;right:72px;top:1402px;font:700 38px 'Cascadia Mono';color:var(--ink);background:var(--warm);border-radius:16px;padding:14px 28px}
+</style>
+</head>
+<body>
+<canvas id="gl" width="1080" height="1920"></canvas>
+<canvas id="xfade" width="1080" height="1920"></canvas>
+<div id="shade"></div>
+<canvas id="panel" width="960" height="660"></canvas>
+<canvas id="chart" width="1080" height="1920"></canvas>
+<div id="ui">
+  <div id="rail"></div>
+  <div id="kicker"></div>
+  <div id="title"><div class="t1"></div><div class="t2"></div></div>
+  <div id="chip"></div>
+  <div id="term"></div>
+  <div id="stamp"><span>NOT FOUND</span></div>
+  <div id="cap"></div>
+  <div id="handle">@thelinux.dev</div>
+  <div id="cta">Comment "BOOT"</div>
+  <div id="follow"><div>Follow <span>@thelinux.dev</span></div></div>
+</div>
+<div id="rw">◀◀ REWIND</div>
+<div id="batontag">who is in control</div>
+<script type="module" src="/engine/main.js"></script>
+</body>
+</html>

@@ -66,7 +66,7 @@ The sections below describe version 1 (77.33 s, video/Linux-Boot-V1.mp4). Change
 > One of them brings up your login screen. [pause 0.36]
 > You type your password, Linux checks it, and your desktop opens. [pause 0.55]
 > So remember the order: UEFI, GRUB, kernel, initramfs, systemd, login. [pause 0.45]
-> Send this to a friend who's learning Linux, and follow @thelinux.dev [tail 0.80]
+> Send this to a friend who's learning Linux, and follow @thelinuxdev [tail 0.80]
 
 **Cut from the first version** (89.73 s to 77.33 s):
 
@@ -158,7 +158,7 @@ Headline: the **bold** line is highlighted. Caption tokens equal the spoken text
 | L20 | `systemd` | 59.69 | One of them brings up your login screen. |  | same, then Login screen / **appears** | login screen: one of those services | The login block lights up blue, camera moves to the real login screen | confirmation ding |
 | L21 | `login` | 62.03 | You type your password, Linux checks it, and your desktop opens. |  | same, then If it matches, / **desktop opens** | desktop: you are in | Dots type, "password matches", desktop opens | typing, success chime |
 | L22b | `recap` | 66.23 | So remember the order, U E F I, grub, kernel, init RAM F S, system D, login. | So remember the order: UEFI, GRUB, kernel, initramfs, systemd, login. | chart: Linux boot / **in 6 steps** |  | Full-height chart; six dim boxes light up one per word, each showing its job | one tick per box |
-| L23 | `login` | 72.94 | Send this to a friend who's learning Linux, and follow the linux dot dev. | Send this to a friend who's learning Linux, and follow @thelinux.dev | Send this / **to a friend** | Follow @thelinux.dev | Chart headline turns into the ask, then follow card, fold back to the frame-0 screen | pop |
+| L23 | `login` | 72.94 | Send this to a friend who's learning Linux, and follow the linux dot dev. | Send this to a friend who's learning Linux, and follow @thelinuxdev | Send this / **to a friend** | Follow @thelinuxdev | Chart headline turns into the ask, then follow card, fold back to the frame-0 screen | pop |
 
 ## 5. Beat storyboard
 
@@ -248,7 +248,7 @@ LINES = [
     ("L22b", "recap", "So remember the order, U E F I, grub, kernel, init RAM F S, system D, login.",
      "So remember the order: UEFI,|4 GRUB, kernel, initramfs,|4 systemd,|2 login.", 0.45),
     ("L23", "login", "Send this to a friend who's learning Linux, and follow the linux dot dev.",
-     "Send this to a friend who's learning Linux, and follow @thelinux.dev|4", 0.0),
+     "Send this to a friend who's learning Linux, and follow @thelinuxdev|4", 0.0),
 ]  # + 0.80 s tail
 ```
 

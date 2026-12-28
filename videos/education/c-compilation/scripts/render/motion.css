@@ -1,0 +1,22 @@
+/* V3 motion layer. Bundled fonts so Linux and Windows render the same. */
+@font-face{font-family:"DINish";src:url(fonts/DINish-Regular.ttf);font-weight:400}
+@font-face{font-family:"DINish";src:url(fonts/DINish-Bold.ttf);font-weight:500 900}
+@font-face{font-family:"CascMono";src:url(fonts/CascadiaMono.ttf);font-weight:200 700;size-adjust:93.8%}
+:root{--sans:"DINish",sans-serif;--mono:"CascMono",monospace}
+.cam{position:absolute;inset:0;transform-origin:0 0}
+.camwin{position:absolute;inset:0;clip-path:inset(424px 0 980px 0);-webkit-mask:linear-gradient(transparent 424px,#000 438px,#000 926px,transparent 940px)}
+#fx{position:absolute;inset:0;z-index:40;pointer-events:none}
+#fx svg{position:absolute;inset:0}
+.fly{position:absolute;left:0;top:0;padding:5px 12px;border-radius:10px;font:700 24px var(--mono);white-space:nowrap;opacity:0;
+  background:#120b20;border:1.5px solid var(--c);color:var(--c);box-shadow:0 0 20px color-mix(in srgb,var(--c) 40%,transparent)}
+.fly.big{font-size:32px;padding:8px 18px;border-radius:14px}
+#rail{position:absolute;z-index:49;left:74px;right:74px;top:146px;height:48px;font:700 20px var(--mono)}
+#rail .ln{position:absolute;left:0;top:8px;height:3px;border-radius:2px;width:100%;background:rgba(255,255,255,.13)}
+#rail .fill{position:absolute;left:0;top:8px;height:3px;border-radius:2px;background:linear-gradient(90deg,#CBD5E1,#22D3EE,#FBBF24,#E879F9,#A3E635)}
+#rail .nd{position:absolute;top:20px;transform:translateX(-50%);color:#7C8AA0;white-space:nowrap}
+#rail .nd:first-of-type{transform:none}
+#rail .pk{position:absolute;top:1px;width:17px;height:17px;margin-left:-8px;border-radius:50%;background:#fff}
+.hole{color:#FB7185;border-radius:5px}
+.cta-sheen{position:absolute;top:0;bottom:0;width:150px;transform:skewX(-22deg);background:linear-gradient(90deg,transparent,rgba(255,255,255,.5),transparent)}
+.end-cta{overflow:hidden}
+.ld-aslr{top:54px}

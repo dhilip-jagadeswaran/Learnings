@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>OS Internals 02 — 3D Context Switch (@thelinux.dev)</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; background: #070B14; color: #F8FAFC; font-family: 'Inter', system-ui, sans-serif; }
+  #bg {
+    position: fixed; inset: 0; z-index: 0;
+    background:
+      radial-gradient(circle at 26% 22%, rgba(167,139,250,0.22), transparent 52%),
+      radial-gradient(circle at 78% 38%, rgba(34,211,238,0.14), transparent 48%),
+      radial-gradient(circle at 50% 82%, rgba(245,158,11,0.10), transparent 52%),
+      #070B14;
+  }
+  #dots {
+    position: fixed; inset: 0; z-index: 1; opacity: 0.45;
+    background-image: radial-gradient(rgba(167,139,250,0.26) 1.4px, transparent 1.4px);
+    background-size: 32px 32px;
+  }
+  #gl { position: fixed; inset: 0; width: 1080px; height: 1920px; z-index: 2; }
+  #hud {
+    position: fixed; top: 96px; left: 72px; right: 72px; z-index: 10;
+    display: flex; align-items: center; justify-content: space-between;
+    font-family: 'JetBrains Mono', monospace; font-size: 20px; font-weight: 800; letter-spacing: 0.08em;
+  }
+  .hud-l { display: flex; align-items: center; gap: 12px; color: #E2E8F0; }
+  .hud-l .dot { width: 11px; height: 11px; border-radius: 50%; background: #A78BFA; box-shadow: 0 0 14px #A78BFA; }
+  .hud-l b { color: #A78BFA; }
+  .hud-r { color: #C4B5FD; }
+
+  #topTitle {
+    position: fixed; top: 190px; left: 72px; right: 72px; z-index: 10; text-align: center;
+  }
+  #kicker {
+    font-family: 'JetBrains Mono', monospace; font-size: 19px; font-weight: 800;
+    letter-spacing: 0.14em; color: #22D3EE; margin-bottom: 10px;
+  }
+  #headline {
+    font-family: 'Inter Display', 'Inter', sans-serif; font-size: 70px; line-height: 1.04;
+    font-weight: 900; letter-spacing: -0.025em; color: #FFFFFF;
+    text-shadow: 0 10px 34px rgba(0,0,0,0.65);
+  }
+  #headline .vi { color: #C4B5FD; }
+  #headline .rd { color: #FB7185; }
+  #headline .cy { color: #22D3EE; }
+  #sub {
+    margin-top: 12px; font-size: 26px; color: #CBD5E1; font-weight: 500;
+    text-shadow: 0 4px 18px rgba(0,0,0,0.8);
+  }
+
+  #capWrap {
+    position: fixed; left: 72px; right: 72px; top: 1365px; height: 220px; z-index: 20;
+    display: flex; align-items: center; justify-content: center;
+  }
+  #captions {
+    text-align: center; font-family: 'Inter Display', 'Inter', sans-serif; font-size: 46px;
+    line-height: 1.32; font-weight: 800; text-shadow: 0 6px 20px rgba(0,0,0,0.95);
+  }
+  #captions .tok { display: inline-block; margin: 0 5px; padding: 2px 9px; border-radius: 10px; color: #FFFFFF; }
+  #captions .tok.mono { font-family: 'JetBrains Mono', monospace; font-weight: 700; }
+  #captions .tok.past { color: rgba(255,255,255,0.55); }
+  #captions .tok.active { color: #070B14; background: #A78BFA; box-shadow: 0 0 24px rgba(167,139,250,0.65); text-shadow: none; }
+</style>
+<script type="importmap">
+{
+  "imports": {
+    "three": "/nm/three/build/three.module.js",
+    "three/addons/": "/nm/three/examples/jsm/"
+  }
+}
+</script>
+</head>
+<body>
+  <div id="bg"></div>
+  <div id="dots"></div>
+  <canvas id="gl"></canvas>
+
+  <header id="hud">
+    <div class="hud-l"><span class="dot"></span>OS INTERNALS 02 <b>/</b> CONTEXT SWITCH</div>
+    <div class="hud-r">@thelinux.dev</div>
+  </header>
+
+  <div id="topTitle">
+    <div id="kicker">LINUX FUNDAMENTALS · PART 2/10</div>
+    <div id="headline">1 CPU core. <span class="vi">10 open apps.</span></div>
+    <div id="sub">One core runs one task at a time — yet every app feels live.</div>
+  </div>
+
+  <div id="capWrap"><div id="captions"></div></div>
+
+  <script type="module" src="/scene3d.js"></script>
+</body>
+</html>

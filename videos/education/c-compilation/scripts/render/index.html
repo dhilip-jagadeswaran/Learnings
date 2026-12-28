@@ -6,6 +6,7 @@
 <title>How C Becomes Bytes — Linux Compilation Pipeline (Reel)</title>
 <script src="timeline.js"></script>
 <link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="motion.css">
 </head>
 <body>
 <div id="app">
@@ -17,7 +18,7 @@
 
   <header id="hud">
     <div class="hud-l"><span class="hud-dot"></span><span>C → BYTES</span><span class="hud-sep">/</span><span class="hud-sub">LINUX INTERNALS</span></div>
-    <div class="hud-r">@thelinux.dev</div>
+    <div class="hud-r">@thelinuxdev</div>
   </header>
 
   <main id="stage">
@@ -103,7 +104,7 @@
     <!-- ═══════════ SCENE 3 · PREPROCESS ═══════════ -->
     <section class="scene" id="sc-preprocess">
       <div class="s-head">
-        <div class="kicker">Step 1 of 4 · Preprocessor</div>
+        <div class="kicker">Preprocessor</div>
         <h1 class="big"><span class="cy">cpp</span> pastes in headers.</h1>
       </div>
 
@@ -153,14 +154,14 @@
     <!-- ═══════════ SCENE 4 · COMPILE ═══════════ -->
     <section class="scene" id="sc-compile">
       <div class="s-head">
-        <div class="kicker">Step 2 of 4 · Compiler (cc1)</div>
+        <div class="kicker">Compiler (cc1)</div>
         <h1 class="big">C becomes <span class="am">assembly.</span></h1>
       </div>
 
       <div class="slab-wrap cp-in-wrap" id="cpInWrap">
         <div class="slab cp-in" id="cpIn">
           <div class="slab-bar"><span class="dots"><i></i><i></i><i></i></span><span class="slab-name">hello.i</span><span class="slab-tag">STILL C</span></div>
-          <div class="code"><span class="c-dim">812</span><span class="c-cyan">int</span> <span class="c-lime">main</span>(<span class="c-cyan">void</span>) {
+          <div class="code"><span class="c-dim">812</span><span class="c-cyan">int</span> <span class="c-lime">main</span>(<span class="c-cyan">void</span>)
 <span class="c-dim">813</span>{
 <span class="c-dim">814</span>  <span class="c-lime">printf</span>(<span class="c-amber">"Hello, World!\n"</span>);
 <span class="c-dim">815</span>  <span class="c-pink">return</span> <span class="c-amber">0</span>;
@@ -203,7 +204,7 @@
     <!-- ═══════════ SCENE 5 · ASSEMBLE ═══════════ -->
     <section class="scene" id="sc-assemble">
       <div class="s-head">
-        <div class="kicker">Step 3 of 4 · Assembler</div>
+        <div class="kicker">Assembler</div>
         <h1 class="big"><span class="pk">as</span> encodes the bytes.</h1>
       </div>
 
@@ -244,7 +245,7 @@
     <!-- ═══════════ SCENE 6 · LINK ═══════════ -->
     <section class="scene" id="sc-link">
       <div class="s-head">
-        <div class="kicker">Step 4 of 4 · Linker</div>
+        <div class="kicker">Linker</div>
         <h1 class="big"><span class="lm">ld</span> builds the ELF.</h1>
       </div>
 
@@ -439,7 +440,7 @@
         <div class="ok">✓ it runs</div>
       </div>
 
-      <div class="end-cta" id="endCta"><span>Follow @thelinux.dev</span><span class="ar">→</span></div>
+      <div class="end-cta" id="endCta"><span>Follow @thelinuxdev</span><span class="ar">→</span></div>
       <div class="end-comment" id="endComment"><span>Comment</span><span class="pill">"BYTES"</span><span>and save this for your next build</span></div>
     </section>
 
@@ -465,12 +466,13 @@
   </div>
   <div class="chip-mount cv-chip" id="cvChip"></div>
   <div class="cv-foot">
-    <div class="cv-brand">@<em>thelinux</em>.dev</div>
+    <div class="cv-brand">@<em>thelinux</em>dev</div>
     <div class="cv-cta">Comment "BYTES"</div>
   </div>
   <div class="cv-sub">gcc -save-temps hello.c &nbsp;→&nbsp; <b>cpp → cc1 → as → ld → ELF → bytes → CPU</b></div>
 </div>
 
 <script src="app.js"></script>
+<script src="motion.js"></script>
 </body>
 </html>

@@ -1,0 +1,474 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Context Switching &amp; task_struct (@thelinux.dev · S2 Violet)</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="frame">
+  <div id="bg"></div>
+  <div id="dots"></div>
+  <div id="scanlines"></div>
+  <div id="beatGlow"></div>
+  <div id="flash"></div>
+
+  <header id="hud">
+    <div class="hud-l"><span class="dot"></span>OS INTERNALS 02 <b>/</b> CONTEXT SWITCH</div>
+    <div class="hud-r">@thelinux.dev</div>
+  </header>
+
+  <main id="stage">
+    <!-- SCENE 1: HOOK — Real Linux Desktop Monitor with 4 real running apps + 1 CPU core switching turns -->
+    <section id="sc-hook" class="scene">
+      <div class="kicker">LINUX FUNDAMENTALS · PART 2/10</div>
+      <h1 class="h1">1 CPU core.<br><span class="vi">10 open apps.</span></h1>
+      <p class="sub">One core runs only one task at a time — yet every app on your screen feels live.</p>
+
+      <svg class="anim-svg" id="svgHook" viewBox="0 0 928 545" fill="none">
+        <!-- Real Monitor Bezel -->
+        <rect x="6" y="4" width="916" height="432" rx="22" fill="#0B1020" stroke="#334155" stroke-width="4"/>
+        <!-- Desktop Top Bar -->
+        <rect x="10" y="8" width="908" height="32" rx="14" fill="#111827"/>
+        <text x="28" y="29" fill="#C4B5FD" font-family="JetBrains Mono" font-size="14" font-weight="800">🐧 Ubuntu Desktop</text>
+        <text x="464" y="29" text-anchor="middle" fill="#E2E8F0" font-family="JetBrains Mono" font-size="14" font-weight="700">10:42 AM</text>
+        <text x="900" y="29" text-anchor="end" fill="#94A3B8" font-family="JetBrains Mono" font-size="13" font-weight="700">Wi-Fi  ●  94%</text>
+
+        <!-- Window 0: Real Code Editor (VS Code) -->
+        <g id="hkWin0">
+          <rect id="hkWr0" x="24" y="52" width="430" height="176" rx="12" fill="#0F172A" stroke="rgba(255,255,255,0.16)" stroke-width="2.5"/>
+          <rect x="24" y="52" width="430" height="28" rx="12" fill="#1E293B"/>
+          <circle cx="42" cy="66" r="5" fill="#FB7185"/><circle cx="58" cy="66" r="5" fill="#F59E0B"/><circle cx="74" cy="66" r="5" fill="#A3E635"/>
+          <text x="92" y="71" fill="#E2E8F0" font-family="JetBrains Mono" font-size="13" font-weight="700">main.py — Code Editor</text>
+          <text id="hkSt0" x="440" y="71" text-anchor="end" fill="#94A3B8" font-family="JetBrains Mono" font-size="12" font-weight="800">READY</text>
+          <!-- Syntax-highlighted code lines -->
+          <text x="38" y="106" fill="#64748B" font-family="JetBrains Mono" font-size="14">1</text>
+          <text x="58" y="106" fill="#C4B5FD" font-family="JetBrains Mono" font-size="14" font-weight="700">def</text>
+          <text x="92" y="106" fill="#22D3EE" font-family="JetBrains Mono" font-size="14" font-weight="700">render_frame(t):</text>
+          <text x="38" y="130" fill="#64748B" font-family="JetBrains Mono" font-size="14">2</text>
+          <text x="72" y="130" fill="#E2E8F0" font-family="JetBrains Mono" font-size="14">total = 12 + 20</text>
+          <text x="38" y="154" fill="#64748B" font-family="JetBrains Mono" font-size="14">3</text>
+          <text x="72" y="154" fill="#A3E635" font-family="JetBrains Mono" font-size="14">print("Result:", total)</text>
+          <rect id="hkCursor" x="274" y="140" width="9" height="17" rx="2" fill="#22D3EE"/>
+          <rect x="38" y="196" width="400" height="8" rx="4" fill="rgba(255,255,255,0.08)"/>
+          <rect id="hkProg0" x="38" y="196" width="40" height="8" rx="4" fill="#22D3EE"/>
+        </g>
+
+        <!-- Window 1: Real Music Player -->
+        <g id="hkWin1">
+          <rect id="hkWr1" x="474" y="52" width="430" height="176" rx="12" fill="#0F172A" stroke="rgba(255,255,255,0.16)" stroke-width="2.5"/>
+          <rect x="474" y="52" width="430" height="28" rx="12" fill="#1E293B"/>
+          <circle cx="492" cy="66" r="5" fill="#FB7185"/><circle cx="508" cy="66" r="5" fill="#F59E0B"/><circle cx="524" cy="66" r="5" fill="#A3E635"/>
+          <text x="542" y="71" fill="#E2E8F0" font-family="JetBrains Mono" font-size="13" font-weight="700">Music Player — Playing</text>
+          <text id="hkSt1" x="890" y="71" text-anchor="end" fill="#94A3B8" font-family="JetBrains Mono" font-size="12" font-weight="800">READY</text>
+          <!-- Album Art + Track + Live Equalizer -->
+          <rect x="492" y="94" width="76" height="76" rx="12" fill="rgba(245,158,11,0.18)" stroke="#F59E0B" stroke-width="2"/>
+          <text x="530" y="144" text-anchor="middle" fill="#F59E0B" font-family="Inter Display" font-size="36" font-weight="900">♪</text>
+          <text x="586" y="118" fill="#FFFFFF" font-family="Inter Display" font-size="22" font-weight="800">Lo-Fi Kernel Beats</text>
+          <text x="586" y="142" fill="#94A3B8" font-family="JetBrains Mono" font-size="14">48 kHz · Stereo Stream</text>
+          <!-- Equalizer bars -->
+          <rect id="eq0" x="780" y="138" width="12" height="24" rx="4" fill="#F59E0B"/>
+          <rect id="eq1" x="798" y="122" width="12" height="40" rx="4" fill="#A78BFA"/>
+          <rect id="eq2" x="816" y="130" width="12" height="32" rx="4" fill="#22D3EE"/>
+          <rect id="eq3" x="834" y="118" width="12" height="44" rx="4" fill="#A3E635"/>
+          <rect id="eq4" x="852" y="136" width="12" height="26" rx="4" fill="#F59E0B"/>
+          <rect x="492" y="196" width="396" height="8" rx="4" fill="rgba(255,255,255,0.08)"/>
+          <rect id="hkProg1" x="492" y="196" width="40" height="8" rx="4" fill="#F59E0B"/>
+        </g>
+
+        <!-- Window 2: Real Web Browser -->
+        <g id="hkWin2">
+          <rect id="hkWr2" x="24" y="242" width="430" height="176" rx="12" fill="#0F172A" stroke="rgba(255,255,255,0.16)" stroke-width="2.5"/>
+          <rect x="24" y="242" width="430" height="28" rx="12" fill="#1E293B"/>
+          <circle cx="42" cy="256" r="5" fill="#FB7185"/><circle cx="58" cy="256" r="5" fill="#F59E0B"/><circle cx="74" cy="256" r="5" fill="#A3E635"/>
+          <rect x="92" y="247" width="230" height="18" rx="6" fill="#0B1020"/>
+          <text x="104" y="260" fill="#94A3B8" font-family="JetBrains Mono" font-size="11">https://kernel.org/docs</text>
+          <text id="hkSt2" x="440" y="261" text-anchor="end" fill="#94A3B8" font-family="JetBrains Mono" font-size="12" font-weight="800">READY</text>
+          <!-- Page UI blocks -->
+          <rect x="40" y="284" width="190" height="18" rx="5" fill="rgba(167,139,250,0.32)"/>
+          <rect x="40" y="312" width="380" height="11" rx="4" fill="rgba(255,255,255,0.16)"/>
+          <rect x="40" y="332" width="320" height="11" rx="4" fill="rgba(255,255,255,0.12)"/>
+          <rect x="40" y="352" width="140" height="24" rx="7" fill="rgba(34,211,238,0.2)" stroke="#22D3EE" stroke-width="1.5"/>
+          <text x="110" y="368" text-anchor="middle" fill="#22D3EE" font-family="JetBrains Mono" font-size="12" font-weight="800">Read Docs →</text>
+          <rect x="38" y="392" width="400" height="8" rx="4" fill="rgba(255,255,255,0.08)"/>
+          <rect id="hkProg2" x="38" y="392" width="40" height="8" rx="4" fill="#A78BFA"/>
+        </g>
+
+        <!-- Window 3: Real Linux Terminal -->
+        <g id="hkWin3">
+          <rect id="hkWr3" x="474" y="242" width="430" height="176" rx="12" fill="#090D16" stroke="rgba(255,255,255,0.16)" stroke-width="2.5"/>
+          <rect x="474" y="242" width="430" height="28" rx="12" fill="#1E293B"/>
+          <circle cx="492" cy="256" r="5" fill="#FB7185"/><circle cx="508" cy="256" r="5" fill="#F59E0B"/><circle cx="524" cy="256" r="5" fill="#A3E635"/>
+          <text x="542" y="261" fill="#E2E8F0" font-family="JetBrains Mono" font-size="13" font-weight="700">bash — Terminal</text>
+          <text id="hkSt3" x="890" y="261" text-anchor="end" fill="#94A3B8" font-family="JetBrains Mono" font-size="12" font-weight="800">READY</text>
+          <text x="492" y="298" fill="#A3E635" font-family="JetBrains Mono" font-size="15" font-weight="700">$ vmstat 1</text>
+          <text x="492" y="324" fill="#94A3B8" font-family="JetBrains Mono" font-size="14">procs  memory    system (cs/s)</text>
+          <text id="hkTermCs" x="492" y="350" fill="#22D3EE" font-family="JetBrains Mono" font-size="15" font-weight="800"> r  b   free     cs: 1,420 / sec</text>
+          <rect x="492" y="392" width="396" height="8" rx="4" fill="rgba(255,255,255,0.08)"/>
+          <rect id="hkProg3" x="492" y="392" width="40" height="8" rx="4" fill="#A3E635"/>
+        </g>
+
+        <!-- Monitor Stand + Real CPU Core Activity Bar below screen -->
+        <rect x="384" y="436" width="160" height="16" rx="4" fill="#334155"/>
+        <rect x="114" y="458" width="700" height="78" rx="18" fill="#0D1322" stroke="#A78BFA" stroke-width="2.5"/>
+        <circle cx="164" cy="497" r="24" stroke="rgba(167,139,250,0.25)" stroke-width="5"/>
+        <circle id="hkClockArc" cx="164" cy="497" r="24" stroke="#22D3EE" stroke-width="5" stroke-linecap="round" stroke-dasharray="151" stroke-dashoffset="151" transform="rotate(-90 164 497)"/>
+        <text x="164" y="502" text-anchor="middle" fill="#C4B5FD" font-family="JetBrains Mono" font-size="13" font-weight="900">CPU</text>
+        <text x="208" y="486" fill="#94A3B8" font-family="JetBrains Mono" font-size="14" font-weight="800">1 CORE ACTIVE TURN SLICE:</text>
+        <text id="hkCoreApp" x="444" y="486" fill="#22D3EE" font-family="Inter Display" font-size="22" font-weight="900">Code Editor</text>
+        <rect x="208" y="502" width="580" height="14" rx="7" fill="rgba(255,255,255,0.09)"/>
+        <rect id="hkSliceBar" x="208" y="502" width="120" height="14" rx="7" fill="#22D3EE"/>
+      </svg>
+    </section>
+
+    <!-- SCENE 2: INSIDE THE REAL CPU CHIP — Silicon Die Cutaway showing Registers + Program Counter -->
+    <section id="sc-desk" class="scene">
+      <div class="stepper">
+        <span class="st on">01 CPU CHIP</span><span class="st">02 COLLISION</span><span class="st">03 SWITCH</span><span class="st">04 QUEUE</span>
+      </div>
+      <div class="kicker">STEP 1 · ZOOM INSIDE THE PROCESSOR</div>
+      <h1 class="h1">One small <span class="vi">CPU desk.</span></h1>
+      <p class="sub">Inside the chip sit fast registers holding live numbers and a bookmark for the next step.</p>
+
+      <svg class="anim-svg" id="svgDesk" viewBox="0 0 928 570" fill="none">
+        <!-- Real Silicon CPU Package with metallic heatsink + gold pins -->
+        <g stroke="#F59E0B" stroke-width="4" opacity="0.55">
+          <line x1="120" y1="0" x2="120" y2="18"/><line x1="220" y1="0" x2="220" y2="18"/><line x1="320" y1="0" x2="320" y2="18"/><line x1="420" y1="0" x2="420" y2="18"/>
+          <line x1="520" y1="0" x2="520" y2="18"/><line x1="620" y1="0" x2="620" y2="18"/><line x1="720" y1="0" x2="720" y2="18"/><line x1="820" y1="0" x2="820" y2="18"/>
+          <line x1="120" y1="548" x2="120" y2="566"/><line x1="220" y1="548" x2="220" y2="566"/><line x1="320" y1="548" x2="320" y2="566"/><line x1="420" y1="548" x2="420" y2="566"/>
+          <line x1="520" y1="548" x2="520" y2="566"/><line x1="620" y1="548" x2="620" y2="566"/><line x1="720" y1="548" x2="720" y2="566"/><line x1="820" y1="548" x2="820" y2="566"/>
+        </g>
+        <rect x="14" y="18" width="900" height="530" rx="28" fill="#111827" stroke="#64748B" stroke-width="4"/>
+        <rect x="28" y="32" width="872" height="502" rx="20" fill="#090E1B" stroke="rgba(167,139,250,0.5)" stroke-width="2"/>
+        <!-- Gold orientation triangle on CPU corner -->
+        <polygon points="42,46 66,46 42,70" fill="#F59E0B" opacity="0.85"/>
+        <text x="80" y="65" fill="#C4B5FD" font-family="JetBrains Mono" font-size="18" font-weight="800">SILICON CPU CORE · x86_64 DIE</text>
+        <rect x="650" y="45" width="230" height="30" rx="8" fill="rgba(167,139,250,0.16)"/>
+        <text x="765" y="65" text-anchor="middle" fill="#C4B5FD" font-family="JetBrains Mono" font-size="14" font-weight="800">SHARED BY EVERY APP</text>
+
+        <!-- Hardware Register Bank -->
+        <rect id="dkRegBox" x="48" y="92" width="832" height="196" rx="18" fill="#070B14" stroke="rgba(255,255,255,0.12)" stroke-width="2.5"/>
+        <text x="74" y="126" fill="#22D3EE" font-family="JetBrains Mono" font-size="18" font-weight="800">1. HARDWARE REGISTERS (ON-CHIP SCRATCHPAD)</text>
+
+        <rect x="74" y="144" width="374" height="84" rx="14" fill="rgba(34,211,238,0.07)" stroke="rgba(34,211,238,0.42)" stroke-width="2"/>
+        <text x="102" y="195" fill="#94A3B8" font-family="JetBrains Mono" font-size="26" font-weight="800">R0</text>
+        <g id="dkVal0">
+          <rect x="296" y="158" width="132" height="56" rx="12" fill="rgba(34,211,238,0.18)" stroke="#22D3EE" stroke-width="2"/>
+          <text x="362" y="199" text-anchor="middle" fill="#22D3EE" font-family="JetBrains Mono" font-size="36" font-weight="900">12</text>
+        </g>
+
+        <rect x="480" y="144" width="374" height="84" rx="14" fill="rgba(34,211,238,0.07)" stroke="rgba(34,211,238,0.42)" stroke-width="2"/>
+        <text x="508" y="195" fill="#94A3B8" font-family="JetBrains Mono" font-size="26" font-weight="800">R1</text>
+        <g id="dkVal1">
+          <rect x="702" y="158" width="132" height="56" rx="12" fill="rgba(34,211,238,0.18)" stroke="#22D3EE" stroke-width="2"/>
+          <text x="768" y="199" text-anchor="middle" fill="#22D3EE" font-family="JetBrains Mono" font-size="36" font-weight="900">20</text>
+        </g>
+        <text x="74" y="264" fill="#CBD5E1" font-family="Inter" font-size="20" font-weight="500">Super-fast silicon slots holding the live numbers being calculated right now.</text>
+
+        <!-- Program Counter (Bookmark) -->
+        <rect id="dkPcBox" x="48" y="308" width="832" height="206" rx="18" fill="#070B14" stroke="rgba(255,255,255,0.12)" stroke-width="2.5"/>
+        <text x="74" y="342" fill="#F59E0B" font-family="JetBrains Mono" font-size="18" font-weight="800">2. PROGRAM COUNTER (INSTRUCTION BOOKMARK)</text>
+
+        <rect id="dkPcHighlight" x="148" y="356" width="706" height="40" rx="10" fill="rgba(245,158,11,0.18)" stroke="#F59E0B" stroke-width="2"/>
+        <g id="dkBookmark" transform="translate(74, 360)">
+          <path d="M0 0 H52 L66 16 L52 32 H0 Z" fill="#F59E0B"/>
+          <text x="26" y="22" text-anchor="middle" fill="#070B14" font-family="JetBrains Mono" font-size="15" font-weight="900">PC</text>
+        </g>
+
+        <text id="dkLine3" x="168" y="383" fill="#94A3B8" font-family="JetBrains Mono" font-size="20" font-weight="700">0x03 · LOAD R1, 20</text>
+        <text id="dkLine4" x="168" y="429" fill="#FFFFFF" font-family="JetBrains Mono" font-size="20" font-weight="800">0x04 · ADD  R0, R1   ← next step</text>
+        <text id="dkLine5" x="168" y="475" fill="#64748B" font-family="JetBrains Mono" font-size="20" font-weight="700">0x05 · STORE result</text>
+        <text x="74" y="502" fill="#CBD5E1" font-family="Inter" font-size="19" font-weight="500">Marks the exact next instruction so the CPU never loses its place.</text>
+      </svg>
+    </section>
+
+    <!-- SCENE 3: COLLISION — Two Real Calculator Windows fighting over the same CPU registers! -->
+    <section id="sc-collision" class="scene">
+      <div class="stepper">
+        <span class="st done">01</span><span class="st on">02 COLLISION</span><span class="st">03 SWITCH</span><span class="st">04 QUEUE</span>
+      </div>
+      <div class="kicker">STEP 2 · WHAT GOES WRONG WITHOUT SAVING</div>
+      <h1 class="h1">Same CPU. <span class="rd">Broken math.</span></h1>
+      <p class="sub">If two real apps share one CPU without saving, App 2 overwrites App 1's registers.</p>
+
+      <svg class="anim-svg" id="svgCollision" viewBox="0 0 928 570" fill="none">
+        <!-- Real Calculator Window 1 -->
+        <g id="colCard1">
+          <rect x="6" y="4" width="440" height="156" rx="16" fill="#0F172A" stroke="#22D3EE" stroke-width="2.5"/>
+          <rect x="6" y="4" width="440" height="30" rx="16" fill="#1E293B"/>
+          <circle cx="26" cy="19" r="5" fill="#FB7185"/><circle cx="42" cy="19" r="5" fill="#F59E0B"/><circle cx="58" cy="19" r="5" fill="#A3E635"/>
+          <text x="76" y="24" fill="#22D3EE" font-family="JetBrains Mono" font-size="14" font-weight="800">Calculator — App 1</text>
+          <text id="colSt1" x="430" y="24" text-anchor="end" fill="#22D3EE" font-family="JetBrains Mono" font-size="13" font-weight="800">RUNNING ●</text>
+          <!-- Real LCD display inside Calculator 1 -->
+          <rect id="colLcd1" x="22" y="46" width="408" height="96" rx="12" fill="#070B14" stroke="rgba(34,211,238,0.35)" stroke-width="2"/>
+          <text x="38" y="76" fill="#94A3B8" font-family="JetBrains Mono" font-size="18" font-weight="700">12 + 20 =</text>
+          <text id="colLcd1Val" x="412" y="124" text-anchor="end" fill="#22D3EE" font-family="JetBrains Mono" font-size="44" font-weight="900">...</text>
+        </g>
+
+        <!-- Real Calculator Window 2 -->
+        <g id="colCard2">
+          <rect x="482" y="4" width="440" height="156" rx="16" fill="#0F172A" stroke="rgba(255,255,255,0.14)" stroke-width="2.5"/>
+          <rect x="482" y="4" width="440" height="30" rx="16" fill="#1E293B"/>
+          <circle cx="502" cy="19" r="5" fill="#FB7185"/><circle cx="518" cy="19" r="5" fill="#F59E0B"/><circle cx="534" cy="19" r="5" fill="#A3E635"/>
+          <text x="552" y="24" fill="#F59E0B" font-family="JetBrains Mono" font-size="14" font-weight="800">Calculator — App 2</text>
+          <text id="colSt2" x="906" y="24" text-anchor="end" fill="#94A3B8" font-family="JetBrains Mono" font-size="13" font-weight="800">WAITING</text>
+          <!-- Real LCD display inside Calculator 2 -->
+          <rect x="498" y="46" width="408" height="96" rx="12" fill="#070B14" stroke="rgba(245,158,11,0.3)" stroke-width="2"/>
+          <text x="514" y="76" fill="#94A3B8" font-family="JetBrains Mono" font-size="18" font-weight="700">100 + 35 =</text>
+          <text id="colLcd2Val" x="888" y="124" text-anchor="end" fill="#F59E0B" font-family="JetBrains Mono" font-size="44" font-weight="900">135</text>
+        </g>
+
+        <!-- Shared Physical CPU Registers -->
+        <g id="colDeskGroup">
+          <rect id="colDeskRect" x="6" y="182" width="916" height="238" rx="22" fill="#0D1322" stroke="#22D3EE" stroke-width="3"/>
+          <text id="colOwner" x="34" y="220" fill="#22D3EE" font-family="JetBrains Mono" font-size="18" font-weight="800">SHARED CPU REGISTERS · APP 1 WRITING</text>
+          <rect id="colBadgeBg" x="724" y="198" width="172" height="30" rx="8" fill="rgba(34,211,238,0.15)"/>
+          <text id="colBadgeTxt" x="810" y="219" text-anchor="middle" fill="#22D3EE" font-family="JetBrains Mono" font-size="14" font-weight="800">LIVE</text>
+
+          <rect x="34" y="244" width="236" height="148" rx="16" fill="#070B14" stroke="rgba(255,255,255,0.14)" stroke-width="2"/>
+          <text x="152" y="274" text-anchor="middle" fill="#94A3B8" font-family="JetBrains Mono" font-size="17" font-weight="800">REGISTER R0</text>
+          <text x="304" y="338" text-anchor="middle" fill="#94A3B8" font-family="Inter Display" font-size="44" font-weight="900">+</text>
+
+          <rect x="338" y="244" width="236" height="148" rx="16" fill="#070B14" stroke="rgba(255,255,255,0.14)" stroke-width="2"/>
+          <text x="456" y="274" text-anchor="middle" fill="#94A3B8" font-family="JetBrains Mono" font-size="17" font-weight="800">REGISTER R1</text>
+          <text x="610" y="338" text-anchor="middle" fill="#94A3B8" font-family="Inter Display" font-size="44" font-weight="900">=</text>
+
+          <rect id="colResRect" x="646" y="244" width="248" height="148" rx="16" fill="#070B14" stroke="rgba(255,255,255,0.14)" stroke-width="2"/>
+          <text x="770" y="274" text-anchor="middle" fill="#94A3B8" font-family="JetBrains Mono" font-size="17" font-weight="800">CPU ADDER OUT</text>
+          <text id="colResVal" x="770" y="356" text-anchor="middle" fill="#FFFFFF" font-family="JetBrains Mono" font-size="52" font-weight="900">?</text>
+
+          <!-- Animated App 1 numbers knocked off by App 2 -->
+          <g id="tokA1_0" transform="translate(64, 294)">
+            <rect width="176" height="78" rx="12" fill="rgba(34,211,238,0.16)" stroke="#22D3EE" stroke-width="2.5"/>
+            <text x="88" y="53" text-anchor="middle" fill="#22D3EE" font-family="JetBrains Mono" font-size="42" font-weight="900">12</text>
+          </g>
+          <g id="tokA1_1" transform="translate(368, 294)">
+            <rect width="176" height="78" rx="12" fill="rgba(34,211,238,0.16)" stroke="#22D3EE" stroke-width="2.5"/>
+            <text x="88" y="53" text-anchor="middle" fill="#22D3EE" font-family="JetBrains Mono" font-size="42" font-weight="900">20</text>
+          </g>
+
+          <!-- App 2 numbers flying in -->
+          <g id="tokA2_0" transform="translate(64, 294)" opacity="0">
+            <rect width="176" height="78" rx="12" fill="rgba(251,113,133,0.2)" stroke="#FB7185" stroke-width="2.5"/>
+            <text x="88" y="53" text-anchor="middle" fill="#FB7185" font-family="JetBrains Mono" font-size="42" font-weight="900">100</text>
+          </g>
+          <g id="tokA2_1" transform="translate(368, 294)" opacity="0">
+            <rect width="176" height="78" rx="12" fill="rgba(251,113,133,0.2)" stroke="#FB7185" stroke-width="2.5"/>
+            <text x="88" y="53" text-anchor="middle" fill="#FB7185" font-family="JetBrains Mono" font-size="42" font-weight="900">35</text>
+          </g>
+        </g>
+
+        <!-- Error Banner -->
+        <g id="colBanner" transform="translate(6, 444)" opacity="0.15">
+          <rect width="916" height="106" rx="18" fill="rgba(251,113,133,0.16)" stroke="#FB7185" stroke-width="2.5"/>
+          <text x="34" y="64" fill="#FB7185" font-family="JetBrains Mono" font-size="34" font-weight="900">✕ 135 ≠ 32</text>
+          <text x="278" y="48" fill="#FFFFFF" font-family="Inter" font-size="24" font-weight="700">Calculator 1 resumed and printed 135!</text>
+          <text x="278" y="80" fill="#FDA4AF" font-family="Inter" font-size="20" font-weight="500">App 2's numbers were still sitting inside the CPU registers.</text>
+        </g>
+      </svg>
+    </section>
+
+    <!-- SCENE 4: CONTEXT SWITCH — Real CPU Chip <-> Real Kernel RAM Module (task_struct) -->
+    <section id="sc-switch" class="scene">
+      <div class="stepper">
+        <span class="st done">01</span><span class="st done">02</span><span class="st on">03 SWITCH</span><span class="st">04 QUEUE</span>
+      </div>
+      <div class="kicker">STEP 3 · THE LINUX CONTEXT SWITCH</div>
+      <h1 class="h1">Save into <span class="vi">task_struct.</span></h1>
+      <p class="sub">Before swapping, Linux copies the CPU registers into RAM — then loads the next app.</p>
+
+      <svg class="anim-svg" id="svgSwitch" viewBox="0 0 928 570" fill="none">
+        <!-- Top: Physical CPU Chip -->
+        <rect id="swDeskRect" x="6" y="8" width="916" height="158" rx="20" fill="#111827" stroke="#A78BFA" stroke-width="3"/>
+        <text x="34" y="42" fill="#C4B5FD" font-family="JetBrains Mono" font-size="17" font-weight="800">CPU CHIP · LIVE REGISTERS</text>
+        <text id="swDeskWho" x="894" y="42" text-anchor="end" fill="#22D3EE" font-family="JetBrains Mono" font-size="17" font-weight="800">CALCULATOR 1 ACTIVE</text>
+
+        <rect x="34" y="60" width="268" height="84" rx="14" fill="#070B14" stroke="rgba(255,255,255,0.14)" stroke-width="2"/>
+        <text x="168" y="88" text-anchor="middle" fill="#94A3B8" font-family="JetBrains Mono" font-size="15" font-weight="700">R0</text>
+        <text id="swR0" x="168" y="130" text-anchor="middle" fill="#22D3EE" font-family="JetBrains Mono" font-size="36" font-weight="900">12</text>
+
+        <rect x="330" y="60" width="268" height="84" rx="14" fill="#070B14" stroke="rgba(255,255,255,0.14)" stroke-width="2"/>
+        <text x="464" y="88" text-anchor="middle" fill="#94A3B8" font-family="JetBrains Mono" font-size="15" font-weight="700">R1</text>
+        <text id="swR1" x="464" y="130" text-anchor="middle" fill="#22D3EE" font-family="JetBrains Mono" font-size="36" font-weight="900">20</text>
+
+        <rect x="626" y="60" width="268" height="84" rx="14" fill="#070B14" stroke="rgba(255,255,255,0.14)" stroke-width="2"/>
+        <text x="760" y="88" text-anchor="middle" fill="#94A3B8" font-family="JetBrains Mono" font-size="15" font-weight="700">PC (BOOKMARK)</text>
+        <text id="swPC" x="760" y="130" text-anchor="middle" fill="#22D3EE" font-family="JetBrains Mono" font-size="32" font-weight="900">0x04</text>
+
+        <!-- Motherboard Memory Bus Pipes -->
+        <path id="swSavePipe" d="M260 166 C260 236, 224 246, 224 316" stroke="rgba(34,211,238,0.28)" stroke-width="4.5" stroke-dasharray="10 8"/>
+        <polygon points="214,306 234,306 224,322" fill="#22D3EE"/>
+        <rect x="26" y="220" width="174" height="40" rx="10" fill="rgba(34,211,238,0.12)" stroke="rgba(34,211,238,0.45)"/>
+        <text x="113" y="246" text-anchor="middle" fill="#22D3EE" font-family="JetBrains Mono" font-size="15" font-weight="800">1. SAVE TO RAM ↓</text>
+
+        <path id="swLoadPipe" d="M704 316 C704 246, 668 236, 668 166" stroke="rgba(245,158,11,0.28)" stroke-width="4.5" stroke-dasharray="10 8"/>
+        <polygon points="658,178 678,178 668,162" fill="#F59E0B"/>
+        <rect x="728" y="220" width="174" height="40" rx="10" fill="rgba(245,158,11,0.12)" stroke="rgba(245,158,11,0.45)"/>
+        <text x="815" y="246" text-anchor="middle" fill="#F59E0B" font-family="JetBrains Mono" font-size="15" font-weight="800">2. LOAD TO CPU ↑</text>
+
+        <!-- Bottom: Real RAM Stick (DIMM PCB with gold edge pins) -->
+        <rect x="6" y="324" width="916" height="226" rx="18" fill="#0B1B18" stroke="#10B981" stroke-width="2.5"/>
+        <text x="30" y="354" fill="#34D399" font-family="JetBrains Mono" font-size="15" font-weight="800">SYSTEM RAM (LINUX KERNEL MEMORY)</text>
+        <!-- Gold RAM edge pins at very bottom -->
+        <g fill="#F59E0B" opacity="0.75">
+          <rect x="60" y="544" width="22" height="10" rx="2"/><rect x="96" y="544" width="22" height="10" rx="2"/><rect x="132" y="544" width="22" height="10" rx="2"/>
+          <rect x="168" y="544" width="22" height="10" rx="2"/><rect x="204" y="544" width="22" height="10" rx="2"/><rect x="240" y="544" width="22" height="10" rx="2"/>
+          <rect x="666" y="544" width="22" height="10" rx="2"/><rect x="702" y="544" width="22" height="10" rx="2"/><rect x="738" y="544" width="22" height="10" rx="2"/>
+          <rect x="774" y="544" width="22" height="10" rx="2"/><rect x="810" y="544" width="22" height="10" rx="2"/><rect x="846" y="544" width="22" height="10" rx="2"/>
+        </g>
+
+        <!-- Kernel task_struct slot 1 -->
+        <rect id="tsRect1" x="26" y="368" width="424" height="162" rx="16" fill="#0D1322" stroke="rgba(255,255,255,0.16)" stroke-width="2.5"/>
+        <text x="48" y="400" fill="#22D3EE" font-family="JetBrains Mono" font-size="17" font-weight="800">task_struct · Calc 1</text>
+        <text id="ts1Badge" x="430" y="400" text-anchor="end" fill="#94A3B8" font-family="JetBrains Mono" font-size="15" font-weight="800">IN RAM</text>
+        <rect x="48" y="416" width="380" height="54" rx="10" fill="#070B14" stroke="rgba(34,211,238,0.35)"/>
+        <text x="238" y="450" text-anchor="middle" fill="#FFFFFF" font-family="JetBrains Mono" font-size="21" font-weight="800">R0=12 · R1=20 · PC=0x04</text>
+        <text x="238" y="508" text-anchor="middle" fill="#A3E635" font-family="JetBrains Mono" font-size="18" font-weight="800">Restores cleanly → 12 + 20 = 32 ✓</text>
+
+        <!-- Kernel task_struct slot 2 -->
+        <rect id="tsRect2" x="478" y="368" width="424" height="162" rx="16" fill="#0D1322" stroke="rgba(255,255,255,0.16)" stroke-width="2.5"/>
+        <text x="500" y="400" fill="#F59E0B" font-family="JetBrains Mono" font-size="17" font-weight="800">task_struct · Calc 2</text>
+        <text id="ts2Badge" x="882" y="400" text-anchor="end" fill="#94A3B8" font-family="JetBrains Mono" font-size="15" font-weight="800">READY</text>
+        <rect x="500" y="416" width="380" height="54" rx="10" fill="#070B14" stroke="rgba(245,158,11,0.35)"/>
+        <text x="690" y="450" text-anchor="middle" fill="#FFFFFF" font-family="JetBrains Mono" font-size="21" font-weight="800">R0=100 · R1=35 · PC=0x02</text>
+        <text x="690" y="508" text-anchor="middle" fill="#F59E0B" font-family="JetBrains Mono" font-size="18" font-weight="800">Loads cleanly → 100 + 35 = 135 ✓</text>
+
+        <!-- Moving Snapshot Capsule -->
+        <g id="swCapsule" opacity="0">
+          <rect x="-132" y="-24" width="264" height="48" rx="14" fill="#22D3EE" stroke="#FFFFFF" stroke-width="2"/>
+          <text id="swCapTxt" x="0" y="7" text-anchor="middle" fill="#070B14" font-family="JetBrains Mono" font-size="16" font-weight="900">SAVE: 12 · 20 · 0x04</text>
+        </g>
+      </svg>
+    </section>
+
+    <!-- SCENE 5: READY QUEUE — Mini real app windows with saved task_struct orbiting into the CPU Chip -->
+    <section id="sc-queues" class="scene">
+      <div class="stepper">
+        <span class="st done">01</span><span class="st done">02</span><span class="st done">03</span><span class="st on">04 QUEUE</span>
+      </div>
+      <div class="kicker">STEP 4 · CLEAN ROTATION IN KERNEL</div>
+      <h1 class="h1">Waiting in the <span class="vi">ready queue.</span></h1>
+      <p class="sub">Each app waits in RAM with its own saved registers until the CPU gives it a turn.</p>
+
+      <svg class="anim-svg" id="svgQueue" viewBox="0 0 928 570" fill="none">
+        <!-- Real CPU Socket at top -->
+        <rect x="204" y="6" width="520" height="184" rx="22" fill="#111827" stroke="#A78BFA" stroke-width="3"/>
+        <text x="464" y="38" text-anchor="middle" fill="#C4B5FD" font-family="JetBrains Mono" font-size="16" font-weight="800">CPU CORE · ACTIVE SOCKET</text>
+        <rect x="294" y="160" width="340" height="10" rx="5" fill="rgba(255,255,255,0.1)"/>
+        <rect id="qSliceBar" x="294" y="160" width="60" height="10" rx="5" fill="#A3E635"/>
+
+        <!-- Curved Bus Paths -->
+        <path d="M194 318 C118 318, 118 96, 200 96" stroke="rgba(167,139,250,0.35)" stroke-width="3.5" stroke-dasharray="9 7"/>
+        <polygon points="188,86 188,106 204,96" fill="#A78BFA"/>
+        <text x="64" y="216" fill="#C4B5FD" font-family="JetBrains Mono" font-size="15" font-weight="800">DISPATCH</text>
+
+        <path d="M728 96 C810 96, 810 318, 734 318" stroke="rgba(34,211,238,0.35)" stroke-width="3.5" stroke-dasharray="9 7"/>
+        <polygon points="746,308 746,328 730,318" fill="#22D3EE"/>
+        <text x="772" y="216" fill="#22D3EE" font-family="JetBrains Mono" font-size="15" font-weight="800">RE-QUEUE</text>
+
+        <!-- RAM Ready Queue Bay -->
+        <rect x="34" y="250" width="860" height="190" rx="22" fill="#0B1B18" stroke="rgba(16,185,129,0.45)" stroke-width="2.5"/>
+        <text x="64" y="284" fill="#34D399" font-family="JetBrains Mono" font-size="16" font-weight="800">RAM · LINUX READY QUEUE (SAVED APPS)</text>
+
+        <!-- 3 Mini Real App Cards Orbiting Smoothly -->
+        <g id="qMov0">
+          <rect x="-124" y="-46" width="248" height="92" rx="14" fill="#0F172A" stroke="#22D3EE" stroke-width="2.5"/>
+          <rect x="-124" y="-46" width="248" height="24" rx="14" fill="#1E293B"/>
+          <circle cx="-108" cy="-34" r="4" fill="#FB7185"/><circle cx="-94" cy="-34" r="4" fill="#F59E0B"/><circle cx="-80" cy="-34" r="4" fill="#A3E635"/>
+          <text x="-62" y="-30" fill="#22D3EE" font-family="JetBrains Mono" font-size="12" font-weight="800">Code Editor · PID 101</text>
+          <text x="0" y="6" text-anchor="middle" fill="#FFFFFF" font-family="JetBrains Mono" font-size="17" font-weight="800">main.py (12 + 20)</text>
+          <text x="0" y="30" text-anchor="middle" fill="#A3E635" font-family="JetBrains Mono" font-size="14" font-weight="700">task_struct saved ✓</text>
+        </g>
+
+        <g id="qMov1">
+          <rect x="-124" y="-46" width="248" height="92" rx="14" fill="#0F172A" stroke="#F59E0B" stroke-width="2.5"/>
+          <rect x="-124" y="-46" width="248" height="24" rx="14" fill="#1E293B"/>
+          <circle cx="-108" cy="-34" r="4" fill="#FB7185"/><circle cx="-94" cy="-34" r="4" fill="#F59E0B"/><circle cx="-80" cy="-34" r="4" fill="#A3E635"/>
+          <text x="-62" y="-30" fill="#F59E0B" font-family="JetBrains Mono" font-size="12" font-weight="800">Music Player · PID 204</text>
+          <text x="0" y="6" text-anchor="middle" fill="#FFFFFF" font-family="JetBrains Mono" font-size="17" font-weight="800">♪ Audio Buffer</text>
+          <text x="0" y="30" text-anchor="middle" fill="#A3E635" font-family="JetBrains Mono" font-size="14" font-weight="700">task_struct saved ✓</text>
+        </g>
+
+        <g id="qMov2">
+          <rect x="-124" y="-46" width="248" height="92" rx="14" fill="#0F172A" stroke="#A78BFA" stroke-width="2.5"/>
+          <rect x="-124" y="-46" width="248" height="24" rx="14" fill="#1E293B"/>
+          <circle cx="-108" cy="-34" r="4" fill="#FB7185"/><circle cx="-94" cy="-34" r="4" fill="#F59E0B"/><circle cx="-80" cy="-34" r="4" fill="#A3E635"/>
+          <text x="-62" y="-30" fill="#C4B5FD" font-family="JetBrains Mono" font-size="12" font-weight="800">Browser · PID 309</text>
+          <text x="0" y="6" text-anchor="middle" fill="#FFFFFF" font-family="JetBrains Mono" font-size="17" font-weight="800">kernel.org/docs</text>
+          <text x="0" y="30" text-anchor="middle" fill="#A3E635" font-family="JetBrains Mono" font-size="14" font-weight="700">task_struct saved ✓</text>
+        </g>
+
+        <!-- Bottom rule pill -->
+        <rect x="34" y="468" width="860" height="72" rx="16" fill="rgba(167,139,250,0.12)" stroke="rgba(167,139,250,0.45)" stroke-width="2"/>
+        <text x="464" y="512" text-anchor="middle" fill="#C4B5FD" font-family="Inter" font-size="23" font-weight="700">Every app keeps its own saved desk — zero leaked numbers, exact results.</text>
+      </svg>
+    </section>
+
+    <!-- SCENE 6: END SUMMARY + CTA -->
+    <section id="sc-end" class="scene">
+      <div class="kicker">CORE TAKEAWAY · SAVE THIS</div>
+      <h1 class="h1">Save. Swap. <span class="vi">Restore.</span></h1>
+      <p class="sub">That 3-step loop is how one CPU core powers every app on your screen.</p>
+
+      <div class="end-split">
+        <div class="es-card bad" id="esBad">
+          <div class="es-badge rd">NAIVE SWAP</div>
+          <div class="es-big">Broken Math</div>
+          <div class="es-list">
+            <div>✕ Overwrites live registers</div>
+            <div>✕ Leaks numbers between apps</div>
+          </div>
+        </div>
+        <div class="es-card good" id="esGood">
+          <div class="es-badge vi">CONTEXT SWITCH</div>
+          <div class="es-big">task_struct Safety</div>
+          <div class="es-list">
+            <div>✓ Saves registers + bookmark</div>
+            <div>✓ Restores each app cleanly</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="cta-btn" id="endCta">Follow @thelinux.dev →</div>
+      <div class="cta-sub" id="endComment">Comment <span class="kw">"CSWITCH"</span> for the visual notes &amp; demo</div>
+    </section>
+  </main>
+
+  <!-- COVER RENDER TARGET (1:1 center safe zone y: 420..1500) -->
+  <section id="cover">
+    <div class="cv-box">
+      <div class="cv-kicker">OS INTERNALS 02 · LINUX FUNDAMENTALS</div>
+      <h1 class="cv-h1">1 CPU CORE.<br><span class="vi">10 OPEN APPS.</span></h1>
+      <p class="cv-sub">How Linux switches tasks without mixing up their math — inside task_struct</p>
+
+      <div class="cv-visual">
+        <div class="cv-card desk">
+          <div class="cv-tag cy">CPU CHIP</div>
+          <div class="cv-name">R0, R1 + PC</div>
+          <div class="cv-line">1 app runs at a time</div>
+        </div>
+        <div class="cv-arrow">⇄</div>
+        <div class="cv-card ts">
+          <div class="cv-tag vi">KERNEL · task_struct</div>
+          <div class="cv-segs">
+            <span class="cy">Calc 1: 12 + 20 = 32 ✓</span>
+            <span class="am">Calc 2: 100 + 35 = 135 ✓</span>
+            <span class="lm">Saved &amp; restored cleanly</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="cv-foot">
+        <span class="cv-handle">@thelinux.dev</span>
+        <span class="cv-pill">Comment "CSWITCH"</span>
+      </div>
+    </div>
+  </section>
+
+  <div id="capWrap"><div id="captions"></div></div>
+</div>
+
+<script src="timeline.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -23,6 +23,8 @@ from PIL import Image, ImageDraw
 from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parent
+WIDE = "--wide" in sys.argv  # 1920x1080 YouTube cut instead of the 1080x1920 reel
+W, H = (1920, 1080) if WIDE else (1080, 1920)
 NM = ROOT / "_tmp" / "node_modules"
 PREVIEW = ROOT / "_tmp" / "preview"
 GOP = 60
@@ -100,13 +102,13 @@ def serve(route):
 class Stage:
     def __init__(self, p, palette=None):
         self.browser = p.chromium.launch(channel="chromium", args=ARGS)
-        self.page = self.browser.new_page(viewport={"width": 1080, "height": 1920})
+        self.page = self.browser.new_page(viewport={"width": W, "height": H})
         self.errors = []
         self.page.on("pageerror", lambda e: self.errors.append(str(e)))
         self.page.on("console", lambda m: m.type in ("error", "warning") and self.errors.append(m.text))
         self.page.add_init_script(GLYPHS)
         self.page.route("http://boot.local/**", serve)
-        self.page.goto("http://boot.local/engine/index.html" + (f"?palette={palette}" if palette else ""))
+        self.page.goto("http://boot.local/engine/index.html?" + "&".join(["wide=1"] * WIDE + [f"palette={palette}"] * bool(palette)))
         try:
             self.page.wait_for_function("window.ready", timeout=60000)
         except Exception:
@@ -156,7 +158,7 @@ def encoder(draft):
     """House delivery encode (libx264), or the GPU encoder for quick looks."""
     codec = (["-c:v", "h264_nvenc", "-preset", "p4", "-tune", "hq", "-rc", "vbr", "-cq", "21", "-b:v", "0"] if draft else
              ["-c:v", "libx264", "-preset", "slow", "-crf", "18", "-keyint_min", "30", "-sc_threshold", "0", "-aq-mode", "3"])
-    return ["-vf", "scale=1080:1920:in_range=full:out_color_matrix=bt709:out_range=tv,noise=alls=1.5:allf=t,format=yuv420p,setsar=1",
+    return ["-vf", f"scale={W}:{H}:in_range=full:out_color_matrix=bt709:out_range=tv,noise=alls=1.5:allf=t,format=yuv420p,setsar=1",
             *codec, "-maxrate", "10M", "-bufsize", "20M", "-g", str(GOP), "-color_range", "tv", "-colorspace", "bt709",
             "-color_primaries", "bt709", "-color_trc", "bt709"]
 
@@ -191,7 +193,7 @@ def render_video(a, tl):
         for i0 in range(first, last, size):
             part = Path(tmp) / f"{i0:06d}.mp4"
             cmd = [sys.executable, __file__, "--chunk", str(i0), str(min(i0 + size, last)), str(part)]
-            cmd += ["--draft"] * a.draft + (["--palette", a.palette] if a.palette else [])
+            cmd += ["--wide"] * WIDE + ["--draft"] * a.draft + (["--palette", a.palette] if a.palette else [])
             parts.append(part)
             procs.append(subprocess.Popen(cmd))
         failed = [i for i, proc in enumerate(procs) if proc.wait()]
@@ -220,6 +222,7 @@ def main():
     ap.add_argument("--chart", action="store_true", help="deliverables/BOOT/linux-boot-flowchart.png (1080x1350)")
     ap.add_argument("--options", action="store_true", help="preview/colour-options.jpg: strengths A, B, C side by side")
     ap.add_argument("--audio")
+    ap.add_argument("--wide", action="store_true", help="1920x1080 YouTube layout")
     ap.add_argument("--workers", type=int, default=8, help="parallel browsers for --video")
     ap.add_argument("--draft", action="store_true", help="--video with the GPU encoder (h264_nvenc), not for delivery")
     ap.add_argument("--chunk", nargs=3, help=argparse.SUPPRESS)
@@ -247,7 +250,7 @@ def main():
             print(out)
         if a.cover:
             s.page.evaluate("window.renderCover()")
-            out = ROOT.parent / "video" / "Linux-Boot-Cover.png"
+            out = ROOT.parent / "video" / ("Linux-Boot-YouTube-Thumbnail.png" if WIDE else "Linux-Boot-Cover.png")
             out.parent.mkdir(parents=True, exist_ok=True)
             s.page.screenshot(path=str(out))
             print(out)
@@ -316,7 +319,7 @@ def main():
             prev, diffs = None, []
             for i in range(round(tl["duration"] * fps)):
                 # 3D world and headline area only: captions change words on purpose
-                im = Image.open(io.BytesIO(s.shot(i / fps))).convert("L").crop((0, 180, 1080, 1320)).resize((270, 285))
+                im = Image.open(io.BytesIO(s.shot(i / fps))).convert("L").crop((0, 180, W, 900 if WIDE else 1320)).resize((270, 285))
                 if prev is not None:
                     diffs.append(ImageStat.Stat(ImageChops.difference(prev, im)).mean[0])
                 prev = im

@@ -1189,7 +1189,7 @@ window.TIMELINE = {
      "mono": false
     },
     {
-     "text": "ELF",
+     "text": "ELF.",
      "start": 44.333,
      "end": 45.123,
      "mono": false
@@ -1648,9 +1648,9 @@ window.TIMELINE = {
   },
   {
    "id": "L11",
-   "speech": "Comment bytes, and follow at thelinux dot dev.",
+   "speech": "Comment bytes, and follow the Linux dev.",
    "start": 64.24,
-   "end": 67.036,
+   "end": 66.598,
    "tokens": [
     {
      "text": "Comment",
@@ -1666,20 +1666,20 @@ window.TIMELINE = {
     },
     {
      "text": "and",
-     "start": 65.164,
-     "end": 65.314,
+     "start": 65.241,
+     "end": 65.391,
      "mono": false
     },
     {
      "text": "follow",
-     "start": 65.292,
-     "end": 65.825,
+     "start": 65.37,
+     "end": 65.799,
      "mono": false
     },
     {
-     "text": "@thelinux.dev",
-     "start": 65.808,
-     "end": 67.036,
+     "text": "@thelinuxdev",
+     "start": 65.782,
+     "end": 66.598,
      "mono": true
     }
    ],
@@ -1695,33 +1695,28 @@ window.TIMELINE = {
      "text": "bytes"
     },
     {
-     "t0": 65.194,
-     "t1": 65.314,
+     "t0": 65.271,
+     "t1": 65.391,
      "text": "and"
     },
     {
-     "t0": 65.322,
-     "t1": 65.825,
+     "t0": 65.4,
+     "t1": 65.799,
      "text": "follow"
     },
     {
-     "t0": 65.838,
-     "t1": 65.941,
-     "text": "at"
+     "t0": 65.812,
+     "t1": 65.928,
+     "text": "the"
     },
     {
-     "t0": 65.941,
-     "t1": 66.405,
-     "text": "thelinux"
+     "t0": 65.928,
+     "t1": 66.224,
+     "text": "Linux"
     },
     {
-     "t0": 66.418,
-     "t1": 66.65,
-     "text": "dot"
-    },
-    {
-     "t0": 66.663,
-     "t1": 67.036,
+     "t0": 66.237,
+     "t1": 66.598,
      "text": "dev"
     }
    ]

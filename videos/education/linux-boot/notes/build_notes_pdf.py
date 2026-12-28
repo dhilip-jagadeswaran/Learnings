@@ -41,7 +41,7 @@ css = house_css + f"""
 
 body = f"""
 <div class="cover">
-  <div><div class="kick">@THELINUX.DEV · LINUX FUNDAMENTALS · STUDY NOTES</div>
+  <div><div class="kick">@THELINUXDEV · LINUX FUNDAMENTALS · STUDY NOTES</div>
   <h1>How Linux Boots</h1>
   <p>From the power button to your desktop, one step at a time</p></div>
   <img src="{_b64_img(EP / 'deliverables' / 'BOOT' / 'linux-boot-flowchart.png')}">
@@ -52,7 +52,7 @@ body = f"""
 """
 
 footer = ('<div style="width:100%;font:8px sans-serif;color:#64748B;padding:0 12mm;display:flex;justify-content:space-between">'
-          '<span>@thelinux.dev · How Linux Boots · Comment "BOOT"</span>'
+          '<span>@thelinuxdev · How Linux Boots · Comment "BOOT"</span>'
           '<span>Page <span class="pageNumber"></span> of <span class="totalPages"></span></span></div>')
 
 with sync_playwright() as p:

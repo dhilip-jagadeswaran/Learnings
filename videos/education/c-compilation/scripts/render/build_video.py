@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-build_video.py - Build the 65s Instagram Reel "How C Becomes Bytes" (@thelinux.dev)
+build_video.py - Build the 65s Instagram Reel "How C Becomes Bytes" (@thelinuxdev)
 
 Pipeline:
   1. Edge TTS (neural voice, rate +0%) per narration line, with WordBoundary timings.
@@ -96,8 +96,8 @@ LINES = [
          speech="Dot hex? That's Intel HEX, for microcontrollers. Linux runs E L F.",
          caps=[".hex?|2", "That's", "Intel", "HEX,", "for", "microcontrollers.", "Linux", "runs", "ELF|3"]),
     dict(id="L11",
-         speech="Comment bytes, and follow at thelinux dot dev.",
-         caps=["Comment", "BYTES,", "and", "follow", "@thelinux.dev|4"]),
+         speech="Comment bytes, and follow the Linux dev.",
+         caps=["Comment", "BYTES,", "and", "follow", "@thelinuxdev|3"]),
 ]
 
 LEAD_IN = 0.22

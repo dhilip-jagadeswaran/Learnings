@@ -37,8 +37,9 @@ function arrow(g, x, y0, y1, k, color, baton) {
 }
 
 // t: seconds (Infinity = complete chart); top: y of the headline block; pitch: box spacing
-export function drawChart(g, W, t, times, { top, pitch = 132, type = 1, askAt = Infinity }) {
-  const cx = W / 2, bw = 860, bh = pitch - 40;
+export function drawChart(g, W, t, times, { top, pitch = 132, type = 1, askAt = Infinity, wide = false }) {
+  const bw = 860, bh = pitch - 40, bx = wide ? 1370 : W / 2; // wide: headline left, boxes right
+  let cx = wide ? 450 : W / 2;
   // headline like the covers: heavy caps, key words on a solid bar; then a spaced mono kicker with a dot
   g.letterSpacing = '-2px';
   const ask = Number.isFinite(t) ? ramp(t, askAt - 0.1, askAt + 0.3) : 0;
@@ -55,6 +56,8 @@ export function drawChart(g, W, t, times, { top, pitch = 132, type = 1, askAt = 
   text(g, 'Typical Linux PC', cx + 14, top + 202, MONO(30), PAL.soft, 'center');
   g.fillStyle = PAL.warm; g.beginPath(); g.arc(cx - g.measureText('Typical Linux PC').width / 2 - 4, top + 192, 8, 0, 7); g.fill();
   g.letterSpacing = '0px';
+  cx = bx;
+  if (wide) top = -154;
   const boxTop = (i) => top + 330 + (i - 1) * pitch;
   NODES.forEach((n, i) => {
     const at = times[i];

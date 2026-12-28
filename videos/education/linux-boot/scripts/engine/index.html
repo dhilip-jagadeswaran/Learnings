@@ -55,6 +55,27 @@ canvas#gl,canvas#xfade{position:absolute;left:0;top:0;width:1080px;height:1920px
 /* the hook's one big verdict */
 #stamp{position:absolute;left:0;width:1080px;top:1136px;display:flex;justify-content:center;opacity:0}
 #stamp span{font:900 64px/1.15 'Libre Franklin';letter-spacing:.02em;text-transform:uppercase;white-space:nowrap;background:#ff4a3d;color:var(--ink);border-radius:12px;padding:4px 34px;outline:5px solid #ff4a3d;outline-offset:6px;box-shadow:0 14px 40px #000}
+/* 16:9: text column on the left (x 80-840), picture on the right, captions along the bottom */
+.wide,.wide body{width:1920px;height:1080px}
+.wide canvas#gl,.wide canvas#xfade{width:1920px;height:1080px}
+.wide #shade{background:linear-gradient(90deg,color-mix(in srgb,var(--bg) 94%,transparent) 0,color-mix(in srgb,var(--bg) 80%,transparent) 640px,transparent 960px),linear-gradient(0deg,color-mix(in srgb,var(--bg) 80%,transparent) 0,transparent 230px)}
+.wide #rail{left:80px;top:62px;width:1330px}
+.wide #handle{right:80px;top:74px}
+.wide #kicker{left:80px;width:760px;top:270px;text-align:left}
+.wide #title{left:80px;width:760px;top:330px;text-align:left;font-size:92px}
+.wide #title div{transform-origin:0 50%}
+.wide #chip,.wide #term{left:80px;width:760px;justify-content:flex-start}
+.wide #chip{top:610px}
+.wide #chip .in{transform-origin:0 50%}
+.wide #term{top:620px}
+.wide #term .in{font-size:27px}
+.wide #panel{left:1010px;top:250px}
+.wide #cap{left:260px;width:1400px;top:930px}
+.wide #cap .in{max-width:1400px}
+.wide #cap.left{left:60px;width:780px;top:760px}
+.wide #rw{left:900px;width:920px;top:850px}
+.wide #stamp{left:900px;width:920px;top:800px}
+.wide #follow{left:80px;width:760px;top:600px;justify-content:flex-start}
 /* cover: title and handle inside the central 1:1 crop (y 420-1500) */
 .cover #rail,.cover #cap,.cover #chip,.cover #batontag,.cover #term{display:none}
 .cover #kicker{top:447px;font-size:40px}
@@ -64,6 +85,11 @@ canvas#gl,canvas#xfade{position:absolute;left:0;top:0;width:1080px;height:1920px
 .cover #handle{color:var(--text);letter-spacing:0;top:1418px;right:auto;left:72px;font-size:38px}
 #cta{display:none}
 .cover #cta{display:block;position:absolute;right:72px;top:1402px;font:700 38px 'Cascadia Mono';color:var(--ink);background:var(--warm);border-radius:16px;padding:14px 28px}
+.wide .cover #kicker{top:250px;font-size:40px}
+.wide .cover #title{top:310px;font-size:132px}
+.wide .cover #stamp{top:850px}
+.wide .cover #handle{left:80px;top:900px}
+.wide .cover #cta{display:none}
 </style>
 </head>
 <body>
@@ -80,9 +106,9 @@ canvas#gl,canvas#xfade{position:absolute;left:0;top:0;width:1080px;height:1920px
   <div id="term"></div>
   <div id="stamp"><span>NOT FOUND</span></div>
   <div id="cap"></div>
-  <div id="handle">@thelinux.dev</div>
+  <div id="handle">@thelinuxdev</div>
   <div id="cta">Comment "BOOT"</div>
-  <div id="follow"><div>Follow <span>@thelinux.dev</span></div></div>
+  <div id="follow"><div>Follow <span>@thelinuxdev</span></div></div>
 </div>
 <div id="rw">◀◀ REWIND</div>
 <div id="batontag">who is in control</div>

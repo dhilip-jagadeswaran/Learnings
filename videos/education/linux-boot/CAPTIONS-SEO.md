@@ -19,7 +19,7 @@ efibootmgr
 systemd-analyze
 
 📤 Send this to a friend who's learning Linux.
-💬 Comment "BOOT" for the detailed notes, and follow @thelinux.dev for the next one.
+💬 Comment "BOOT" for the detailed notes, and follow @thelinuxdev for the next one.
 
 #Linux #LinuxBoot #UEFI #initramfs #SysAdmin
 ```
@@ -46,11 +46,11 @@ All 6 steps, the commands to check each one (they only read), and what to try if
 **Reel alt text**
 
 ```text
-Animated 3D explainer by @thelinux.dev on a black background about how Linux boots. It opens on a worried penguin holding a magnifying glass under the headline "Your PC can't find Linux", then a red "not found" stamp appears. It then follows the power button, UEFI checks and boot list, the boot file, the GRUB bootloader, the kernel, the initramfs box that holds the disk driver, the real disk taking over, systemd starting services one by one, the login screen and the desktop, then a six-step flow chart. Word captions follow the voiceover. It ends on "Comment BOOT for full notes" and a follow button.
+Animated 3D explainer by @thelinuxdev on a black background about how Linux boots. It opens on a worried penguin holding a magnifying glass under the headline "Your PC can't find Linux", then a red "not found" stamp appears. It then follows the power button, UEFI checks and boot list, the boot file, the GRUB bootloader, the kernel, the initramfs box that holds the disk driver, the real disk taking over, systemd starting services one by one, the login screen and the desktop, then a six-step flow chart. Word captions follow the voiceover. It ends on "Comment BOOT for full notes" and a follow button.
 ```
 
 **Cover alt text**
 
 ```text
-A worried penguin holding a magnifying glass, lit in warm orange on a black background, under the headline "Your PC can't find Linux". A red "not found" stamp sits below it, and a small line reads "How Linux boots, 6 steps". Bottom left reads @thelinux.dev and bottom right has a Comment "BOOT" button.
+A worried penguin holding a magnifying glass, lit in warm orange on a black background, under the headline "Your PC can't find Linux". A red "not found" stamp sits below it, and a small line reads "How Linux boots, 6 steps". Bottom left reads @thelinuxdev and bottom right has a Comment "BOOT" button.
 ```

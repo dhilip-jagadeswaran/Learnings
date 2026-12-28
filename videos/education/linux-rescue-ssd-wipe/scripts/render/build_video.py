@@ -78,8 +78,8 @@ LINES = [
     dict(
         id="L5",
         scene="cta",
-        speech="Back up first: wiping erases all data. Commands pinned below, follow at the linux dot dev, and fix that",
-        caps=["Back", "up", "first:", "wiping", "erases", "all", "data.", "Commands", "pinned", "below,", "follow", "@thelinux.dev|4", "and", "fix", "that..."],
+        speech="Back up first: wiping erases all data. Commands pinned below, follow the Linux dev, and fix that",
+        caps=["Back", "up", "first:", "wiping", "erases", "all", "data.", "Commands", "pinned", "below,", "follow", "@thelinuxdev|3", "and", "fix", "that..."],
         gap_after=0.0,
     ),
 ]

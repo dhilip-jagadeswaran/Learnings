@@ -11,7 +11,13 @@ import { builders, HERO_X, HERO_K, HERO_Y } from './stations.js';
 import * as UI from './ui.js';
 import { drawChart, nodeTimes } from './chart.js';
 
-const W = 1080, H = 1920, FLY = 1.2, HOLD_TEXT = 2.5, ZOOM = 1 / 0.7; // ZOOM: camera distance, for breathing space
+// ?wide=1 is the 16:9 YouTube cut: same timeline and shots, text on the left, 3D on the right
+const WIDE = new URLSearchParams(location.search).has('wide');
+const W = WIDE ? 1920 : 1080, H = WIDE ? 1080 : 1920, TALL = 1920; // TALL: the frame height the camera distances were tuned for
+document.documentElement.classList.toggle('wide', WIDE);
+for (const id of ['gl', 'xfade', 'chart']) Object.assign(document.getElementById(id), { width: W, height: H });
+const TITLE_W = WIDE ? 760 : 920;
+const FLY = 1.2, HOLD_TEXT = 2.5, ZOOM = 1 / 0.7; // ZOOM: camera distance, for breathing space
 const NEAR = { power: 28, uefi: 30, grub: 30, kernel: 30, initramfs: 33, systemd: 31 }; // closest allowed shot, before ZOOM
 const smooth = (x) => { x = clamp(x); return x * x * (3 - 2 * x); }; // gentlest peak speed for camera moves
 const TL = await (await fetch('/timeline.json')).json();
@@ -50,7 +56,11 @@ scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnviron
 scene.environmentIntensity = 0.45;
 
 const camera = new THREE.PerspectiveCamera(40, W / H, 0.5, 600);
-camera.setViewOffset(W, H, 0, -20, W, H); // hero centre at y=980: between the chip and the captions
+const frameView = () => { // hero centre at y=980: between the chip and the captions; in 16:9 the middle of the right side
+  camera.zoom = WIDE ? 1.72 : 1;
+  camera.setViewOffset(W, H, WIDE ? -400 : 0, WIDE ? 10 : -20, W, H);
+};
+frameView();
 
 const hemi = new THREE.HemisphereLight('#9fb4ff', '#0a0612', 0.55); scene.add(hemi);
 const sun = new THREE.DirectionalLight('#ffffff', 2.1);
@@ -129,7 +139,7 @@ const loopClock = (t) => (t < seg.open.end ? t : t - TL.duration);
 function loginCam(t) {
   const st = ST.login, sc = st.screen, { wu, hu } = sc.userData, B = beats('login');
   const ppu = Math.min(620 / hu, 940 / wu) / ZOOM;
-  const front = orbit(sc.position.clone().add(st.pos), 0, 3, H / (2 * Math.tan(THREE.MathUtils.degToRad(20)) * ppu));
+  const front = orbit(sc.position.clone().add(st.pos), 0, 3, TALL / (2 * Math.tan(THREE.MathUtils.degToRad(20)) * ppu));
   // while the password is typed the camera tilts round to show the keyboard
   const tl = t - seg.login.start, k = t < seg.open.end ? 0 : smooth((tl - B.password + 1.0) / 1.5) * (1 - smooth((tl - B.desktop + 0.6) / 1.5));
   const keys = orbit(new THREE.Vector3(0, 4.4, 1.0).add(st.pos), -18, 19, 30 * ZOOM);
@@ -195,7 +205,7 @@ function drawWorld(t, leg, screenOff = 0) {
   railMat.uniforms.uF.value = 1 - L;
 
   const bp = batonAt(t);
-  const clear = (p) => smooth(((1 - p.clone().project(camera).y) / 2 * H - 680) / 120);
+  const clear = (p) => WIDE ? smooth(((p.clone().project(camera).x + 1) / 2 * W - 800) / 120) : smooth(((1 - p.clone().project(camera).y) / 2 * H - 680) / 120);
   baton.position.copy(bp); batonCore.rotation.z = 0.5; batonCore.rotation.y = t * 1.5;
   batonRings[0].rotation.set(t * 1.1, t * 0.7, 0); batonRings[1].rotation.set(Math.PI / 2 + Math.sin(t) * 0.3, t * -0.9, 0);
   const born = smooth((t - seg.power.start - 0.75) / 0.4);
@@ -286,21 +296,22 @@ function chart(t) {
   $('batontag').style.visibility = a ? 'hidden' : 'visible';
   if (a) {
     chartG.fillStyle = PAL.bg; chartG.fillRect(0, 0, W, H);
-    drawChart(chartG, W, t, nodeAt, { top: 215, pitch: 158, type: 1.18, askAt: SENDLINE_AT });
+    drawChart(chartG, W, t, nodeAt, WIDE ? { wide: true, top: 300, pitch: 142, type: 1.1, askAt: SENDLINE_AT } : { top: 215, pitch: 158, type: 1.18, askAt: SENDLINE_AT });
   }
   // the chart fills the frame, so captions move under it
-  capEl.style.top = a > 0.5 ? '1530px' : '';
+  if (!WIDE) capEl.style.top = a > 0.5 ? '1530px' : '';
+  capEl.classList.toggle('left', WIDE && a > 0.5);
   // end card: rail and kicker leave, headline and follow sit clear above the screen
   const endCard = t >= SEND_AT;
-  titleEl.style.top = endCard ? '250px' : '';
+  titleEl.style.top = endCard && !WIDE ? '250px' : '';
   if (endCard) railEl.style.opacity = kicker.style.opacity = 0;
   $('follow').style.opacity = ramp(t, SEND_AT + 0.4, SEND_AT + 0.9);
   // the last half second turns the end card back into frame 0, so the loop has no seam
   const back = ramp(t, TL.duration - 0.45, TL.duration - 0.08);
   if (back > 0) {
     const out = clamp(1 - back * 2), inn = clamp(back * 2 - 1), opening = back > 0.5;
-    titleEl.style.top = opening ? '' : '250px';
-    if (opening) [...titleEl.children].forEach((d, i) => { d.textContent = titles[0].title[i]; d.style.transform = ''; fit(d, 920); });
+    titleEl.style.top = opening || WIDE ? '' : '250px';
+    if (opening) [...titleEl.children].forEach((d, i) => { d.textContent = titles[0].title[i]; d.style.transform = ''; fit(d, TITLE_W); });
     titleEl.style.opacity = opening ? inn : out;
     $('follow').style.opacity = out;
     document.body.style.setProperty('--a', opening ? COLORS.open : COLORS.login);
@@ -341,7 +352,7 @@ function overlay(t, sg) {
   const head = titles[n], f = fade(t, n ? head.t : -1, titles[n + 1]?.t ?? TL.duration + 1);
   [...titleEl.children].forEach((d, i) => {
     d.textContent = head.title[i];
-    d.style.display = 'table'; d.style.margin = '0 auto'; fit(d, document.body.classList.contains('cover') ? 1000 : 920);
+    d.style.display = 'table'; d.style.margin = WIDE ? '0' : '0 auto'; fit(d, document.body.classList.contains('cover') && !WIDE ? 1000 : TITLE_W);
     const sc = d.style.transform;
 
     d.style.transform = `translateY(${(1 - f.in) * 28}px) ${sc}`; d.style.opacity = f.a;
@@ -351,7 +362,7 @@ function overlay(t, sg) {
   if (chip) {
     chipEl.innerHTML = `<div class="in"><b>${esc(chip.num.replace(/^\d\. /, ''))}</b><span>${esc(chip.label)}</span></div>`;
     const c = fade(t, chip.t0, chip.t1);
-    fit(chipEl.firstChild, 960);
+    fit(chipEl.firstChild, WIDE ? TITLE_W : 960);
     chipEl.firstChild.style.transform += ` translateY(${(1 - c.in) * 20}px)`;
     chipEl.firstChild.style.opacity = c.a;
   } else chipEl.innerHTML = '';
@@ -378,8 +389,8 @@ function batonTag(t) {
   el.style.opacity = alpha;
   if (!alpha) return;
   const p = baton.position.clone().project(camera);
-  el.style.left = clamp((p.x + 1) / 2 * W - el.offsetWidth / 2, 40, W - 80 - el.offsetWidth) + 'px';
-  el.style.top = clamp((1 - p.y) / 2 * H - 190, 690, 1200) + 'px';
+  el.style.left = clamp((p.x + 1) / 2 * W - el.offsetWidth / 2, WIDE ? 860 : 40, W - 80 - el.offsetWidth) + 'px';
+  el.style.top = clamp((1 - p.y) / 2 * H - 190, WIDE ? 180 : 690, WIDE ? 800 : 1200) + 'px';
 }
 
 const ghost = $('xfade').getContext('2d');
@@ -410,11 +421,12 @@ window.titles = titles.map((x) => [+x.t.toFixed(2), x.title.join(' ')]);
 window.chartTimes = nodeAt && { nodes: nodeAt, hold: SEND_AT - 0.4 - (nodeAt.at(-1) + 0.25) };
 window.renderCover = () => {
   document.body.classList.add('cover');
-  camera.zoom = 0.9; // a touch smaller, so title, hero, stamp and handle all have air
-  camera.setViewOffset(W, H, 0, -168, W, H); // the hero drops below the bigger title
+  if (!WIDE) {
+    camera.zoom = 0.9; // a touch smaller, so title, hero, stamp and handle all have air
+    camera.setViewOffset(W, H, 0, -168, W, H); // the hero drops below the bigger title
+  }
   window.renderAt(0);
-  camera.zoom = 1;
-  camera.setViewOffset(W, H, 0, -20, W, H);
+  frameView();
   kicker.style.opacity = 1;
 };
 // the flow chart on its own, 1080x1350, for the DM or a carousel
@@ -422,7 +434,7 @@ window.chartStill = () => {
   const c = document.createElement('canvas'); c.width = 1080; c.height = 1350;
   const g = c.getContext('2d'); g.fillStyle = PAL.bg; g.fillRect(0, 0, 1080, 1350);
   drawChart(g, 1080, Infinity, NO_TIMES, { top: 40, pitch: 144 });
-  g.font = MONO(40); g.fillStyle = PAL.text; g.textAlign = 'center'; g.fillText('@thelinux.dev', 540, 1290);
+  g.font = MONO(40); g.fillStyle = PAL.text; g.textAlign = 'center'; g.fillText('@thelinuxdev', 540, 1290);
   return c.toDataURL('image/png');
 };
 window.ready = true;

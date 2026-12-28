@@ -145,7 +145,7 @@
       sparks: makeSparks(Q('#hookSparks'), 14, 224)
     };
     const xT = wtWord('L1', 'numbers') - S.start + 0.18;
-    const cmdText = 'gcc hello.c -o hello';
+    const cmdText = 'gcc hello.c';
     const typeStart = LN.L2.start - S.start + 0.20;
 
     function update(t) {
@@ -845,12 +845,7 @@
   // ═══════════════ global update ═══════════════
   function updateGlobal(t) {
     beatGlow.style.opacity = (0.5 + 0.5 * Math.pow(1 - ((t % 0.5) / 0.5), 3)).toFixed(3);
-    let fl = 0;
-    for (let i = 1; i < TL.scenes.length; i++) {
-      const d = t - TL.scenes[i].start;
-      if (d >= 0 && d < 0.26) fl = Math.max(fl, 1 - d / 0.26);
-    }
-    flashEl.style.opacity = (fl * 0.15).toFixed(3);
+    flashEl.style.opacity = 0; // no flash on cuts
   }
 
   function renderAt(t) {
@@ -870,7 +865,9 @@
         s.el.style.display = 'block';
         s.el.style.opacity = Math.min(fin, fout).toFixed(3);
         s.el.style.transform = `translateY(${((1 - fin) * 20).toFixed(1)}px)`;
-        s.update(t);
+        // panels arrive already moving in at the cut; the lead is gone before the word-timed moments
+        const [lead, over] = i === 0 ? [0, 1] : def.id === 'load' ? [0.5, 0.9] : [0.75, 1.6];
+        s.update(t + lead * (1 - clamp((T - 0.2) / over)));
       } else {
         s.el.style.display = 'none';
       }

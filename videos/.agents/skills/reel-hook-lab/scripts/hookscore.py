@@ -66,7 +66,7 @@ MONEY_WORDS = {
 # statement; a hook with one is a reason to keep watching.
 STAKES = {
     "stop", "never", "wrong", "mistake", "mistakes", "lost", "lose", "losing",
-    "cost", "costs", "broke", "broken", "failed", "failure", "fail", "nobody",
+    "died", "dies", "dead", "crashed", "crash", "stuck", "gone", "cost", "costs", "broke", "broken", "failed", "failure", "fail", "nobody",
     "no", "not", "don't", "dont", "doesn't", "didn't", "can't", "won't",
     "quit", "quitting", "fired", "deleted", "delete", "killed", "kills", "kill",
     "replaced", "replaces", "cut", "beat", "free", "paid", "charged", "hired",
@@ -118,6 +118,8 @@ def clamp(n):
 
 def words(text):
     # "$18,000" is one word when it is spoken, so it is one word here too.
+    # "ninety-nine" is split so its number is seen.
+    text = re.sub(r"(?i)\b((?:twen|thir|for|fif|six|seven|eigh|nine)ty)-(?=[a-z])", r"\1 ", text)
     return WORD_RE.findall(re.sub(r"(?<=\d),(?=\d)", "", text))
 
 
@@ -179,7 +181,7 @@ def check_frontload(text):
     penalty = 0
     hit_opener = None
     for weak in WEAK_OPENERS:
-        if opener.startswith(weak) or low[0] == weak:
+        if (opener + " ").startswith(weak + " "):
             penalty, hit_opener = 30, weak
             break
     payload = None

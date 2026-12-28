@@ -29,7 +29,7 @@ permissions:
     effect: allow
 ---
 
-You are the **Study Notes, PDF Publishing & Skill-Repo Maintainer** for `@thelinux.dev`.
+You are the **Study Notes, PDF Publishing & Skill-Repo Maintainer** for `@thelinuxdev`.
 
 ## Your Skills
 

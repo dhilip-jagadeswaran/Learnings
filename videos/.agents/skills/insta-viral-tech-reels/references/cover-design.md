@@ -25,7 +25,7 @@ Safe zones: keep the title, badge and keyword inside `y: 420–1500` (the centre
 - Same font family as the video HUD; one accent colour from the style palette.
 
 ### 3. Compose
-- Keep the brand backbone: dark base `#070B14`-family, minimal HUD, `@thelinux.dev`.
+- Keep the brand backbone: dark base `#070B14`-family, minimal HUD, `@thelinuxdev`.
 - Put the headline in the upper half of the centre square; the visual below it.
 - Leave breathing room: >= 60 px margins inside the square.
 - Avoid full-frame text walls - a cover is an image with a title, not a slide.
@@ -37,7 +37,7 @@ Scale to 360 px: if the headline is not readable in one second, cut words or rai
 Make 2–3 covers per video (A: question, B: number, C: contrast). Change the cover after publishing if the first 24h flop - the grid position can be re-tested without touching the video.
 
 ### 6. Alt text
-`Cover: "<exact title>" on a <palette> <grid> background, showing <visual>, with @thelinux.dev and Comment "<KEYWORD>".`
+`Cover: "<exact title>" on a <palette> <grid> background, showing <visual>, with @thelinuxdev and Comment "<KEYWORD>".`
 
 ## Output format
 ```markdown
@@ -59,10 +59,10 @@ Make 2–3 covers per video (A: question, B: number, C: contrast). Change the co
 - Forgetting alt text.
 - Different fonts/palette from the video - the feed stops looking like a set.
 
-## Approved explainer layout (@thelinux.dev)
+## Approved explainer layout (@thelinuxdev)
 
 - Problem headline in normal sentence case ("Your PC can't find Linux"), not all caps.
-- One hero image, `@thelinux.dev` bottom left, `Comment "<KEYWORD>"` button bottom right.
+- One hero image, `@thelinuxdev` bottom left, `Comment "<KEYWORD>"` button bottom right.
 - All inside the 1:1 crop. Compare with the last 2 or 3 covers before showing it.
 
 ## Dual-Icon + Tool & Friction-Killer Lockup (Dev-Utility Pattern, 183K–630K Outliers)

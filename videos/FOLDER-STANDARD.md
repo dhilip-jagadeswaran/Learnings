@@ -1,4 +1,4 @@
-# Universal Video Project Folder Standard (`@thelinux.dev`)
+# Universal Video Project Folder Standard (`@thelinuxdev`)
 
 Every Reel/video under `videos/` belongs to one of two tracks (`education/` or `viral/`). Completed `.mp4` videos live on Google Drive (`thelinux.dev1804@gmail.com` -> `thelinuxdev-videos/`), never in Git.
 

@@ -34,13 +34,27 @@ No performance data yet: check its 24h/72h numbers before calling it a winning f
 - Headlines in normal sentence case. **All caps reads as odd.** Keywords such as `BOOT` stay capital.
 - No "STEP 1/6" or "1. 2. 3." counters. A named progress rail is enough.
 - Gap between headline and content. Captions low, never over the animation.
-- `@thelinux.dev` top right.
+- `@thelinuxdev` top right.
 - Show screens the viewer recognizes (a PC "Please select boot device:" menu), not command output a beginner can't read. Label made-up screens "example".
+
+## Motion standard (from C compilation V3)
+
+Start from `videos/education/c-compilation/scripts/render/` (`motion.js`, `motion.css`, `render_v3.py`): keep the camera, rail, flying pieces, beams and scene changes, and rewrite only the per-scene functions in `F`.
+
+- Every move starts on the spoken word that names it, read from the word timings. Nothing moves just to look busy.
+- Show the thing happening: header lines pour out of `#include`, files fly into the linker, bytes land in the terminal. A panel that only sits there is not finished.
+- Scenes leave left and arrive from the right, cut while moving. No fade to black and no flash.
+- Panels are already coming in at the cut. A headline over an empty screen for a second is a fault.
+- Zoom only when text is too small for a phone (about 1.5x), inside a fixed window so it never covers the headline or captions. Otherwise stay within about 1.08x and centered, so nothing is cropped.
+- Dim what is not being talked about. A few flying pieces at a time, never a pile over text.
+- A named rail at the top shows where we are (`hello.c` to `CPU`).
+- Use the bundled fonts, so every PC renders the same.
+- Check stills from every scene, plus 8 frames around each scene change, before calling it done.
 
 ## Ask, cover, caption
 
 - Keyword always in quotes: `Comment "BOOT"` (voice, end card, caption, pinned comment).
-- Cover: problem headline, one hero image, `@thelinux.dev` bottom left, `Comment "BOOT"` button bottom right, inside the 1:1 crop.
+- Cover: problem headline, one hero image, `@thelinuxdev` bottom left, `Comment "BOOT"` button bottom right, inside the 1:1 crop.
 
 ## Notes PDF (what commenters get)
 

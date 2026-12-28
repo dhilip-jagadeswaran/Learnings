@@ -1,6 +1,6 @@
 # Carousel Companion
 
-Reels buy reach; carousels buy saves and shares. Every slide has one job: make the thumb swipe to the next. This hub combines **@thelinux.dev `1080×1350` educational deck specs**, **Narrative Swipe-Momentum Mechanics** ([carousel-narratives.md](./carousel-narratives.md) & [patterns](./carousel-narratives-patterns.md)), and **standalone Carousel formatting** ([ig-carousel.md](./ig-carousel.md)).
+Reels buy reach; carousels buy saves and shares. Every slide has one job: make the thumb swipe to the next. This hub combines **@thelinuxdev `1080×1350` educational deck specs**, **Narrative Swipe-Momentum Mechanics** ([carousel-narratives.md](./carousel-narratives.md) & [patterns](./carousel-narratives-patterns.md)), and **standalone Carousel formatting** ([ig-carousel.md](./ig-carousel.md)).
 
 ## Slide Architecture (`7–10` Slides Sweet Spot)
 
@@ -10,7 +10,7 @@ Reels buy reach; carousels buy saves and shares. Every slide has one job: make t
 | **2. Stakes** | Make it personal & earn Swipe 3 | Show why the viewer loses time/reliability without this |
 | **3–N-2. Value Beats** | **One idea per slide** | End each slide on a mini open loop (`"...but there is a catch ->"`), claim -> why -> SVG diagram/code |
 | **N-1. Rule / Cheatsheet** | Reference card built for Saves | Clean copyable 3-line summary or runnable CLI snippet |
-| **N. Payoff + CTA** | Bookend Slide 1 + Single CTA | Echo opening phrase/number; pair Save + Send + `Follow @thelinux.dev` / `Comment "<KEYWORD>"` |
+| **N. Payoff + CTA** | Bookend Slide 1 + Single CTA | Echo opening phrase/number; pair Save + Send + `Follow @thelinuxdev` / `Comment "<KEYWORD>"` |
 
 - **List math:** `N` core items -> `N + 3` slides (Hook + Stakes + Items + Bookend CTA). Split crowded slides rather than squeezing two ideas onto one card.
 - **Standalone Slide 2 & 3 rule:** Instagram often re-serves carousels starting on Slide 2 or 3 after 24–48h, so make early body slides punchy on their own.

@@ -1,6 +1,6 @@
 # TheLinuxDev Studio Plugin
 
-Role-specific subagent team for `@thelinux.dev` content production, visual study notes, and skill maintenance:
+Role-specific subagent team for `@thelinuxdev` content production, visual study notes, and skill maintenance:
 
 - `tech-fact-checker`: Primary-source verification, real shell measurements, and `deliverables/<KEYWORD>/` packs.
 - `reel-script-writer`: Analogy-first scripts, Frame-0 mute-first hooks (`hook_lint.py`), and TTS word-map alignment.

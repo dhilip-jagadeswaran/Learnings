@@ -1,4 +1,4 @@
-# Master Video & Carousel Style Reference (`@thelinux.dev`)
+# Master Video & Carousel Style Reference (`@thelinuxdev`)
 
 A reusable **100% faceless** technical content playbook powered by our installed
 skills (`insta-viral-tech-reels`, `hyperframes`, `hyperframes-registry`,
@@ -74,10 +74,12 @@ skills (`insta-viral-tech-reels`, `hyperframes`, `hyperframes-registry`,
 | **Stop Paying for IDM: Meet Free Prism (51.5s)** (`Prism-Download-Manager-Reel.mp4`) | **S11** (Spectral Prism Showcase: live `app_seq` + IDM 6.38 contrast + borderless blue-pop captions) · Music: **Mixkit #702 ("Pop 09")** + Freesound/Digital CC0 SFX rotation | **S3** or **S4** |
 | **The Pocket Agent: OpenCode + OpenTunnel (57.6s)** (`OpenCode-Pocket-Agent-Reel.mp4`) | **S8** (Daylight Editorial Split Comparison: cream paper, PC/phone panes, top progress bar, official OpenCode Mobile/Terminal/Desktop captures, `opencode pair --remote` terminal, blind-TLS diagram, numbered install end card) · Music: **Mixkit #69 ("Ramp It Up", 119.82 BPM)** + 37 CC0 SFX cues | **S11** or **S6** |
 | **How Linux Boots** (`videos/education/linux-boot`, 94.5s, `Linux-Boot-V3.mp4`) | **S4** (Lifecycle Stepper Pipeline, calm 3D: 6-step boot rail, black stage, sentence-case headlines, `en-CA-LiamNeural` body `-6%`) | **S6** or **S11** |
+| **Install Linux Without a USB Stick** (`videos/viral/linux-no-usb`, about 46s, `Linux-No-USB-Reel.mp4`) | Custom bold-colour 3D (two backgrounds only: yellow story, blue PC; problem-to-trick story; `en-CA-LiamNeural` hook `+8%`, body `-6%`; words appear as spoken) | **S6** or **S11** |
+| **Mystery free IDM alternative, V5** (`videos/viral/prism-download-manager`, 49s, `Prism-Download-Manager-Reel-V5.mp4`) | Custom story-colour 3D (deep colour with light rays, glass "?" cube, real screens of both tools, hidden app name; `en-US-AndrewNeural`, hook `+6%`) · Music: **Mixkit #702** · 2.4k+ on day one · see `viral-app-reel-playbook.md` | anything with a new look and hero object |
 
 ---
 
-## 4. Next Faceless Series Roadmap (`@thelinux.dev`)
+## 4. Next Faceless Series Roadmap (`@thelinuxdev`)
 1. **Modern Rust/Linux CLI Speed Races (`S8` → `S6` → `S3` → `S2`):** `grep` vs `rg` (`22s` Benchmark Race), `pip` vs `uv`, `du` vs `ncdu` / `fd`. High DM shares + fast Trial Reel hooks.
 2. **3 AM Prod Outages & Request Lifecycle (`S4` → `S5` → `S6` → `S8`):** 0-to-100 Request Lifecycle (`502`/`504`), Deleted Log Still Full (`lsof +L1`), Port Exhaustion (`ss -s`), `kill -9` vs `SIGTERM`.
 3. **Docker, Python & AI Infra Traps (`S3` → `S7` → `S2`):** 1.8 GB Docker multi-stage slimming, Async FastAPI/Agent event-loop freeze, Local LLM KV-Cache OOM.

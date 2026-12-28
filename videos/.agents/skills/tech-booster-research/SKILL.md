@@ -26,7 +26,7 @@ This skill focuses on research, niche outlier benchmarking, and ideation. Use **
 
 ## Channel context
 
-The channel is @thelinux.dev. Its scope includes Linux, C, operating systems, developer tools, AI and agents, APIs and SDKs, infrastructure, and practical technology explanations. Keep every booster idea connected to that audience. A video about a useful website or hack should attract people who may also want the channel’s deeper lessons.
+The channel is @thelinuxdev. Its scope includes Linux, C, operating systems, developer tools, AI and agents, APIs and SDKs, infrastructure, and practical technology explanations. Keep every booster idea connected to that audience. A video about a useful website or hack should attract people who may also want the channel’s deeper lessons.
 
 Booster videos are short discovery pieces placed between deeper explainers. A useful starting experiment is one booster for every two core lessons. This is a channel hypothesis, not a universal posting rule; adjust it from the account’s own results.
 

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """caption_lint.py - deterministic pre-publish lint for Instagram Reel captions.
 
-Checks a caption against the platform limits and the @thelinux.dev caption
+Checks a caption against the platform limits and the @thelinuxdev caption
 system: character budget, first-fold hook, CTA keyword, handle, hashtag count
 and hygiene, markdown artifacts, and shouting/emoji noise.
 
@@ -30,10 +30,10 @@ import sys
 
 CAPTION_HARD_LIMIT = 2200        # Instagram caption character limit
 HASHTAG_PLATFORM_MAX = 30        # Instagram hashtags per post (historic cap)
-DEFAULT_MAX_HASHTAGS = 5         # @thelinux.dev policy: 5 focused tags
+DEFAULT_MAX_HASHTAGS = 5         # @thelinuxdev policy: 5 focused tags
 DEFAULT_MIN_HASHTAGS = 3         # fewer than 3 = under-tagged
 DEFAULT_FOLD = 125               # characters visible before "... more" in feed
-DEFAULT_HANDLE = "@thelinux.dev"
+DEFAULT_HANDLE = "@thelinuxdev"
 
 # Engagement-bait or generic hype tags we never use. They add no topical
 # signal and can make the account look like a spam farm.
@@ -326,7 +326,7 @@ def lint_caption(
             errors.append(
                 (
                     "HASHTAG_POLICY_MAX",
-                    f"{n} hashtags exceeds the @thelinux.dev policy of {max_hashtags} focused tags (platform ceiling {HASHTAG_PLATFORM_MAX}).",
+                    f"{n} hashtags exceeds the @thelinuxdev policy of {max_hashtags} focused tags (platform ceiling {HASHTAG_PLATFORM_MAX}).",
                 )
             )
         if n < min_hashtags and style != "copy-paste-utility":
@@ -475,7 +475,7 @@ def _selftest() -> int:
         "2. Compiler emits assembly; assembler emits an ELF object.\n"
         "3. Linker produces a.out; the kernel loads it and the CPU runs bytes.\n\n"
         "Try it: gcc -save-temps hello.c && ./a.out\n\n"
-        "Comment \"BYTES\" and follow @thelinux.dev for more Linux internals.\n\n"
+        "Comment \"BYTES\" and follow @thelinuxdev for more Linux internals.\n\n"
         "#linux #cprogramming #gcc #elf #linuxinternals"
     )
     r = copy.deepcopy(lint_caption(good, keyword="BYTES", terms=["gcc", "C"]))
@@ -514,7 +514,7 @@ def _selftest() -> int:
     assert any(w["code"] == "MARKDOWN_NOT_RENDERED" for w in r["warnings"])
 
     # Strict mode turns warnings into a fail
-    r = lint_caption(good.replace("@thelinux.dev", "thelinux.dev"), keyword="BYTES", strict=True)
+    r = lint_caption(good.replace("@thelinuxdev", "thelinux.dev"), keyword="BYTES", strict=True)
     assert not r["ok"]
 
     # Code directive (#include) is counted as a hashtag and flagged as inline
@@ -528,7 +528,7 @@ def _selftest() -> int:
         "1. Open a new terminal\n"
         "2. Paste the command\n\n"
         "#vscode #ai #coding\n\n"
-        "Follow @thelinux.dev for more."
+        "Follow @thelinuxdev for more."
     )
     ru = lint_caption(utility, style="copy-paste-utility", strict=True)
     assert ru["ok"], ru
@@ -542,7 +542,7 @@ def _selftest() -> int:
 
 def main(argv: list[str] | None = None) -> int:
     p = argparse.ArgumentParser(
-        description="Lint an Instagram caption against platform limits and the @thelinux.dev caption system.",
+        description="Lint an Instagram caption against platform limits and the @thelinuxdev caption system.",
     )
     p.add_argument("file", nargs="?", help="Path to a UTF-8 caption text file (optional if --text/--selftest).")
     p.add_argument("--text", help="Caption text passed inline.")

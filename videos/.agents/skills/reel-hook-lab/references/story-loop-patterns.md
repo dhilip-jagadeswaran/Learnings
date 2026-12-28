@@ -20,7 +20,7 @@ Use these swap-in patterns during the Skip-Point Audit and Re-Hook rewrite pass.
 - `"Speed is half the win. Watch what happened when we turned the safety check back on..."`
 - `"Once these two connect, it looks finished. Except one dial decides if the whole thing goes wild..."`
 
-## 4. Tech / Developer Story Loop Mapping (@thelinux.dev)
+## 4. Tech / Developer Story Loop Mapping (@thelinuxdev)
 
 - **Stakes:** Real dev pain (`94% download drop`, `GPT-2 hallucinating on dial 6`, `0 views after hours rendering`, `OOM killer on prod`).
 - **Big Question:** One concrete mechanism mystery (`"how do 32 lanes beat one?"`, `"why does changing one number make AI lie?"`).

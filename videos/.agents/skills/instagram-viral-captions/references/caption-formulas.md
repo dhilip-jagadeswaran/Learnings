@@ -36,7 +36,7 @@ Save the 3-line rule:
 
 <One-line "try it" command or scenario, optional>
 
-Comment "<KEYWORD>" and follow @thelinux.dev for <series promise>.
+Comment "<KEYWORD>" and follow @thelinuxdev for <series promise>.
 <What the keyword delivers: cheatsheet + scripts + diagrams>
 
 #tag1 #tag2 #tag3 #tag4
@@ -89,7 +89,7 @@ Or, when no deliverable: post the 3-line rule again + one extra caveat, so the t
 
 ## 5. Alt text pattern
 
-`"<Format/visual style> @thelinux.dev explainer showing <objects in order>, <the outcome>, with <on-screen labels> and a Comment \"<KEYWORD>\" button."`
+`"<Format/visual style> @thelinuxdev explainer showing <objects in order>, <the outcome>, with <on-screen labels> and a Comment \"<KEYWORD>\" button."`
 
 Write it as a real description with the topic keywords; never "image of".
 

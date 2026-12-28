@@ -2,7 +2,7 @@
 name: insta-viral-tech-reels
 description: >-
   End-to-end playbook for creating viral 100% faceless Instagram Reels and
-  Carousels for tech, Linux, AI, and developer channels (such as @thelinux.dev).
+  Carousels for tech, Linux, AI, and developer channels (such as @thelinuxdev).
   Use when creating or upgrading a tech Reel, 9:16 explainer, Reels cover image,
   educational Carousel deck, Google/IG SEO caption, or pre-publish audit
   covering 3s Skip Rate, DM Shares, Saves, pacing, SFX, BT.709/libx264 delivery,
@@ -31,11 +31,15 @@ Every project lives under `videos/education/<slug>/` or `videos/viral/<slug>/`. 
 
 Pick the rendering engine once during Step 0 (never mix uncalibrated defaults):
 - **Default (`S1–S7, S9` — CLI, Linux, code, architecture series):** `HTML + Playwright + edge_tts` driven by [script-blueprints.md](./references/script-blueprints.md), handed off to `ffmpeg-video-editor` (or Windows PowerShell `ffmpeg` commands in [banks-and-validation.md](./references/banks-and-validation.md)) for audio ducking, two-pass `loudnorm`, `BT.709` color muxing, and atomic `*.rendering.mp4 -> *.mp4` rename.
-- **Motion / Chart / 3D / Remix (`S8`, `reverse-any-video`, `style-sampling`):** Read `hyperframes` + `hyperframes-registry`. Override HyperFrames' default `1920×1080` to **`1080×1920`**, skip its 3-storyline pause once your `insta-viral-tech-reels` blueprint is locked, enforce `@thelinux.dev` stage (`x: 76–940, y: 225–1225`) & caption band (`y: 1245–1395`), obey `<template>` / `window.__timelines`, and finalize audio/colorspace via `ffmpeg-video-editor`.
+- **Motion / Chart / 3D / Remix (`S8`, `reverse-any-video`, `style-sampling`):** Read `hyperframes` + `hyperframes-registry`. Override HyperFrames' default `1920×1080` to **`1080×1920`**, skip its 3-storyline pause once your `insta-viral-tech-reels` blueprint is locked, enforce `@thelinuxdev` stage (`x: 76–940, y: 225–1225`) & caption band (`y: 1245–1395`), obey `<template>` / `window.__timelines`, and finalize audio/colorspace via `ffmpeg-video-editor`.
 - **React / Element Packs (`remotion-best-practices`):** Use its create, markup, captions and elements guides locked to `1080×1920`, `30 fps`, `libx264 BT.709 tv`, matching the same stage/caption safe zones, then master audio to `-14.0 LUFS`.
 - **Artifact Handoff Interface:** Renderers output `video_silent.mp4` (`1080×1920`, `30 fps` CFR), `voice.wav` (`48 kHz` stereo), `bgm.wav`, and `sfx_cues.json` → FFmpeg mastering pipeline outputs delivery MP4.
 
 ---
+
+## Viral app and tool reels: read this first
+
+For a "free app that replaces a paid one" or any comment-to-DM tool reel, follow [viral-app-reel-playbook.md](./references/viral-app-reel-playbook.md). It is built from the Prism V5 reel, and its story, look, motion and ending rules override the defaults below.
 
 ## Calm beginner explainers: read this first
 

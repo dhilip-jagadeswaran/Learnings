@@ -2,7 +2,7 @@
 
 When executing content-production, study-note, or skill-repo workflows in this workspace (`Learnings`), delegate cleanly to the specialized subagents in `thelinuxdev-studio` (or spawn them in parallel/sequence) so each role owns its quality gate:
 
-## 1. Faceless 9:16 Reel Pipeline (`@thelinux.dev`)
+## 1. Faceless 9:16 Reel Pipeline (`@thelinuxdev`)
 1. **`tech-fact-checker`** -> Verifies commands/numbers/claims via shell, docs, or captured UI and writes the **Tech Fact-Check Table** + `deliverables/<KEYWORD>/` pack.
 2. **`browser-ui-capturer`** *(can run in parallel when filming a site or needing hardware cutouts)* -> Produces unbranded `scripts/_tmp/raw_capture/seq/f_%05d.jpg` + `capture_marks.json` (verifying non-blank frames) OR studio hardware cutout PNGs.
 3. **`reel-script-writer`** -> Uses `videos/.agents/skills/reel-hook-lab/SKILL.md` (Story Loop `Stakes -> Big Question -> True Head Fake -> Cascading Re-Hooks` + 6 Levers + ESL Clarity) inside **Modern `70 -> 90 -> Mini-Peaks`** scripts (`15–30s` or `42–58s`), `s1 <= 3.5s` 3-layer mute-first Frame-0 hook, named-persona DM Send triggers, speak/show `caps` map (`Liam` Track A vs `Andrew` Track B in `videos/VOICE.md`), verifies `hook_lint.py >= 85` AND `hookscore.py >= 65`, and locks `REEL-SCRIPT.md` + `videos/MASTER-VIDEO-STYLES.md`.
@@ -21,7 +21,7 @@ When executing content-production, study-note, or skill-repo workflows in this w
 
 ## Hard Non-Negotiables Across All Agents
 - Follow `videos/VOICE.md` and run `.agents/skills/ig-human/` (`detect.py` / `humanize.py`), `videos/.agents/skills/reel-hook-lab/scripts/` (`hook_lint.py`, `hookscore.py`, `beats.py`), and `videos/.agents/skills/instagram-viral-captions/scripts/` (`caption_lint.py --strict`, `caption.py`) before shipping any copy (`0` em dashes `—`, `0` AI slop words, `0` stacked emoji bullets).
-- Use `videos/.agents/skills/ig-growth/references/profile.md` and `videos/.agents/skills/reel-analytics-loop/` (`references/ig-audit.md`, `retention-audit.md`, `channel-formula.md`) whenever reviewing `@thelinux.dev` insights.
+- Use `videos/.agents/skills/ig-growth/references/profile.md` and `videos/.agents/skills/reel-analytics-loop/` (`references/ig-audit.md`, `retention-audit.md`, `channel-formula.md`) whenever reviewing `@thelinuxdev` insights.
 - Never leak hidden URLs/brand names in public Reel visuals, Covers, Captions, or Pinned Comments when using a `Comment "<KEYWORD>"` DM funnel.
 - Always run network tools (`edge_tts`, Playwright browser launch, `yt-dlp`) outside sandbox if sandbox blocks loopback/pipes/DNS, and run FFmpeg audits and Python linters locally.
 

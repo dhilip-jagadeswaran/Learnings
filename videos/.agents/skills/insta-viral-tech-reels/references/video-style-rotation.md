@@ -1,8 +1,8 @@
-# Video Style Rotation & Faceless Formats (`@thelinux.dev`)
+# Video Style Rotation & Faceless Formats (`@thelinuxdev`)
 
 Never reuse the same visual grammar or color mood back-to-back. Keep one
 consistent brand backbone (`#070B14` obsidian ground — `#08050F` reserved as an
-explicit `S9`-only ground — `@thelinux.dev` top HUD, `x: 76–940, y: 225–1225`
+explicit `S9`-only ground — `@thelinuxdev` top HUD, `x: 76–940, y: 225–1225`
 stage with `y >= 300` `s1` hook clearance, `y: 1245–1395` WCAG AAA captions,
 `libx264 BT.709 tv` encoding, `-14.0 LUFS` audio, and `1080×1350` companion
 carousels). See project rotation history in [MASTER-VIDEO-STYLES.md](file:///c:/Dhilip/Learnings/MASTER-VIDEO-STYLES.md)
@@ -37,4 +37,4 @@ carousels). See project rotation history in [MASTER-VIDEO-STYLES.md](file:///c:/
 ## Production Stack Matrix
 - **HTML + Playwright + FFmpeg Batch Series:** Default for `S1–S7, S9` (word-accurate sync, cue-locked SFX, animated SVGs).
 - **HyperFrames (`S8` / remixes):** Studio timelines, charts, 3D (`1080×1920` override + `ffmpeg` color/loudness polish).
-- **Remotion (`remotion-best-practices`):** React compositions locked to `@thelinux.dev` stage & `BT.709` spec.
+- **Remotion (`remotion-best-practices`):** React compositions locked to `@thelinuxdev` stage & `BT.709` spec.

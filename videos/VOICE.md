@@ -1,9 +1,9 @@
-# @thelinux.dev Voice & Style Card
+# @thelinuxdev Voice & Style Card
 
-Single source of truth for spoken scripts, captions, pinned comments, replies, DM notes, and profile copy across `@thelinux.dev`.
+Single source of truth for spoken scripts, captions, pinned comments, replies, DM notes, and profile copy across `@thelinuxdev`.
 
 ## 1. Who Is Speaking & Who We Teach
-- **Channel:** `@thelinux.dev` — faceless Linux, C systems, embedded hardware rescues, and practical AI/dev tool internals.
+- **Channel:** `@thelinuxdev` — faceless Linux, C systems, embedded hardware rescues, and practical AI/dev tool internals.
 - **Audience:** Curious mid-level developers, students, and sysadmins in India (Tamil/Hindi/global English viewers) and worldwide.
 - **Tone:** Direct, practical, calm teacher who has actually debugged the machine at midnight. Never hype-bro, never corporate marketing, never robotic lecture notes.
 
@@ -20,7 +20,7 @@ Single source of truth for spoken scripts, captions, pinned comments, replies, D
   - **Track Mix Guardrail:** Keep BGM subtle behind voice (`-19.5 dB` under speech, `-13 dB` max in pauses) and avoid repetitive loud tonal synth beeps.
 - **Universal international English (Write for the Ear):** Short `6–12` word spoken clauses with conversational 1-on-1 cues (*"Look at this..."*, *"Suppose we type..."*) instead of stiff essay prose. Swap US idioms (`"odds"`, `"underdogs"`, `"guessing blind"`, `"no-brainer"`, `"right off the bat"`, `"game changer"`) for plain clear words (`"chances"`, `"other choices"`, `"simple control dial"`).
 - **Spoken TTS vs Caption Copy:**
-  - In **spoken Reel TTS audio**, avoid slurred stacked contractions (`"isn't"`, `"shouldn't've"`) and spell numbers/symbols phonetically in `speech` (`"fifty thousand"`, `"at the linux dot dev"`, `"GPT two"`).
+  - In **spoken Reel TTS audio**, avoid slurred stacked contractions (`"isn't"`, `"shouldn't've"`) and spell numbers/symbols phonetically in `speech` (`"fifty thousand"`, `"the Linux dev"`, `"GPT two"`).
   - In **written Instagram captions, comments, and replies**, light everyday contractions (`"don't"`, `"it's"`, `"you'll"`, `"I'll"`) and direct `"you/your"` address make copy read like a real person instead of a press release.
 - **Show concrete proof early:** Prefer exact commands (`lsblk`, `wipefs --all`), real figures (`685 views`, `32 lanes`, `60.9 MiB/s`, `0.2` vs `1.6`), and exact hardware details (M-key NVMe vs B+M SATA) over abstract claims.
 
@@ -36,7 +36,7 @@ Run `python3 .agents/skills/ig-human/detect.py` on drafts and `humanize.py --rep
    - Concrete Line 1 (`<= 125` chars, lands before `... more`) + short numbered mental model (`1..4`) + **1 single ask** (`Comment "AI"` or `Comment "BYTES"` DM funnel; never leak hidden DM links publicly).
 2. **Track B — Viral Open-Discovery Tool / Fix Reels** *(Prism, hardware rescues)*:
    - Concrete Line 1 + 1–2 crisp sentences + `->` short scannable arrows (zero numbered school lists) + **1 single ask** + official public links when not gated.
-- **Pinned First Comment (`0` hashtags):** Reinforces 1 clear question or exact verified commands/links, plus `@thelinux.dev`.
+- **Pinned First Comment (`0` hashtags):** Reinforces 1 clear question or exact verified commands/links, plus `@thelinuxdev`.
 - **Hashtags:** `<= 5` targeted topic tags at the bottom (never `#viral`, `#fyp`, `#reels`).
 
 ## 5. Mandatory Pre-Ship Quality Gates

@@ -36,7 +36,7 @@ Watch a file become a living process:
 
 ./a.out & ps -o pid,ppid,cmd -p $!
 
-Comment "PROCESS" and follow @thelinux.dev for OS internals in plain English.
+Comment "PROCESS" and follow @thelinuxdev for OS internals in plain English.
 
 #operatingsystem #linuxkernel #linux #learnlinux #computerscience
 ```
@@ -46,7 +46,7 @@ Comment "PROCESS" and follow @thelinux.dev for OS internals in plain English.
 Try it: /bin/sleep 300 & then ls /proc/$!/ - you'll see memory maps, file descriptors and status of a live process. Want the notes + diagrams? Comment "PROCESS" and I'll send them. ⚡
 ```
 
-**Alt text:** "Dark amber stepper explainer @thelinux.dev showing a binary file becoming a Linux process: execve, task_struct with PID, address space, then two separate processes with a kill icon, ending with a Comment \"PROCESS\" button."
+**Alt text:** "Dark amber stepper explainer @thelinuxdev showing a binary file becoming a Linux process: execve, task_struct with PID, address space, then two separate processes with a kill icon, ending with a Comment \"PROCESS\" button."
 
 ---
 
@@ -76,7 +76,7 @@ Save the 3-line rule:
 2. Syscalls are the only doorway, and the kernel validates every argument.
 3. Drivers run in the kernel, which is why one bad driver can crash the system.
 
-Follow @thelinux.dev - next: how a syscall really switches modes.
+Follow @thelinuxdev - next: how a syscall really switches modes.
 
 #linuxkernel #operatingsystem #syscalls #learnlinux #linux
 ```
@@ -86,7 +86,7 @@ Follow @thelinux.dev - next: how a syscall really switches modes.
 Try it: strace ls / - every line is a user -> kernel transition. Want the annotated syscall notes? Comment "RING" and I'll send them. ⚡
 ```
 
-**Alt text:** "Emerald split explainer @thelinux.dev showing Ring 0 kernel vs Ring 3 user mode, a mode bit gate blocking disk and MMU access, and a read() syscall crossing into the kernel and returning."
+**Alt text:** "Emerald split explainer @thelinuxdev showing Ring 0 kernel vs Ring 3 user mode, a mode bit gate blocking disk and MMU access, and a read() syscall crossing into the kernel and returning."
 
 ---
 
@@ -116,7 +116,7 @@ Save the 3-line rule:
 2. Threads share memory, so they are fast - and dangerous.
 3. More threads than cores is normal; the scheduler keeps it fair.
 
-Follow @thelinux.dev for the next part: threads across many cores.
+Follow @thelinuxdev for the next part: threads across many cores.
 
 #operatingsystem #linux #threads #computerscience #learnlinux
 ```
@@ -126,7 +126,7 @@ Follow @thelinux.dev for the next part: threads across many cores.
 Try it: nproc; then run a busy loop in two threads and watch top - CPU time splits, it doesn't double. Comment "THREADS" for the notes + diagrams. ⚡
 ```
 
-**Alt text:** "Amber lifecycle stepper @thelinux.dev showing one CPU core time-slicing between threads A and B, shared heap and code, private stacks and registers, with a context-switch bar."
+**Alt text:** "Amber lifecycle stepper @thelinuxdev showing one CPU core time-slicing between threads A and B, shared heap and code, private stacks and registers, with a context-switch bar."
 
 ---
 
@@ -155,7 +155,7 @@ Save the 3-line rule:
 2. Locks fix correctness, not speed - they can serialize everything.
 3. Prefer atomics or per-thread data when you can.
 
-Follow @thelinux.dev for locks, deadlocks and atomics next.
+Follow @thelinuxdev for locks, deadlocks and atomics next.
 
 #operatingsystem #raceconditions #threads #linux #computerscience
 ```
@@ -165,7 +165,7 @@ Follow @thelinux.dev for locks, deadlocks and atomics next.
 Try it: gcc -pthread counter.c -O0 vs -O2 - the race appears or hides depending on optimization. Comment "RACE" for the demo code + notes. ⚡
 ```
 
-**Alt text:** "Emerald split explainer @thelinux.dev showing two threads loading the same counter value, an interrupt between load and store, one update lost, then a mutex serializing the critical section."
+**Alt text:** "Emerald split explainer @thelinuxdev showing two threads loading the same counter value, an interrupt between load and store, one update lost, then a mutex serializing the critical section."
 
 ---
 
@@ -195,7 +195,7 @@ Save the 3-line rule:
 2. Protection lives in the mapping, not in your code.
 3. A segfault means "no valid mapping", not "memory is gone".
 
-Follow @thelinux.dev for page faults, mmap and swap next.
+Follow @thelinuxdev for page faults, mmap and swap next.
 
 #operatingsystem #virtualmemory #linuxkernel #linux #computerscience
 ```
@@ -205,7 +205,7 @@ Follow @thelinux.dev for page faults, mmap and swap next.
 Try it: cat /proc/$$/maps - the ranges are virtual, and identical addresses in two shells point to different physical memory. Comment "MEMORY" for the notes + diagrams. ⚡
 ```
 
-**Alt text:** "Violet bento explainer @thelinux.dev showing two processes using the same virtual address 0x1000 mapped by page tables to different physical frames, an MMU translator and a TLB cache, with a segfault on an unmapped page."
+**Alt text:** "Violet bento explainer @thelinuxdev showing two processes using the same virtual address 0x1000 mapped by page tables to different physical frames, an MMU translator and a TLB cache, with a segfault on an unmapped page."
 
 ---
 
@@ -235,7 +235,7 @@ Save the 3-line rule:
 2. The timer interrupt is what makes preemption possible.
 3. Interactive tasks win because they sleep - sleeping is not a loss.
 
-Follow @thelinux.dev for MLFQ and real-time scheduling next.
+Follow @thelinuxdev for MLFQ and real-time scheduling next.
 
 #operatingsystem #linuxkernel #scheduling #linux #computerscience
 ```
@@ -245,7 +245,7 @@ Follow @thelinux.dev for MLFQ and real-time scheduling next.
 Try it: nice -n 19 yes > /dev/null & yes > /dev/null & top - the nice'd one gets a smaller share. Comment "CPU" for the notes + diagrams. ⚡
 ```
 
-**Alt text:** "Amber stepper @thelinux.dev comparing FCFS, SJF, round robin and MLFQ on a waiting queue, a Gantt bar with a timer interrupt, and a priority task aging from low to high."
+**Alt text:** "Amber stepper @thelinuxdev comparing FCFS, SJF, round robin and MLFQ on a waiting queue, a Gantt bar with a timer interrupt, and a priority task aging from low to high."
 
 ---
 
@@ -274,7 +274,7 @@ Save the 3-line rule:
 2. Addition = XOR for the sum, AND for the carry, chained.
 3. Overflow is a hardware fact: 8 bits can't hold 256.
 
-Follow @thelinux.dev - next: how transistors remember a bit.
+Follow @thelinuxdev - next: how transistors remember a bit.
 
 #computerarchitecture #electronics #howcomputerswork #computerscience #engineering
 ```
@@ -284,7 +284,7 @@ Follow @thelinux.dev - next: how transistors remember a bit.
 Try it on paper: 255 + 1 in 8 bits = 0 with carry out - that's why unsigned overflow wraps. Comment "BITS" for the notes + diagrams. ⚡
 ```
 
-**Alt text:** "Emerald blueprint explainer @thelinux.dev showing a transistor as a switch, series AND and parallel OR gates, a half adder, eight full adders chained, and an opcode decoder selecting the ALU operation."
+**Alt text:** "Emerald blueprint explainer @thelinuxdev showing a transistor as a switch, series AND and parallel OR gates, a half adder, eight full adders chained, and an opcode decoder selecting the ALU operation."
 
 ---
 
@@ -313,7 +313,7 @@ Save the 3-line rule:
 2. Reads are destructive and restored by sense amplifiers.
 3. SRAM (registers, cache) is faster and bigger per bit - hence smaller.
 
-Follow @thelinux.dev for cache hierarchies next.
+Follow @thelinuxdev for cache hierarchies next.
 
 #computerarchitecture #dram #memory #computerscience #electronics
 ```
@@ -323,7 +323,7 @@ Follow @thelinux.dev for cache hierarchies next.
 Try it: cat /proc/meminfo - MemTotal is what the system sees after hardware and firmware reserves. Comment "RAM" for the notes + diagrams. ⚡
 ```
 
-**Alt text:** "Violet bento explainer @thelinux.dev showing a 1T1C DRAM cell, capacitor charge leaking over time, a sense amplifier restoring a row on read, and a refresh cycle sweeping the memory matrix."
+**Alt text:** "Violet bento explainer @thelinuxdev showing a 1T1C DRAM cell, capacitor charge leaking over time, a sense amplifier restoring a row on read, and a refresh cycle sweeping the memory matrix."
 
 ---
 

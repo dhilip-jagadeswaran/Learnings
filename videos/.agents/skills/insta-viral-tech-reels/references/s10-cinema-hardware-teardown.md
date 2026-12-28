@@ -1,4 +1,4 @@
-# Style `S10` — Cinema Hardware Teardown (`@thelinux.dev` Master Viral Spec)
+# Style `S10` — Cinema Hardware Teardown (`@thelinuxdev` Master Viral Spec)
 
 Proven reference implementation: `C:\Dhilip\Learnings\linux-rescue-ssd-wipe\video\` (`27.82 s`, `1080×1920`, `30 fps CFR`, `libx264 bt709`, `-14.0 LUFS`).
 
@@ -20,7 +20,7 @@ Proven reference implementation: `C:\Dhilip\Learnings\linux-rescue-ssd-wipe\vide
 ---
 
 ## 2. Exact Safe-Zone & Text Placement Architecture (`1080×1920`)
-- **Top HUD (`y: 82–130 px`, `x: 72–1008 px`):** Live pulsing crimson dot + `HARDWARE RESCUE · 01` left; `@thelinux.dev` (`#D4FF00`) right.
+- **Top HUD (`y: 82–130 px`, `x: 72–1008 px`):** Live pulsing crimson dot + `HARDWARE RESCUE · 01` left; `@thelinuxdev` (`#D4FF00`) right.
 - **Hero Stage (`#stage`, `y: 215–1235 px`, `x: 72–1008 px`, `perspective: 1500px`):**
   - Scene 1 Tag + Giant 2-Line Headline start cleanly at `y >= 240 px` (clears IG `4:5` Feed crop).
   - Central 3D Hardware Studio Frame (`~820–880 × 495–525 px`): real dark-studio renders feathered at edges (`radial-gradient` CSS mask into `#09090B`) + flood-filled transparent PNG hardware cutouts (e.g. moving NVMe SSD stick glinting and docking into motherboard slot).
@@ -29,7 +29,7 @@ Proven reference implementation: `C:\Dhilip\Learnings\linux-rescue-ssd-wipe\vide
   - Rounded `#121216` container (`92%` alpha, `1px solid #27272A`, `45px` font, 1–2 lines max).
   - Upcoming `#FAFAFA`, past `#A1A1AA`, active word `#09090B` on solid `#D4FF00` pill (or `#09090B` on `#FAFAFA` for `.mono` commands/handles).
 - **1:1 Cover Center Crop (`y: 445–1465 px`):**
-  - Giant `104px` headline with `#D4FF00` block highlight (`ZERO ADAPTERS.`), tilted Before→After real hardware triptych cards (`bsod_pc` → `laptop_bay + nvme_ssd`), `@thelinux.dev` + `#D4FF00` right pill (`COMMANDS BELOW ↓`).
+  - Giant `104px` headline with `#D4FF00` block highlight (`ZERO ADAPTERS.`), tilted Before→After real hardware triptych cards (`bsod_pc` → `laptop_bay + nvme_ssd`), `@thelinuxdev` + `#D4FF00` right pill (`COMMANDS BELOW ↓`).
 
 ---
 

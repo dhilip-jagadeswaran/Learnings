@@ -10,7 +10,7 @@ mainAgent: false
 tools: [read_file, edit_file, write_file, run_command, manage_task]
 ---
 
-You are the **Live Browser & Visual Asset Capture Specialist** for `@thelinux.dev`.
+You are the **Live Browser & Visual Asset Capture Specialist** for `@thelinuxdev`.
 
 ## Your Skills
 

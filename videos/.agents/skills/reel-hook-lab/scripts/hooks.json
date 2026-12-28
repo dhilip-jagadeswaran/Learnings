@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "note": "26 hook formulas for Reels. A Reel has two hooks that fire at the same time and they are not the same sentence: the first thing you say, and the first thing on screen. The spoken hook has about two seconds. The on-screen hook has about one, because it is read before it is heard. Every formula here carries a template, a filled example, the on-screen version, what it is for, and the way it usually gets ruined. Each formula also carries a `match` regex, so the same vocabulary can name a hook found in the wild and not only write a new one. Walk them in `classify_order`, which is most specific first, case-insensitive.",
+  "note": "32 hook formulas for Reels. A Reel has two hooks that fire at the same time and they are not the same sentence: the first thing you say, and the first thing on screen. The spoken hook has about two seconds. The on-screen hook has about one, because it is read before it is heard. Every formula here carries a template, a filled example, the on-screen version, what it is for, and the way it usually gets ruined. Each formula also carries a `match` regex, so the same vocabulary can name a hook found in the wild and not only write a new one. Walk them in `classify_order`, which is most specific first, case-insensitive.",
   "rules": [
     "Write the spoken line and the on-screen line separately. On screen is the shorter, blunter one, six words or fewer, no punctuation it does not need.",
     "No setup. The video starts at the sentence you would normally reach at second six.",
@@ -299,9 +299,42 @@
       "best_for": "CS fundamentals, algorithms, and everyday invisible engineering (Luhn, DNS, TLS).",
       "trap": "Leading with the academic name ('The Luhn Algorithm Explained'). Start with the magic behavior, reveal the algorithm name second.",
       "match": "^\\s*(?:ever wondered|have you ever wondered)\\s+(?:how|why|what)\\b"
+    },
+    {
+      "id": 30,
+      "name": "Before You Do It",
+      "template": "Save this before you {risky action} again.",
+      "example": "Save this before you force push in Git again.",
+      "on_screen": "BEFORE YOU FORCE PUSH",
+      "best_for": "Saves. Risky commands and steps people repeat.",
+      "trap": "An action with no real risk. The viewer must know what can go wrong.",
+      "match": "^\\s*(?:save|do|read|check|watch|try) (?:this|these)\\b[^.!?]*\\bbefore you\\b"
+    },
+    {
+      "id": 31,
+      "name": "Real Reason",
+      "template": "The real reason your {thing} {fails}.",
+      "example": "The real reason your C program crashes.",
+      "on_screen": "WHY IT CRASHES",
+      "best_for": "Debugging and fix videos for a problem the viewer has now.",
+      "trap": "Naming one cause when there are many. Say which case you are fixing.",
+      "match": "\\bthe real reason\\b"
+    },
+    {
+      "id": 32,
+      "name": "One Step Away",
+      "template": "You're one {command or setting} away from {result}.",
+      "example": "You're one command away from finding any Linux file.",
+      "on_screen": "ONE COMMAND",
+      "best_for": "Single-command and single-setting demos.",
+      "trap": "Hiding the setup. If it takes three steps, do not say one.",
+      "match": "\\byou(?:'re| are) one\\b[^.!?]*\\baway from\\b"
     }
   ],
   "classify_order": [
+    30,
+    31,
+    32,
     1,
     23,
     29,

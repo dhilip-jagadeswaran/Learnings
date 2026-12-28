@@ -37,7 +37,7 @@ Style rotation: S1, S2, S3, S4, S5, S6 (no repeats back-to-back)
 
 ### 3. Write the CTA chain
 - Part N end card: `Next: Part N+1 - <specific question it answers>`.
-- Caption: `Follow @thelinux.dev for Part N+1: <topic>`.
+- Caption: `Follow @thelinuxdev for Part N+1: <topic>`.
 - Link the Reels natively where available; name the next part in the first line of the pinned comment.
 - Do not promise a part you have not scripted.
 

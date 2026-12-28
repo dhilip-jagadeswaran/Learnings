@@ -38,7 +38,7 @@ Apply [references/lexicon.md](./references/lexicon.md):
 - `/proc/cpuinfo` → "proc, cpu info" · `ls -li` → "L S, dash L I"
 - `a == b` → "A equals B" · `nlink == 0` → "link count equals zero"
 - `0x4000` → "hex four thousand" (or spell digits)
-- `@thelinux.dev` → "at the linux dot dev"
+- `@thelinuxdev` → "the Linux dev"
 
 ### 3. Generate and listen
 Synthesize, then check the first 15s, every acronym, and the last CTA. If a word is wrong, fix the lexicon entry (respell phonetically) and regenerate - don't accept it.

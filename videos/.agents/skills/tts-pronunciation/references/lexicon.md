@@ -147,7 +147,7 @@ Format: `spoken form` → `display form`. Capital letters hint at letter-by-lett
 ## Handles and CTAs
 | Spoken | Display |
 |---|---|
-| at the linux dot dev / at thelinux dot dev | `@thelinux.dev` |
+| the Linux dev / at thelinux dot dev | `@thelinuxdev` |
 | comment bytes | `Comment "BYTES"` |
 | link count equals zero | `nlink == 0` |
 | comment process | `Comment "PROCESS"` |

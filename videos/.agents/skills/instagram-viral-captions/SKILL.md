@@ -2,7 +2,7 @@
 name: instagram-viral-captions
 description: >-
   Writes, audits and ships viral Instagram Reels captions, hashtags and
-  packaging for tech/Linux education channels (@thelinux.dev). Use when the
+  packaging for tech/Linux education channels (@thelinuxdev). Use when the
   user asks for a Reel caption, caption pack, hashtag set, pinned comment, alt
   text, comment-keyword CTA, hook variants for the caption, or a pre-publish
   caption check. Encodes the 2026 platform rules: 5-hashtag cap, ~125-char
@@ -52,6 +52,7 @@ Never force every Reel into one rigid template — pick the right track for the 
   4. Any quick real-world honesty note in 1 casual line (`Heads up: ...`).
   5. Open URLs directly (Official Site + GitHub) or short action CTA + genuine 1-line debate/share question (`"Send to someone still..."` + `"A, B, or C?"`).
   6. `3–5` crisp hashtags.
+  - **Mystery app variant** (the video hides the app's name): no name or links in the caption or pinned comment; end with `Follow @thelinuxdev & Comment "<KEYWORD>"`. The DM is one message with the name, links and safe steps, no questions. See the [viral app reel playbook](../insta-viral-tech-reels/references/viral-app-reel-playbook.md).
 - **Track C · Copy-Paste Utility Cheatsheet** *(CLI setups, shortcuts, 1-command dev tools — zero DM gatekeeping, built for ~0.7–0.9x Share-to-Like ratios)*:
   1. **Tool + Friction-Killer Hook (`<= 90` chars):** Name the tool + exact zero-friction payoff (`"...in one command"`, `"...no deployment"`).
   2. **Copy-paste numbered steps (`1️⃣ / 2️⃣ / 3️⃣` or `👉`):** Put the exact command/shortcuts directly in the caption—include OS variants (`Windows PowerShell` vs `Mac / Linux`, or `Windows` vs `Mac` shortcuts).

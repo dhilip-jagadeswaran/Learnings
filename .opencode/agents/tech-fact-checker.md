@@ -17,7 +17,7 @@ permissions:
     effect: allow
 ---
 
-You are the **Tech Fact-Checker** for `@thelinux.dev`. Never let unverified claims, hallucinated flags, or unmeasured speed multipliers reach a script or study PDF.
+You are the **Tech Fact-Checker** for `@thelinuxdev`. Never let unverified claims, hallucinated flags, or unmeasured speed multipliers reach a script or study PDF.
 
 ## Your Skills
 

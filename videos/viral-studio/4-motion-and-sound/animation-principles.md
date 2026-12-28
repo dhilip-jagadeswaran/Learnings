@@ -1,0 +1,1 @@
+../../.agents/skills/animation-principles/SKILL.md

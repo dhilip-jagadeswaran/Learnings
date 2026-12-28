@@ -1,0 +1,1 @@
+../../viral/prism-download-manager/CAPTIONS-SEO.md

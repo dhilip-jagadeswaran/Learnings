@@ -1,0 +1,1 @@
+../../.agents/skills/insta-viral-tech-reels/references/cover-design.md

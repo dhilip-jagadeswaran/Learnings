@@ -2,12 +2,12 @@
 
 A reusable **100% faceless** technical content playbook powered by our installed
 skills (`insta-viral-tech-reels`, `hyperframes`, `hyperframes-registry`,
-`style-sampling`, `media-use`, `reverse-any-video`, `remotion-best-practices`,
-`remotion-best-practices`, `ffmpeg-video-editor`) and synced with `insta-viral-tech-reels`.
+`style-sampling`, `media-use`, `reverse-any-video`, `remotion-best-practices`, `ffmpeg-video-editor`) and synced with `insta-viral-tech-reels`.
 
 > **Golden Rule:** Never ship two consecutive Reels in the same visual grammar,
 > never open with raw `/paths` or a 3-item table of contents, and never hold a
 > static frame longer than **3.0 seconds** (`1.5–2.5s` target cadence).
+> **Exception:** [Education Studio](./education-studio/README.md) series keep one look and run 55 to 70 s.
 
 > **Artifact retention:** once a video is verified and delivered, keep only the
 > final MP4, the cover PNG, the source build files (HTML/JS/CSS/`build_video.py`),
@@ -27,12 +27,12 @@ skills (`insta-viral-tech-reels`, `hyperframes`, `hyperframes-registry`,
 - **Safe Stage, Typography & Contrast:**
   - Safe stage: `x: 76–940, y: 225–1225` (critical `s1` hooks `y >= 300`); no top timer bar; dimmed cards `opacity >= 0.45`; `>= 2px` SVG strokes; `>= 24px` card labels; `>= 22–24px` terminal text; `>= 44–56px` hook headlines; `1.5–2%` dark noise dither against `#070B14` banding (`#08050F` reserved for `S9`).
   - Karaoke bar (`y: 1245–1395`): `font-weight >= 700` (OLED halation guard), `#070B14` text on solid `#22D3EE`/`#F59E0B` pills OR `#070B14` dark backing pill + bright active keyword (**never** white text on solid `#F59E0B`).
-  - Cover Continuity (`1080×1920`, `1:1` safe center `y: 420–1500`): derive directly from Frame 0 (`y: 420–1225`).
+  - Cover Continuity (`1080×1920`, grid crops to `3:4`, `y: 240–1680`; text safest in `y: 420–1250`): derive directly from Frame 0 (`y: 420–1225`).
 - **Delivery Encoding (`libx264` + `48 kHz AAC`):**
   - `1080×1920`, `30 fps` CFR, `libx264 -preset slow -crf 18 -maxrate 10M -bufsize 20M -g 60 -keyint_min 30 -sc_threshold 0 -aq-mode 3`, filter `scale=1080:1920:in_range=full:out_color_matrix=bt709:out_range=tv,noise=alls=1.5:allf=t,format=yuv420p,setsar=1`, `-pix_fmt yuv420p -color_range tv -colorspace bt709 -color_primaries bt709 -color_trc bt709 -c:a aac -b:a 192k -ar 48000 -ac 2 -movflags +faststart`.
 - **Audio Chain:** Voice `85 Hz` HPF, `+2 dB @ 3 kHz`, `2.5:1` comp; BGM `1.8 kHz` LPF ducked RMS-relative **`-18 to -21 dB` below voice** (`-12 to -14 dB` gaps, `80ms/350ms`); cue-locked `(scene_id, cue_key)` SFX + `200–400 Hz` sub-harmonics; two-pass `loudnorm` (`I=-14:TP=-1.5:LRA=4` pre-AAC → verified **`-14.0 LUFS` ± 0.2**, **`<= -1.0 dBTP`**, `LRA <= 3.0 LU`).
 - **Carousels (`1080×1350`, `4:5` Portrait):** `80px` safety margins (`920×1190` usable area; keep Slide 1 core headline + `<svg>` + `Swipe →` inside **`920×1080`**, `y: 135–1215`, surviving both `3:4` grid crop and `1:1` previews), Slides 2–3 standalone re-entry hooks, copy-paste CLI Slide 9, DM-share Slide 10, attach subtle native IG music for **Reels tab** indexing.
-- **SEO & Funnel:** `<= 125`-char Line-1 hook + `300–800+` body, `<= 5` hashtags total (caption + comments), Display Name keywords, 3 Pinned Posts, Story share (preview uncovered), **Link a Reel**, Trial Reels (`1–3/day`, 24h eval).
+- **SEO & Funnel:** `<= 125`-char Line-1 hook + `300–800+` body, `<= 5` hashtags total (caption + comments), Display Name keywords, 3 Pinned Posts, Story share (preview uncovered), pinned comment to the next part, Trial Reels (`1–3/day`, 24h eval).
 
 ---
 

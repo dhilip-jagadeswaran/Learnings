@@ -6,7 +6,7 @@ The cover is the thumbnail in the grid and the Reels tab - it is the only frame 
 
 | Format | Size | Notes |
 |---|---|---|
-| Reels cover | 1080×1920 | centre 1080×1080 must read as a 1:1 crop |
+| Reels cover | 1080×1920 | the grid shows the centre 1080×1440 (3:4); keep text in x 65–1015, y 270–1250 |
 | Feed/carousel | 1080×1350 | 4:5 |
 | Story/thumbnail check | 360 wide | squint test at phone size |
 
@@ -51,7 +51,7 @@ Make 2–3 covers per video (A: question, B: number, C: contrast). Change the co
 ```
 
 ## Failure modes
-- Title cropped by the 1:1 grid crop.
+- Title cropped by the 3:4 grid crop.
 - 8-word headline that becomes unreadable at 32 px.
 - A busy screenshot as the background.
 - Mismatch between cover promise and video (kills retention).
@@ -63,7 +63,7 @@ Make 2–3 covers per video (A: question, B: number, C: contrast). Change the co
 
 - Problem headline in normal sentence case ("Your PC can't find Linux"), not all caps.
 - One hero image, `@thelinuxdev` bottom left, `Comment "<KEYWORD>"` button bottom right.
-- All inside the 1:1 crop. Compare with the last 2 or 3 covers before showing it.
+- All inside the 3:4 crop. Compare with the last 2 or 3 covers before showing it.
 
 ## Dual-Icon + Tool & Friction-Killer Lockup (Dev-Utility Pattern, 183K–630K Outliers)
 

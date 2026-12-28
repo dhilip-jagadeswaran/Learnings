@@ -4,6 +4,8 @@ For basic-to-mid "how X works" reels that must be understood on first watch.
 These are the creator's own review notes. Where they disagree with the fast-cut
 rules elsewhere in this skill, these win for explainers.
 
+**Making an Education Studio series episode?** `videos/education-studio/` wins: 55 to 70 s, no recap chart, no black background, no big headline.
+
 Worked example: `videos/education/linux-boot/` (scripts, captions, notes PDF).
 No performance data yet: check its 24h/72h numbers before calling it a winning format.
 
@@ -54,7 +56,7 @@ Start from `videos/education/c-compilation/scripts/render/` (`motion.js`, `motio
 ## Ask, cover, caption
 
 - Keyword always in quotes: `Comment "BOOT"` (voice, end card, caption, pinned comment).
-- Cover: problem headline, one hero image, `@thelinuxdev` bottom left, `Comment "BOOT"` button bottom right, inside the 1:1 crop.
+- Cover: problem headline, one hero image, `@thelinuxdev` bottom left, `Comment "BOOT"` button bottom right, inside the 3:4 grid crop.
 
 ## Notes PDF (what commenters get)
 

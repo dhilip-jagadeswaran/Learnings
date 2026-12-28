@@ -1,9 +1,15 @@
 # <Series> <number>: <the moment, in plain words>
 
+LOCKED-HOOK: <final first line>
+HOOK-KEYWORD: <main topic word in that line>
+CTA-KEYWORD: <WORD, same as in the caption and DM>
+
+<!-- video_tool.py check reads the three lines above: keep them plain, with no bullet or bold. -->
+
 - **One idea:** <the sentence they will tell a friend>
 - **Story shape:** <race, mystery, journey, disaster, cut open or size>. Last episode used: <shape>
 - **Length:** 55 to 70 s
-- **Keyword:** <WORD> gives <the notes>
+- **Notes offer:** `<WORD>` gives <the notes> (+ public link for teen accounts)
 
 ## First line: 3 versions
 

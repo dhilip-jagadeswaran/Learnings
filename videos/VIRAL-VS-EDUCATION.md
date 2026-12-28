@@ -5,7 +5,7 @@ Pick the mode first. **Viral** makes a stranger want something. **Education** ma
 | | Viral | Education |
 |---|---|---|
 | **Why they stop** | A pain, a loss or a wrong belief | Something they have lived that makes no sense |
-| **First line** | "Your download just died, at 99%!" | "Move 50 GB: one second. Copy it: minutes." |
+| **First line** | "Your download just died, at 99%!" | "Move fifty gigs on the same drive: one second. Copy it: minutes." |
 | **First frame** | The problem happening, big and close | A real place, already moving |
 | **Why they stay** | What is it? Will it work for me? | Why does that happen? |
 | **Story** | Pain, worse, reveal, proof, bonus, what is it called? | Moment, question, first answer, "but", turn, how it works, answer, back to the start |

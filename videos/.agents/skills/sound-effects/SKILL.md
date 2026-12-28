@@ -33,7 +33,6 @@ Everything else in the manifest is an alternative (`alt_categories` lists which 
 - **Music licence:** ask where the track came from and pass `--music-source "track, artist, link"` and `--music-license "..."`. Without them the run marks the music LICENCE NOT CONFIRMED; say so plainly.
 - **Credits:** every run writes `CREDITS.txt`, a paste-ready list of the sounds actually used and the music. Recommend it once: optional, for a YouTube, Instagram or TikTok description; CC0 needs no credit, but the list is proof of source if a platform flags the audio.
 - Measure the **exported MP4**, never the intermediate WAV.
-- Measure the **exported MP4**, never the intermediate WAV.
 
 ## 0. Licence check (during the edit, before you export)
 Sources change their terms, so check the current terms for **what this video actually uses**, every time, before the final export:

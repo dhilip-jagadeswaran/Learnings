@@ -8,7 +8,7 @@ Five episodes. Everyone has files, and most of these moments also happen on Wind
 
 | # | The moment | What it teaches | Shape | Keyword |
 |---|---|---|---|---|
-| **1** | Move a 50 GB folder: one second. Copy it: minutes. Same files. | A name and its data are separate | Race | MOVE |
+| **1** | Move a 50 GB folder on the same drive: about one second. Copy it: can take minutes. Same files. | A name and its data are separate | Race | MOVE |
 | **2** | You deleted a huge file. The disk is still full. | A file stays while a program has it open | Mystery | DELETE |
 | **3** | You plug in a USB drive. Windows gives it a letter. Linux doesn't. So where is it? | One tree, mounting | Journey | MOUNT |
 | **4** | This file is 0 bytes, but it is full of text. | `/proc`: the kernel writes it as you read | Cut open | PROC |
@@ -45,6 +45,7 @@ These use our finished OS scripts, with new openings.
 - Every episode must work alone. Most viewers start in the middle.
 - The number is a small tag, not the opening line.
 - End on a question that the next episode answers. Only promise an episode that has a script.
-- Have 3 episodes ready before posting the first, then post on fixed days.
-- After 3 episodes, look at the numbers. Continue, change the format, or stop.
+- Have 3 episodes ready before posting the first, then post on fixed days (2 episodes + 1 notes carousel per week).
+- Look at the numbers after 3 episodes, but **decide after 6** (with 7 days on episode 6) — three is too few. Use OS Ep 1 ("CPU at 100%. The mouse still moves.") as the 6th test episode.
+- Linked reels reportedly stopped on 28 October 2026; use a pinned comment and consistent series name instead.
 - One notes PDF per episode. The last one gives the whole set.

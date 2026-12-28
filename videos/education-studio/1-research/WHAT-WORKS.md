@@ -15,7 +15,7 @@ Checked on 28 December 2026. Views on Instagram pages were read that day, unless
 
 ## What the numbers say
 
-**1. Start from a moment people have lived.** This is the strongest pattern. Same account, same maker:
+**1. Start from a moment people have lived.** This is a promising pattern. Same account, same maker:
 
 | Few Shot reel | Views |
 |---|---|
@@ -32,13 +32,13 @@ Source: [their full list](https://fewshot.studio/flat/). The hits still teach ha
 
 **3. Say something that clashes, then ask.** The 18.5M reel opens: "Your phone screen reacts to the lightest brush of your finger and ignores a pen pressed as hard as you can." The question comes after. [Seven opening lines, word for word](https://getkeyframes.com/blogs/guides/reel-hooks-word-for-word).
 
-**4. A series brings more followers than single videos.**
+**4. A series may bring more followers than single videos.**
 - Nate Gaffney posted almost the same script twice. Alone: 3.5M views, 14K follows. As episode 1 of a series: about 1M fewer views, 58K follows. [Source](https://moderncreator.app/2026-11-15-nate-gaffney-one-instagram-series-got-me-967k-followers).
 - Arc Lab ended each part on a vote. Part 2 kept 70% of Part 1's views. [Source](https://arclabstudios.com/how-we-count.html). It is a story series, not education.
 
-**5. Sends matter most for reaching new people. Comments matter least.**
+**5. Sends matter most for reaching new people. Comments mattered less in two examples.**
 - Instagram's head names watch time, likes and sends as the top three signals. In one creator's data, a comment-for-link reel got 17,065 comments but stopped at 306K views, while his 13.4M reel had 2,156 comments. [Source](https://getkeyframes.com/blogs/guides/instagram-algorithm-2026).
-- In a study of 555 reels from one language teacher, saves, shares and longer videos went with more follows. Comments did not. [Study](https://doi.org/10.2139/ssrn.7452379).
+- In a study of 556 reels from one language teacher, saves, shares and longer videos went with more follows. Comments did not. [Study](https://doi.org/10.2139/ssrn.7452379).
 - So: keep the notes offer, but make the video worth **sending**.
 
 **6. Learning research agrees.** People learn more when extra decoration is removed, the important part is highlighted, and words and pictures arrive together. [Mayer, 2017](https://onlinelibrary.wiley.com/doi/10.1111/jcal.12197).

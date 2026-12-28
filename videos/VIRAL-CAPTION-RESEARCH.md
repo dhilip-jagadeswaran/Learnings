@@ -41,7 +41,7 @@
 | Recommendation Guidelines exclude: watermarked/low-res, visible borders, majority-text screens, engagement bait/clickbait, reposted content without material value | `[Official]` | same two posts, 2024 + 2026 |
 | **High video quality helps reach**; Edits→IG direct export gets priority processing; best results export 2K/HDR/60fps | `[Official]` | *Best camera and export settings for high-quality Instagram Reels*, creators.instagram.com/blog/best-camera-settings-instagram-reels, Apr 9 2026 |
 | Keywords in **content, caption, bio and hashtags** drive Search discovery | `[Official]` | *Tips for improving your reach*, creators.instagram.com/blog/tips-for-improving-your-reach, May 31 2023 |
-| Trial Reels: test on non-followers first (launched Dec 10 2024; expanded Jul 2025; schedulable Apr 2026; all public accounts ≥1K followers Dec 2026) | `[Official + Reported]` | about.fb.com Dec 10 2024; TechCrunch/CNET Dec 10 2024; SMT Jul 13 2025; thekeyword.co Dec 8 2026 |
+| Trial Reels: test on non-followers first (launched Dec 10 2024; expanded Jul 2025; schedulable Apr 2026; follower minimum disputed: 200 or 1K, check in the app) | `[Official + Reported]` | about.fb.com Dec 10 2024; TechCrunch/CNET Dec 10 2024; SMT Jul 13 2025; thekeyword.co Dec 8 2026 |
 | 3-minute Reels allowed (Jan 2025); 90-minute uploads being tested (Oct 2026) — but see length study below | `[Reported]` | Net Influencer Jan 22 2025; TechCrunch Oct 26 2026 |
 | Reels ≤3 min required for recommendations; monitor non-follower reach + Account Status | `[Official]` | *Tips for improving your reach*, May 31 2023 |
 | "Your Algorithm" controls (users tune their own recommendations) extended to main feed | `[Reported]` | The Verge / SMT, Jun 10 2026 |
@@ -69,7 +69,7 @@ Ordered by evidence strength, not folklore:
 - **Loop friendliness** (last frame rhymes with first) helps replays `[Opinion]` — but never sacrifice the CTA hold (~1.5s after last word) for a loop.
 
 ### 2.3 Packaging-level
-- **Cover:** survives the 1:1 grid crop (center square), title readable at 360px width, contains the topic keyword (Search indexes it via alt text).
+- **Cover:** survives the 3:4 grid crop (centre 1080×1440), title readable at 360px width, contains the topic keyword (Search indexes it via alt text).
 - **Alt text:** write real descriptions with the topic keywords — it feeds both accessibility and classification. `[Official-adjacent]`
 - **Export:** H.264 High, yuv420p bt709, +faststart, high bitrate (our pipeline already ≥35 Mbps for motion graphics) — matches the official quality guidance.
 

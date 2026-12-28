@@ -11,8 +11,8 @@ Single source of truth for spoken scripts, captions, pinned comments, replies, D
 - **Two-Voice Separation (`Andrew` kept separate):**
   - **Track A Conceptual & Beginner Explainers (`AI`, `DSA`, `OS Internals`):** `en-CA-LiamNeural` (`RATE = "+0%"`, `PITCH = "+0Hz"`, Microsoft Edge-TTS `WordBoundary` auto-sync). Verified in `ai-transformer-explainer/video-liam/AI-Next-Token-Visualizer-Explainer-Liam.mp4`.
   - **Track B Tool, Hardware Rescue & Command Reels:** `en-US-AndrewNeural` (`RATE = "+1%"` to `"+4%"`, `PITCH = "+0Hz"`), kept separate for punchy fast fixes.
-- **Steady Instagram Pace (`155–168 WPM`):** Keep Liam at `"+0%"` (`~155 WPM`, `~34%` natural clause breathing pauses for ESL comprehension) and Andrew at `"+1%"` to `"+4%"` for rapid tool/hardware fixes. Never drag at `"-5%"` where short-form scroll momentum dies.
-- **Calm Beginner Explainer (overrides Track A pace):** `en-CA-LiamNeural`, hook `+8%` `+6Hz`, body `-6%`. See `insta-viral-tech-reels/references/calm-explainer-playbook.md`.
+- **Steady Instagram Pace (`155–168 WPM`):** Keep Liam at `"+0%"` (`~155 WPM`, `~34%` natural clause breathing pauses for ESL comprehension) and Andrew at `"+1%"` to `"+4%"` for rapid tool/hardware fixes. Outside the calm explainer below, never go slower than `"+0%"`.
+- **Calm Beginner Explainer (overrides Track A pace; used for every Education Studio episode):** `en-CA-LiamNeural`, hook `+8%` `+6Hz`, body `-6%`. See `insta-viral-tech-reels/references/calm-explainer-playbook.md`.
 - **Verified Zero-Huskiness Clarity EQ (Never Over-Notch or Pitch-Shift):**
   - **Liam Learning Preset:** `highpass=f=115,equalizer=f=200:width_type=h:width=160:g=-2.5,equalizer=f=3200:width_type=h:width=1400:g=2.4,lowpass=f=10500,acompressor=threshold=-18dB:ratio=2.3:attack=5:release=60` before `loudnorm=I=-14:TP=-1.5:LRA=4`.
   - **Andrew Tech Preset:** `highpass=f=110,equalizer=f=210:width_type=h:width=160:g=-1.8,equalizer=f=3200:width_type=h:width=1500:g=2.2` before `loudnorm=I=-14:TP=-1.5:LRA=4`.
@@ -40,6 +40,6 @@ Run `python3 .agents/skills/ig-human/detect.py` on drafts and `humanize.py --rep
 - **Hashtags:** `<= 5` targeted topic tags at the bottom (never `#viral`, `#fyp`, `#reels`).
 
 ## 5. Mandatory Pre-Ship Quality Gates
-- **Voiceover & Hooks:** `hook_lint.py >= 85`, `reel-hook-lab/scripts/hookscore.py >= 60`, `reel-hook-lab/scripts/beats.py` (beat 1 `<= 3s` or `< 10` words; no static beats `> 4s`), `ig-human/detect.py` (`SLOP DENSITY 100`, `FINGERPRINT 100`, target `>= 70 PASS`).
+- **Voiceover & Hooks:** `hook_lint.py >= 85`, `reel-hook-lab/scripts/hookscore.py >= 65`, `reel-hook-lab/scripts/beats.py` (beat 1 `<= 3s` or `< 10` words; no static beats `> 4s`), `ig-human/detect.py` (`SLOP DENSITY 100`, `FINGERPRINT 100`, target `>= 70 PASS`).
 - **Captions:** `caption_lint.py --strict 100/100` + `instagram-viral-captions/scripts/caption.py` (visible fold check, `1` ask) + `ig-human/detect.py` (`0` em dashes, `0` emoji-bullets).
 - **Profile & Retention Audits:** Monthly `ig-growth` profile check (`rubric.json`) + `reel-analytics-loop` outlier/send analysis once a month using live insights.

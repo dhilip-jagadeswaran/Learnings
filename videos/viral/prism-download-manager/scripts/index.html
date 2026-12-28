@@ -1,0 +1,19 @@
+<!doctype html><meta charset="utf-8">
+<style>
+@font-face{font-family:Sora;font-weight:800;src:url(/fonts/sora-latin-800-normal.woff2)}
+*{margin:0;box-sizing:border-box}
+body{width:1080px;height:1920px;overflow:hidden;background:#06060b;color:#fff;font-family:Sora;font-weight:800;position:relative}
+canvas#gl{position:absolute;inset:0;width:1080px;height:1920px}
+#text{position:absolute;left:80px;top:270px;width:860px;height:330px}
+.chunk{position:absolute;inset:0;display:flex;flex-wrap:wrap;align-content:flex-end;column-gap:24px;font-size:98px;line-height:1.14;letter-spacing:-.045em}
+.chunk span{white-space:nowrap;padding-bottom:8px}
+.chunk .g{background:linear-gradient(90deg,#ff5f6d,#ffb02e 30%,#3ddc97 58%,#37b6ff 80%,#9b7bff);-webkit-background-clip:text;color:transparent}
+.chunk .r{color:#ff4b55}
+#note,#handle{position:absolute;left:84px;font-size:34px;letter-spacing:-.01em;color:#d5d9ea}
+#note{top:616px}#handle{top:1440px;left:0;width:1080px;text-align:center;color:#fff}
+#text .r{color:#ff9aa2!important;background:none!important;-webkit-text-fill-color:#ff9aa2}
+#text .chunk{filter:drop-shadow(0 3px 10px rgba(4,3,20,.55))}
+</style>
+<canvas id="gl"></canvas><div id="text"></div><div id="note"></div><div id="handle">@thelinuxdev</div>
+<script type="importmap">{"imports":{"three":"/nm/three/build/three.module.js","three/addons/":"/nm/three/examples/jsm/"}}</script>
+<script type="module" src="/scene.js"></script>

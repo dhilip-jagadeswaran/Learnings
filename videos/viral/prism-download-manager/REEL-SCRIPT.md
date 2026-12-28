@@ -1,3 +1,14 @@
+# V5 (current): mystery app, comment to DM
+
+LOCKED-HOOK: Your download just died, at ninety-nine percent!
+CTA-KEYWORD: APP
+
+Own look: deep colour that changes with the story, light rays, a glass "?" cube. Story: 99% dies, what IDM is, pay after 30 days, the free app, real screens, comment. Never show or say the app's name. Lines: `scripts/voice.py`. Scenes: `scripts/scene.js`. Music: Mixkit #702. App screenshots: Prism repository (MIT), logo painted over. IDM screenshots: internetdownloadmanager.com. Rebuild from `scripts/`: `voice.py`, `align.py`, `mix.py`, `render.py --video OUT --audio _tmp/audio/mix.wav`.
+
+The V1 to V3 script is below, for reference.
+
+---
+
 # Reel Script — "Free Open-Source IDM Alternative: Live Prism Walkthrough" (`@thelinux.dev` · 51.5 s)
 
 - **Status:** `READY FOR RENDER`

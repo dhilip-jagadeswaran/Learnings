@@ -1,0 +1,15 @@
+<!doctype html><meta charset="utf-8">
+<style>
+@font-face{font-family:Bric;font-weight:800;src:url(/nm/@fontsource/bricolage-grotesque/files/bricolage-grotesque-latin-800-normal.woff2)}
+*{margin:0;box-sizing:border-box}
+body{width:1080px;height:1920px;overflow:hidden;font-family:Bric;font-weight:800;position:relative}
+#under,#over,canvas#gl,#text{position:absolute;inset:0;width:1080px;height:1920px}
+#text{top:215px;left:70px;width:890px;height:430px}
+.chunk{position:absolute;inset:0;display:flex;flex-wrap:wrap;align-content:center;justify-content:center;column-gap:26px;row-gap:4px;font-size:122px;line-height:1.08;letter-spacing:-.035em;text-align:center}
+.chunk span{display:inline-block;white-space:nowrap}
+.chunk .k{padding:0 26px 10px;border-radius:26px}
+#handle{position:absolute;left:0;width:1080px;bottom:330px;text-align:center;font-size:44px;letter-spacing:-.01em;color:#15171c}
+</style>
+<div id="under"></div><div id="over"></div><canvas id="gl"></canvas><div id="text"></div><div id="handle">@thelinuxdev</div>
+<script type="importmap">{"imports":{"three":"/nm/three/build/three.module.js","three/addons/":"/nm/three/examples/jsm/"}}</script>
+<script type="module" src="/scene.js"></script>

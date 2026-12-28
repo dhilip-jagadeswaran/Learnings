@@ -1,56 +1,62 @@
-# Instagram Caption, Pinned Comment, Open Links & SEO (`@thelinux.dev` · 48.6 s)
+# Captions & SEO (V5, comment to DM)
 
-> **Open-Distribution Policy:** Both official links (`https://prismdl.site/` and `https://github.com/FortoGraphy/prism-download-manager`) are shared publicly in **Section 1 (Post Caption)** and **Section 2 (Pinned First Comment)** — zero comment-gate or DM-only links.
+The app's name and links stay out of the video, caption, cover and pinned comment. They go only in the DM.
 
----
-
-## 1. Reel Post Caption
+## Caption
 
 ```text
-Still paying for IDM? 32-lane Prism isn't paywalled, just free!
-Prism Download Manager v1.4.3 is open-source and runs on Windows, macOS + Linux.
+Your download died at 99%? That's why people pay for IDM.
 
-Your 20 GB download drops at 90% in Chrome. You're back to zero. This MIT tool replaces one slow stream with real control:
--> Splits files across up to 32 parallel lanes (up to 60.9 vs 4.0 MiB/s on throttled mirrors)
--> Auto-catches Chrome + Firefox 140+ links and grabs video or MP3 from 1,800+ sites
--> Resumes at the exact byte if your Wi-Fi drops on HTTP Range servers
--> Searches Hugging Face AI models and verifies SHA-256 automatically
+IDM (Internet Download Manager) splits a big file into parts, so it finishes faster. But after 30 days, you have to pay. This app does the same main job for free:
 
-One catch: the Windows .exe isn't signed, so check SHA-256 on GitHub Releases before clicking Run anyway.
+-> Splits one file into up to 32 parts
+-> Carries on after your Wi-Fi drops
+-> Catches downloads from Chrome
+-> Saves a video, or just its sound
+-> Windows, Mac and Linux, zero ads
 
-Download here: https://prismdl.site/
-GitHub: https://github.com/FortoGraphy/prism-download-manager
+Heads up: speed and resume depend on the website too.
 
-I pinned both links in the comments too. Tell me below: are you sticking with a paid manager or switching to Prism? Follow @thelinux.dev for honest dev tools.
+Know someone who still pays for IDM? Send them this.
 
-#OpenSource #AI #Linux #Productivity #TechTools
+Follow @thelinuxdev & Comment "APP" and I'll send you the app link and the safe steps.
+
+#IDM #FreeSoftware #Windows
 ```
 
----
-
-## 2. Pinned First Comment (0 Hashtags)
+## Pinned comment
 
 ```text
-Grab Prism Download Manager v1.4.3 (free, MIT, Win / Mac / Linux):
-Site: https://prismdl.site/
-GitHub: https://github.com/FortoGraphy/prism-download-manager
-
-Quick install tip: the Windows .exe is unsigned, so compare its SHA-256 against SHA256SUMS.txt on GitHub Releases first.
-
-Still using IDM, Chrome's built-in downloader, or switching to Prism? Follow @thelinux.dev for more open-source tools.
+What's the biggest file you ever lost at 99%? 😅 Comment "APP" and I'll DM you the link.
 ```
 
----
+## DM reply (one message, no questions)
 
-## 3. Open Distribution Details, 3 IG Topics & Alt Text
-
-- **Open Distribution Summary (No DM Gate):** All viewers get immediate access to `https://prismdl.site/` and `https://github.com/FortoGraphy/prism-download-manager` directly in the Post Caption and Pinned First Comment. Reference notes (`PRISM-Honest-Pack.md`, `benchmark-card.md`, `install-safety.md`, `resume-notes.md`) live in `deliverables/PRISM/`.
-- **3 Topics:** `Computers & Technology`, `Software & Apps`, `Artificial Intelligence`
-- **Reel Alt Text:**
 ```text
-Spectral Prism Showcase Reel by @thelinux.dev contrasting the classic paid Windows-only Internet Download Manager (IDM 6.38) UI and stalled single-lane Chrome against free, open-source Prism Download Manager v1.4.3 across Windows, macOS, and Linux. Full-width live desktop app footage with optical prism rays and borderless blue-pop captions demonstrates selecting an Ubuntu ISO download, viewing the Speed tab and 16-segment Connections lanes (configurable up to 32 parallel lanes, reaching 60.9 vs 4.0 MiB/s on throttled mirrors while line rate still caps), auto-catching links in Chrome and Firefox 140+ plus saving clean video or MP3 audio from 1,800+ sites like YouTube, X, and Instagram via yt-dlp, pausing and resuming from the exact byte at 94% on HTTP Range servers, searching Hugging Face AI models with built-in SHA-256 verification, and checking the unsigned Windows installer SHA-256 hash on GitHub Releases, closing with official links below and Follow @thelinux.dev.
+Here's the app from the reel 👇
+
+It's called Prism. Free, open source, and it runs on Windows, Mac and Linux.
+
+Website: https://prismdl.site/
+Download: https://github.com/FortoGraphy/prism-download-manager/releases/latest
+
+Safe steps for Windows:
+1. Use only these two links. Copies on other sites can be fake.
+2. Download the file ending in x64-setup.exe, but don't open it yet.
+3. Open Terminal in that folder and run: certutil -hashfile FILENAME SHA256
+4. Compare the code with SHA256SUMS.txt on the download page. If it's different, delete the file.
+5. If it matches, install it. Windows may show a blue warning, since the installer isn't signed.
+6. Add the browser add-on from the app's settings, so it can catch your downloads.
+
+Follow @thelinuxdev for more free apps like this.
 ```
-- **Cover Alt Text:**
-```text
-Square-safe 1:1 Reel cover for @thelinux.dev featuring the headline "STOP PAYING FOR IDM / MEET FREE PRISM" above a side-by-side comparison of the classic paid Windows-only IDM 6.38 window (crossed out) upgraded into Prism Download Manager v1.4.3 at 70.8 MB/s with optical prism light rays, highlighting 32 parallel lanes, AI models, 1,800+ sites, and free MIT support for Windows, macOS, and Linux.
-```
+
+## Alt text
+
+Reel: A download fails at 99% and falls back to zero. IDM is explained with its real windows, then asks for payment after 30 days. A glowing mystery cube does the same job for free, with real screens of the app.
+
+Cover: The words "Download died?" above a broken red 99% progress bar on a dark red background.
+
+## Topics
+
+Computers & Technology, Software & Apps, Tech Tips

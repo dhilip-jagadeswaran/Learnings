@@ -1,0 +1,29 @@
+=== STEP 1: FOLLOW CHECK (send first if not following) ===
+
+Hey! Saw your "LINUX" comment 🐧
+
+Quick check before I send it over: have you followed this page yet?
+
+Hit Follow first, then tap "Followed" (or reply "Done") and I'll send the app link + safe PDF steps right away.
+
+[Button: Followed, send it!]
+
+=== STEP 2: FINAL DM REPLY (send after follow is confirmed) ===
+
+Hey! Here's what I promised 🐧
+
+The app is called hop. It's free, and it puts Linux next to Windows with no USB stick.
+
+App: https://github.com/Arjun-Ingole/hop
+Safe steps (PDF): https://drive.google.com/file/d/1RlLVskqRHJv34Vl5VVzJKgVWS0GP3kDH/view?usp=sharing
+
+Before you start:
+1. Back up your files
+2. Save your BitLocker key
+3. Never pick "Erase disk" or "Use entire disk"
+
+Careful with Undo: it can delete every Linux system and its files on that disk.
+
+I didn't make the app and haven't tested it myself, so please read the guide first.
+
+Which Linux will you try?

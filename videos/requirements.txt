@@ -1,0 +1,36 @@
+# Everything the viral and education studios need. Run from Learning/videos, with Python 3.11:
+#
+#   python3.11 -m venv ~/.venvs/reel
+#   ~/.venvs/reel/bin/pip install -r requirements.txt
+#   ~/.venvs/reel/bin/playwright install chromium
+#   npm install                                  # three.js and fonts, from package.json (pip cannot install these)
+#
+# Also install, outside pip:
+#   ffmpeg with h264_nvenc   needs an NVIDIA card and a working driver; used by the 3D render.py
+#   Node.js 22               for npm install
+#
+# Not included: google-adk, for the code samples in education/adk only.
+
+# CPU build of torch: align.py runs on the CPU, and the default Linux build downloads gigabytes of CUDA files
+--extra-index-url https://download.pytorch.org/whl/cpu
+
+# Voice, render and cover
+edge-tts==7.4.3
+numpy==2.4.6
+pillow==13.0.0
+playwright==1.66.1
+
+# Word timing (align.py)
+torch==2.6.0
+torchaudio==2.6.0
+
+# Whisper: speech check of the finished video. The small.en model downloads on first use
+faster-whisper==1.2.1
+
+# Sound pass, and the older 2D build scripts
+scipy==1.17.1
+matplotlib==3.11.2
+imageio-ffmpeg
+
+# Notes PDF
+markdown==3.11.5

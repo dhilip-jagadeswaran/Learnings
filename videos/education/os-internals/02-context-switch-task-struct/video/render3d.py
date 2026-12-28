@@ -8,7 +8,7 @@ from playwright.sync_api import sync_playwright
 ROOT = Path(__file__).resolve().parent
 BUILD = ROOT / "build"
 PREVIEW = BUILD / "preview3d"
-NM_DIR = ROOT.parents[3] / "viral" / "linux-no-usb" / "scripts" / "_tmp" / "node_modules"
+NM_DIR = ROOT.parents[3] / "node_modules"  # shared: run npm install in videos/
 GOP, SUB = 60, 4
 TYPES = {".js": "text/javascript", ".html": "text/html", ".json": "application/json", ".woff2": "font/woff2", ".jpg": "image/jpeg", ".png": "image/png"}
 ICD = "/usr/share/glvnd/egl_vendor.d/10_nvidia.json"

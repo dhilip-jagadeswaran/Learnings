@@ -25,7 +25,7 @@ from playwright.sync_api import sync_playwright
 ROOT = Path(__file__).resolve().parent
 WIDE = "--wide" in sys.argv  # 1920x1080 YouTube cut instead of the 1080x1920 reel
 W, H = (1920, 1080) if WIDE else (1080, 1920)
-NM = ROOT / "_tmp" / "node_modules"
+NM = ROOT.parents[2] / "node_modules"  # shared: run npm install in videos/
 PREVIEW = ROOT / "_tmp" / "preview"
 GOP = 60
 TYPES = {".js": "text/javascript", ".html": "text/html", ".json": "application/json", ".css": "text/css", ".woff2": "font/woff2", ".woff": "font/woff"}

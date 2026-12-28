@@ -1,0 +1,14 @@
+{
+  "name": "thelinuxdev-videos",
+  "private": true,
+  "description": "three.js and fonts shared by every 3D reel. Python packages are in requirements.txt.",
+  "dependencies": {
+    "@fontsource/bricolage-grotesque": "6.0.1",
+    "@fontsource/cascadia-mono": "6.0.0",
+    "@fontsource/inter": "6.0.0",
+    "@fontsource/jetbrains-mono": "6.0.0",
+    "@fontsource/libre-franklin": "6.0.0",
+    "@fontsource/sora": "6.0.0",
+    "three": "0.188.0"
+  }
+}

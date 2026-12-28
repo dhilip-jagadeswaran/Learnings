@@ -6,6 +6,7 @@ from PIL import Image, ImageDraw
 from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parent
+NM = ROOT.parents[2] / "node_modules"  # shared: run npm install in videos/
 PREVIEW = ROOT / "_tmp" / "preview"
 GOP, SUB = 60, 4
 TYPES = {".js": "text/javascript", ".html": "text/html", ".json": "application/json", ".woff2": "font/woff2", ".jpg": "image/jpeg", ".png": "image/png"}
@@ -16,7 +17,7 @@ if os.path.exists(ICD):
 
 def serve(route):
     path = route.request.url.split("reel.local", 1)[1].split("?")[0]
-    f = ROOT / "_tmp/node_modules" / path[4:] if path.startswith("/nm/") else ROOT / path.lstrip("/")
+    f = NM / path[4:] if path.startswith("/nm/") else ROOT / path.lstrip("/")
     route.fulfill(body=f.read_bytes(), content_type=TYPES.get(f.suffix, "application/octet-stream")) if f.is_file() else route.fulfill(status=404, body="")
 
 

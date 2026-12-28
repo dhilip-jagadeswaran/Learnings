@@ -23,7 +23,7 @@ from PIL import Image, ImageDraw
 from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parent
-NM = ROOT.parent / "_tmp" / "node_modules"
+NM = ROOT.parents[3] / "node_modules"  # shared: run npm install in videos/
 PREVIEW = ROOT.parent / "_tmp" / "wakes" / "preview"
 TYPES = {".js": "text/javascript", ".html": "text/html", ".json": "application/json", ".css": "text/css",
          ".woff2": "font/woff2", ".woff": "font/woff"}

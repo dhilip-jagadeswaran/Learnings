@@ -17,7 +17,7 @@ NOTES = Path(__file__).resolve().parent
 EP = NOTES.parent
 SCRIPTS = EP / "scripts"
 OUT_DIR = NOTES / "posters"
-NM = SCRIPTS / "_tmp" / "node_modules"
+NM = SCRIPTS.parents[2] / "node_modules"  # shared: run npm install in videos/
 
 sys.path.insert(0, str(SCRIPTS))
 import render  # noqa: E402

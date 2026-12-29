@@ -50,6 +50,16 @@ Chromium). Worked code: `videos/education/linux-boot/scripts/` (`render.py`,
 - After encoding, make a contact sheet from the MP4 itself: `-vf "fps=1/8,scale=270:480,tile=6x2"`.
 - Frame checks do not prove motion or voice. Say so.
 
+## Lessons from the OpenCode reels (2D canvas)
+
+- **Check the finished MP4 at one frame per second**, not only previews. V5 was once rendered from an old scene file, and only the finished video showed it.
+- **Check the hook at 10 frames per second.** V6 had a white word on a cream background for a moment before the red arrived. Change the background before the first word of the new caption.
+- Preview each scene with one caption line and with two. Two lines are where overlaps happen; scale the scene down or put a plate behind the words.
+- Official clips: crop to the exact lines being spoken. A full screen shrunk to phone width cannot be read.
+- Give a second speaker a different voice, a phone-line filter and a clear label.
+- Listen for dead silence between lines. Keep it only where the story needs a stop.
+- Keep generated scenes and hand edits apart. If a script writes `scene.js`, running it again removes hand edits.
+
 ## Layout traps
 
 - Keep real letter case in the source; CSS `text-transform` hides it.

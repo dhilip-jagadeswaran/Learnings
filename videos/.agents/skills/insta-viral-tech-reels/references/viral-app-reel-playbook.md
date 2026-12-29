@@ -31,6 +31,33 @@ Use this for "free app that replaces a paid one" and other tool reels that end i
 | 41.7 | **Ask** | Comment app, and I'll send you the link. | "APP" typed, DM card arrives |
 | 44 to 49 | Send and follow | Send this to a friend still paying for IDM. | Share card, Follow button |
 
+## Second shape: sell the problem and the product
+
+Use this when the product is the story and its name can be shown. Built for OpenCode V6 after five rejected or replaced versions. **It has no view numbers yet, so it is a creator-approved direction, not a proven winner.**
+
+| Time | Job | OpenCode V6 |
+|---|---|---|
+| 0 to 5 s | A lived failure and its cause | 45 minutes gone, the AI had one question |
+| 5 to 8 s | **Name the product**, real logo | "It's called OpenCode" |
+| 8 to 16 s | What it is in one line, then proof | Official clip, real GitHub page and stars |
+| 16 to 34 s | Features that fix **the same failure** | Pocket, link, tap allow, call, tests pass |
+| 34 to 41 s | The viewer's doubt, then the honest catch | "Can a stranger get in?", laptop stays awake |
+| 41 to 48 s | Comment, then send | POCKET gives the GitHub link and setup |
+
+- **Hide the name or show it:** hide it when "same job, for free" is the surprise. Show it when the features are the surprise. Hiding it in OpenCode V5 sold the problem and left the product out.
+- **One object carries both halves.** The 0% bar from the hook must reach 100% because of the product.
+- **Story test, before any voice or drawing:** Would this really happen? Does each line cause the next? Could a stranger say what the product does after one watch? If not, rewrite.
+- **Show the creator the full voice script first.** Most of our lost time was finished videos built on a story they did not believe.
+
+### Why the earlier OpenCode versions were turned down
+
+| Version | Creator's reason | Rule |
+|---|---|---|
+| V3 | Hooks were not clear | One problem, in plain words |
+| V4 | The 10 minute demo was hard to believe | Pick a moment viewers have lived |
+| "Get up" storyline | "Does not make sense" | Open on the failure, not on advice |
+| V5 | Sold the problem, not OpenCode | Name, explain and prove the product by about 15 s |
+
 ## Hook rules
 
 1. Open on a **failure the viewer has lived**, already happening in frame 0. No intro, name or logo.
@@ -104,4 +131,5 @@ Use this for "free app that replaces a paid one" and other tool reels that end i
 
 | Reel | Date | Views | Skip rate | Avg watch | Sends | Comments | Lesson |
 |---|---|---|---|---|---|---|---|
-| Prism V5 | 2026-12-28 | 2.4k+ (same day, creator) | ? | ? | ? | ? | First use of this structure |
+| Prism V5 | 2026-12-28 | 2.4k+ (same day, creator); about 3.3k (2026-12-29, creator) | ? | ? | ? | ? | First use of this structure |
+| OpenCode V6 | built 2026-12-29 | ? | ? | ? | ? | ? | Problem plus named product. Add numbers after posting |

@@ -51,6 +51,11 @@ Write the script as a table with seconds. All must be yes:
 - [ ] Does the full answer come after 75% of the video?
 - [ ] Would someone send this to a friend with "did you know this?"
 - [ ] Can someone who has never used Linux follow it?
+- [ ] Would this moment really happen, and does each line cause the next?
+- [ ] Does the answer explain the same moment the first frame showed?
+- [ ] Has the creator said yes to the full voice script?
+
+The last three come from the OpenCode reels, where finished videos were turned down because the story was hard to believe. See the [viral app playbook](../../viral-studio/2-story/viral-app-reel-playbook.md#why-the-earlier-opencode-versions-were-turned-down).
 
 ## Covers, sends and Instagram rules
 

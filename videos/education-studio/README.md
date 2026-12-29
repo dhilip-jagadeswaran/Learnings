@@ -15,7 +15,7 @@ For each step, [the skills page](../STUDIO-SKILLS.md) says which skill to open.
 1. **Learn:** read [what works](./1-research/WHAT-WORKS.md) and [age groups](./1-research/AGE-GROUPS.md) once.
 2. **Pick:** take the next episode from the [series plan](./4-series/SERIES-PLAN.md).
 3. **Write:** copy the [episode template](./4-series/EPISODE-TEMPLATE.md) into `videos/education/<slug>/REEL-SCRIPT.md` (fill in the three lines at the top; `video_tool.py check` needs them). Follow the [retention plan](./2-retention/RETENTION-PLAN.md) and take the first line from [hooks and re-hooks](./2-retention/HOOKS-AND-REHOOKS.md).
-4. **Check facts:** every claim needs a source before the voice is made.
+4. **Check facts:** every claim needs a source before the voice is made. Then the creator approves the full voice script.
 5. **Draw 3 stills** in the [series look](./3-look/SERIES-LOOK.md): the hook, the middle, the answer. The creator approves these before the full video is built.
 6. **Build:** voice first, then every picture on its spoken word. Use the [sound plan](./5-build/SOUND-PLAN.md), [calm explainer guide](./5-build/calm-explainer-playbook.md), [animation](./5-build/animation-principles.md), [sound effects](./5-build/sound-effects.md) and [voice](./5-build/voice.md) guides.
    - **New PC:** install everything in [requirements.txt](../requirements.txt) first.
@@ -26,6 +26,7 @@ For each step, [the skills page](../STUDIO-SKILLS.md) says which skill to open.
      4. In `mix.py`, replace every sound cue; follow the [sound plan](./5-build/SOUND-PLAN.md) (no constant music in education episodes).
      5. In `render.py`, update the hardcoded cover filename.
      6. Rewrite the scenes (reuse the warehouse from `linux-move-vs-copy/scripts/look/scene.js` for Files). three.js and the fonts come from the shared `videos/node_modules`.
+   - **Before showing it:** view the finished MP4 at one frame per second, and the first 3 seconds at 10 frames per second. See [render lessons](./5-build/render-learnings.md).
 7. **Post:** use the [caption formulas](./5-build/caption-formulas.md). Notes go to people who comment the keyword, plus a public link for teen accounts.
 8. **Learn:** after 24 h, 72 h and 7 days, read the graph with the [retention plan](./2-retention/RETENTION-PLAN.md#after-posting-read-the-graph) and change one thing in the next episode.
 

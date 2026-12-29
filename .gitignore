@@ -27,3 +27,17 @@ session-*.md
 **/premaster.wav
 **/master.wav
 
+# Other people's source videos, transcripts and extracted clip frames (keep local)
+**/viral/_source/
+**/scripts/clips/
+**/voice-samples/
+**/__MACOSX/
+**/look/_tmp/
+
+# Downloaded brand kits and reference shots (get them again from the official site)
+**/scripts/media/brand/
+**/scripts/media/brand.zip
+**/scripts/media/press.html
+**/scripts/ref/
+**/research/page*.png
+**/research/sheet.jpg

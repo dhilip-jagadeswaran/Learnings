@@ -16,6 +16,8 @@ python3 videos/.agents/skills/reel-hook-lab/scripts/hookscore.py --hook "YOUR HO
 
 The score catches weak wording. It cannot predict views. The creator decides.
 
+`hook_lint` wants 85, but the Prism hook, our best reel so far, scores 83. If a clear, natural line lands just under, keep it and say so. Never bend the words to reach a number. A high score does not prove the story makes sense either: OpenCode V4 passed, and the creator still did not believe it.
+
 ## Our two reference hooks
 
 | | Prism | Linux No USB |

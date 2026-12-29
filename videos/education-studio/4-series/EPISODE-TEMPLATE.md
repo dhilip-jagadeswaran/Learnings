@@ -39,3 +39,5 @@ CTA-KEYWORD: <WORD, same as in the caption and DM>
 | | | |
 
 Then run the [script test](../2-retention/RETENTION-PLAN.md#before-building-the-script-test).
+
+**Creator's yes on the voice script:** <date, or not yet>. Do not make the voice before this.

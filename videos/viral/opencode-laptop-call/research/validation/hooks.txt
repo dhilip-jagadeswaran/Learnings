@@ -1,0 +1,9 @@
+Your AI is working. Why are you still sitting there?
+Your code broke. Can 1 phone call help?
+You left for lunch. Your AI stopped after 1 minute!
+You went to lunch. Your AI got stuck in 1 minute!
+Your AI got stuck 1 minute after you left!
+Your AI stopped 1 minute after you left. Why?
+Why is your AI stuck 1 minute after you left?
+Your AI is not working. It's stuck on 1 question!
+Lunch took 45 minutes. Your AI worked for 1!

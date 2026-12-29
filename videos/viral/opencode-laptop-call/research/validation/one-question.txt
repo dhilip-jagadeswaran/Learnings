@@ -1,0 +1,12 @@
+Your AI got stuck. Not 1 line done!
+You asked it to build a login page, then went to lunch.
+It had one question. Google login, or email?
+45 minutes later, it's still waiting.
+Now, same lunch. But this time, your phone buzzes.
+Google, or email? You tap Google.
+You eat. It builds.
+You walk back, and your login page is ready.
+This is OpenCode. The AI runs on your laptop. Your phone is the remote.
+Run one command, then scan the QR code.
+The catch? Your laptop must stay awake.
+Send this to a friend whose AI got stuck at lunch.

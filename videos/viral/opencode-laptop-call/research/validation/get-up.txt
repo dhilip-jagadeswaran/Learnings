@@ -1,0 +1,10 @@
+Your AI is working. Why are you still sitting there?
+Because it might stop, and ask you something.
+So take it with you.
+Hey, can you fix the failing checkout tests? Sure.
+I want to edit one file. Okay to go ahead?
+Yes, allow it once.
+Fixed. All 15 checkout tests pass.
+This is OpenCode. Your computer does the work.
+Run one command, scan the code, and leave the laptop on.
+Send this to a friend who never leaves their desk.

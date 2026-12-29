@@ -1,0 +1,13 @@
+You left for lunch. Your AI stopped after 1 minute!
+It had one question. Can I edit this file?
+You come back 45 minutes later. Nothing is done.
+Now, same lunch. But this time, your phone buzzes.
+Can I edit this file? Allow once.
+You keep eating. It keeps working.
+Want to change the plan? Call it, and just talk.
+You walk back. All 15 tests pass.
+This is OpenCode, on your own laptop.
+One command, one scan, and your phone is connected.
+But keep the laptop plugged in and awake. If it sleeps, this stops.
+Comment POCKET for the setup.
+Send this to a friend whose AI stopped at lunch.

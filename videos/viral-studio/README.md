@@ -8,7 +8,7 @@ For each step, [the skills page](../STUDIO-SKILLS.md) says which skill to open. 
 
 ## Make a new reel
 
-1. **Watch** [Prism](./reference-videos/1-prism-mystery-app.mp4) and look at its [storyboard](./reference-videos/1-prism-storyboard.jpg).
+1. **Pick a reference.** Choose one main video from the [ten viral references](./reference-videos/internet/README.md), read its note and watch it. Keep its structure, borrow one or two parts from others, and add one new idea. Do not invent the structure from zero.
 2. **Hook:** [how we build hooks](./1-hooks/HOW-WE-BUILD-HOOKS.md), then [hook starters](./1-hooks/tech-hook-starters.md) and [re-hook lines](../education-studio/2-retention/HOOKS-AND-REHOOKS.md#re-hooks).
 3. **Story:** app or tool reel: [viral app playbook](./2-story/viral-app-reel-playbook.md). It has two shapes: mystery app, and problem plus named product. **Get the creator's yes on the full voice script before building.** "How it works" reel: [calm explainer playbook](./2-story/calm-explainer-playbook.md).
 4. **Look:** choose from [all styles](./3-styles/all-27-styles.md), and check [styles we used](./3-styles/styles-we-used.md) so it does not repeat.
@@ -18,11 +18,15 @@ For each step, [the skills page](../STUDIO-SKILLS.md) says which skill to open. 
 
 New reels still go in `videos/viral/<slug>/`, not here.
 
-For a full brief with approval stops, fill in the [reusable prompt](./REUSABLE-PROMPT.md).
+For a full brief with approval stops, fill in the [reusable prompt](./REUSABLE-PROMPT.md). For story-driven pain-hook explainers modeled on `torrent-stuck-at-99`, use [STORY-EXPLAINER-PROMPT.md](./STORY-EXPLAINER-PROMPT.md) or run `python3 videos/viral-studio/prompt_tool.py "<topic>" --keyword <WORD>`.
 
 To start one in chat: `Read videos/viral-studio/README.md and make a reel about <topic>.`
 
 ## Reference videos
+
+**From the internet:** [ten viral videos, one note each](./reference-videos/internet/README.md). Start here.
+
+**Our own**, for our voice, build and quality level:
 
 | Video | Learn this from it |
 |---|---|
@@ -31,6 +35,6 @@ To start one in chat: `Read videos/viral-studio/README.md and make a reel about 
 | [3 Hello C](./reference-videos/3-hello-c-motion.mp4) | Motion: every move follows the voice |
 | [4 Linux Boot](./reference-videos/4-linux-boot-calm.mp4) | Calm step-by-step explaining |
 
-Take the lesson, never the look.
+Take the structure and the lesson. Never take another creator's clips, words, drawings or music.
 
 Videos are not in Git; on another PC, copy them over or get them from Google Drive. On Windows, Git may show the linked guides as small text files. The originals are in `videos/.agents/skills/`.

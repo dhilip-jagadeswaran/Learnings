@@ -1,0 +1,4 @@
+# Other creators' videos, words and frames stay on this PC. Only our notes go to Git.
+*
+!.gitignore
+!*.md

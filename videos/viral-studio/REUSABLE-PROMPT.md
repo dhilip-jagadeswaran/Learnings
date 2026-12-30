@@ -8,6 +8,7 @@ VIEWER: <who has this problem>
 PAIN: <the moment it goes wrong for them, or "choose">
 KEYWORD: <one short word for the comment, or "choose">
 HIDE THE NAME: <yes for a mystery app, or no>
+MAIN REFERENCE: <a number from viral-studio/reference-videos/internet/README.md, or "choose">
 
 Make a viral Instagram reel for @thelinuxdev from the topic above.
 
@@ -17,6 +18,10 @@ Read first, and follow them:
 - videos/viral-studio/2-story/viral-app-reel-playbook.md
 - videos/viral-studio/4-motion-and-sound/render-learnings.md
 - videos/VOICE.md
+- videos/viral-studio/reference-videos/internet/README.md, then the .md note of the main reference
+
+0. REFERENCE
+Do not invent the structure from zero. Keep the main reference's opening shape, beat order and ending. Borrow one or two parts from other references. Add one new idea of our own. Write MAIN REFERENCE, KEPT FROM IT, BORROWED and OUR NEW IDEA at the top of REEL-SCRIPT.md. If the reference and the story plan below disagree, follow the reference, but keep the facts, the honest catch and the approval stop. Never reuse another creator's clips, words, drawings, voice or music.
 
 1. FACTS
 Check every claim on the official site or repo today. List claim, source and status. Drop anything you cannot confirm. Include the honest catch: price, hardware, or what must stay on.
@@ -46,7 +51,7 @@ Story test. All must be yes:
 STOP here. Show me the facts, hooks, story test and the full voice script, and wait for my OK.
 
 4. ANIMATION
-- Give this video its own look. Do not copy the last reel's colours or objects.
+- Follow the main reference's type of picture and pace, with our own drawings and colours. Do not repeat the last reel's colours or objects.
 - Carry one main object through the whole video.
 - Objects do what the voice says: break, fly, lock, scramble, connect.
 - Start each move on the spoken word. Change something every 2 to 4 seconds.

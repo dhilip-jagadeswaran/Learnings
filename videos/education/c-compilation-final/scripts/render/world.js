@@ -1,6 +1,7 @@
-/* How C becomes a.out (Part 1, final mix).
-   Twin of c-before-main-final: Kitchen (top) = the idea, 3D build board (bottom) = what really happens.
-   Only one is the star at a time. renderAt(t) is pure; every motion snaps to spoken words. */
+/* How C becomes a.out (Part 1, Print Shop V2).
+   Top world = a 4-station Print & Binding Shop conveyor belt (distinct from Part 2's Kitchen!).
+   Bottom world = the tilted 3D build board showing what gcc really builds.
+   The white chef hat is RESERVED exclusively for main() in Part 2. */
 (() => {
   'use strict';
   const TL = window.TIMELINE, Q = s => document.querySelector(s), QA = s => [...document.querySelectorAll(s)];
@@ -17,25 +18,25 @@
   const T = {
     wrong: w('L1', 'wrong'),
     push: [w('L1', 'four'), w('L1', 'helpers'), w('L1', 'translate'), w('L1', 'first')],
-    recipe: w('L2', 'recipe'), only: w('L2', 'only'), bytes2: w('L2', 'bytes'),
-    cpp: w('L3', 'preprocessor'), copies: w('L3', 'copies'), stdio: w('L3', 'standard'),
+    shop: w('L2', 'print'), leave: w('L2', 'leave'),
+    cpp: w('L3', 'preprocessor'), pastes: w('L3', 'pastes'), stdio: w('L3', 'standard'),
     seven: w('L3', 'seven'), eight: w('L3', 'eight'),
-    cc1: w('L4', 'compiler'), rewrites: w('L4', 'rewrites'), simple: w('L4', 'simple'), asm: w('L4', 'assembly'),
-    as: w('L5', 'assembler'), stamps: w('L5', 'stamps'), raw: w('L5', 'raw'), builds: w('L5', 'builds'),
+    cc1: w('L4', 'compiler'), typesets: w('L4', 'typesets'), asm: w('L4', 'assembly'),
+    as: w('L5', 'assembler'), inks: w('L5', 'inks'), raw: w('L5', 'raw'), hello5: w('L5', 'hello'),
     blank: w('L5', 'blank'), pf: w('L5', 'print'),
-    ld: w('L6', 'linker'), plugs: w('L6', 'plugs'), lib: w('L6', 'library'), snaps: w('L6', 'snaps'),
-    start: w('L6', 'start'), out6: w('L6', 'out', 1), ready: w('L6', 'ready'), part: w('L6', 'part'),
-    r: [w('L7', 'copy'), w('L7', 'write'), w('L7', 'stamp'), w('L7', 'link')],
+    ld: w('L6', 'linker'), binds: w('L6', 'binds'), lib: w('L6', 'library'), clips: w('L6', 'clips'),
+    start: w('L6', 'start'), rolls: w('L6', 'rolls'), out6: w('L6', 'out', 1), sealed: w('L6', 'sealed'),
     how: w('L7', 'how'),
+    r: [w('L7', 'paste'), w('L7', 'typeset'), w('L7', 'ink'), w('L7', 'bind')],
     com: w('L8', 'comment'), sheet: w('L8', 'sheet'), fol: w('L8', 'follow'),
   };
 
-  // [time, kitchen, board]: one star at a time
+  // [time, shop, board]: one star at a time
   const STAR = [
     [0, 1, .45],
-    [T.copies - .15, .42, 1],
+    [T.pastes - .15, .42, 1],
     [SC.cc1.start - .05, 1, .42],
-    [T.rewrites - .1, .42, 1],
+    [T.typesets - .1, .42, 1],
     [SC.as.start - .05, 1, .42],
     [T.raw - .15, .42, 1],
     [SC.ld.start - .05, 1, .42],
@@ -49,28 +50,30 @@
   const box = (x, y, wd, h, r, fill, extra = '') => `<rect x="${x}" y="${y}" width="${wd}" height="${h}" rx="${r}" fill="${fill}" ${extra}/>`;
   const line = (x1, y1, x2, y2, c, sw) => `<path d="M${x1} ${y1}L${x2} ${y2}" stroke="${c}" stroke-width="${sw}" stroke-linecap="round" fill="none"/>`;
 
+  // 4 distinct PRINT SHOP hats (NO chef hat — Part 2's main() owns the chef hat!)
   const HAT = {
-    cpp: '<path d="M-44 -252a44 42 0 0 1 88 0z" fill="#0E7490"/><rect x="-54" y="-258" width="108" height="12" rx="6" fill="#155E75"/>',
-    cc1: '<path d="M-38 -250q4 -40 40 -36q36 0 36 36q-38 -18 -76 0z" fill="#78350F"/>',
-    as: '<path d="M-40 -254a40 34 0 0 1 80 0z" fill="#A21CAF"/><rect x="0" y="-260" width="64" height="11" rx="5" fill="#701A75"/>',
-    ld: '<path d="M-36 -258v-34a27 27 0 0 1 12 -50a34 34 0 0 1 50 0a27 27 0 0 1 10 50v34z" fill="#fff" stroke="#CBD5E1" stroke-width="3"/><rect x="-37" y="-272" width="74" height="14" fill="#A3E635"/>',
+    cpp: '<path d="M-42 -250a42 36 0 0 1 84 0z" fill="#0E7490"/><rect x="-56" y="-256" width="112" height="12" rx="6" fill="#0891B2"/><rect x="8" y="-250" width="46" height="14" rx="5" fill="#67E8F9" opacity=".65"/>',
+    cc1: '<path d="M-44 -250q6 -38 44 -34q38 4 44 34z" fill="#92400E"/><rect x="-52" y="-256" width="84" height="10" rx="5" fill="#78350F"/><circle cx="0" cy="-286" r="8" fill="#FDE68A"/>',
+    as: '<path d="M-42 -252a40 34 0 0 1 84 0z" fill="#A21CAF"/><rect x="-48" y="-258" width="96" height="12" rx="6" fill="#701A75"/><rect x="0" y="-252" width="58" height="10" rx="5" fill="#F0ABFC"/>',
+    ld: '<path d="M-42 -252l12 -32h60l12 32z" fill="#3F6212"/><rect x="-52" y="-258" width="104" height="12" rx="6" fill="#4D7C0F"/><rect x="-26" y="-276" width="52" height="8" rx="4" fill="#BEF264"/>',
   };
 
   function person(who, x, y, { tag = who, mv = 0, arm = 0, s = 1, o = 1, held = '', look = 0 } = {}) {
-    const sw = Math.sin(x / 22) * 30 * mv, c = C[who], body = who === 'ld' ? '#F1F5F9' : c;
-    const tw = Math.max(88, tag.length * 29 + 34), ty = who === 'ld' ? -418 : -372;
+    const sw = Math.sin(x / 22) * 30 * mv, c = C[who], body = c;
+    const tw = Math.max(88, tag.length * 29 + 34), ty = -376;
     return g(`translate(${x.toFixed(1)} ${(y - Math.abs(sw) * .25).toFixed(1)}) scale(${s.toFixed(3)})`,
       line(-18, -90, -18 + sw, -8, '#4C3F6B', 30) + line(18, -90, 18 - sw, -8, '#4C3F6B', 30)
       + line(-44, -176, -66 - sw * .5, -112, body, 24)
       + box(-52, -204, 104, 126, 34, body)
-      + (who === 'ld' ? '<path d="M-16 -192h32l-16 30z" fill="#84CC16"/>' : '')
+      // Print-shop apron pocket strip on chest
+      + box(-30, -158, 60, 56, 12, '#0F172A', 'opacity=".22"')
       + `<circle cy="-240" r="40" fill="#F2C199"/><circle cx="${-13 + look}" cy="-240" r="5" fill="#1E1433"/><circle cx="${15 + look}" cy="-240" r="5" fill="#1E1433"/><path d="M${-10 + look} -222q11 10 22 0" stroke="#1E1433" stroke-width="4" fill="none" stroke-linecap="round"/>`
       + HAT[who]
       + `<g transform="rotate(${(-arm).toFixed(1)} 44 -176)">${line(44, -176, 66, -112, body, 24)}<g transform="translate(68 -104)">${held}</g></g>`
       + (tag ? box(-tw / 2, ty, tw, 64, 32, c) + txt(0, ty + 48, tag, 46, C.ink, 'm') : ''), o);
   }
 
-  // Cute CPU mascot for hook + end card
+  // Cute CPU mascot for hook + cover (arms cleanly outside body)
   function cpuMascot(x, y, { s = 1, mv = 0, confused = 0, arm = 0, tag = 'CPU' } = {}) {
     const bob = Math.abs(Math.sin(x / 20)) * 8 * mv;
     const pins = (dx) => [-190, -162, -134, -106].map(py => box(dx, py, 18, 10, 4, '#94A3B8')).join('');
@@ -92,11 +95,11 @@
       + (tag ? box(-68, -288, 136, 56, 28, '#475569', 'stroke="#A3E635" stroke-width="3"') + txt(0, -245, tag, 38, '#F8FAFC', 'm') : ''), 1);
   }
 
-  // Props held by helpers
+  // Print-shop props
   const pages = box(-44, -64, 88, 100, 8, '#CFFAFE', 'stroke="#22D3EE" stroke-width="5"')
     + line(-28, -42, 28, -42, '#0E7490', 6) + line(-28, -22, 22, -22, '#0E7490', 6) + line(-28, -2, 28, -2, '#0E7490', 6);
   const pen = '<g transform="rotate(-35)">' + box(-9, -76, 18, 86, 6, '#FDE68A', 'stroke="#B45309" stroke-width="4"') + '<path d="M-9 10l9 22l9 -22z" fill="#1E1433"/></g>';
-  const stamp = box(-30, -34, 60, 38, 8, '#F0ABFC', 'stroke="#86198F" stroke-width="4"') + box(-12, -70, 24, 38, 8, '#E879F9');
+  const inkRoller = box(-36, -54, 72, 34, 12, '#F0ABFC', 'stroke="#86198F" stroke-width="4"') + line(0, -20, 0, 22, '#E879F9', 12) + box(-10, 16, 20, 28, 6, '#701A75');
   const crate = box(-90, -38, 146, 98, 12, '#86198F', 'stroke="#F0ABFC" stroke-width="5"') + line(-46, -40, 12, -40, '#F0ABFC', 11);
   const walk = (t, s, d, a, b) => { const k = P(t, s, d), e = k < .5 ? 2 * k * k : 1 - 2 * (1 - k) ** 2; return { x: lerp(a, b, e), mv: Math.sin(Math.PI * k) ** .5 || 0 }; };
 
@@ -141,7 +144,6 @@
     const FLR = 1180;
     const cm = walk(t, T.wrong + .04, .62, 540, 898);
     let o = box(60, FLR, 960, 10, 5, '#3B2C5E') + `<ellipse cx="${cm.x}" cy="${FLR + 4}" rx="125" ry="16" fill="${C.ld}" opacity=".18"/>`;
-    // 4 helpers pop in left-to-right on "four helpers translate first"
     ['cpp', 'cc1', 'as', 'ld'].forEach((n, i) => {
       const k = P(t, T.push[i] - .14, .32);
       if (k > 0) o += g(`translate(${128 + i * 172} ${FLR}) scale(${(0.95 * back(k)).toFixed(3)})`, person(n, 0, 0, { tag: '?' }), k * 4);
@@ -150,70 +152,112 @@
     Q('#hkSvg').innerHTML = o;
   };
 
-  // ── kitchen (top): recipe counter ──
-  const KX = x => 75 + .75 * x, KY = y => 328 + .75 * y, FL = 540, LAMP = 620;
-  function kitchen(t) {
+  // ── PRINT SHOP (top): 4-station conveyor belt + overhead station signs ──
+  const KX = x => 75 + .75 * x, KY = y => 328 + .75 * y, FL = 540;
+  function printShop(t) {
     const rec = t >= SC.recap.start;
-    const lit = io(P(t, SC.recipe.start + .1, .7));
-    let r = '<defs><radialGradient id="warm" gradientUnits="userSpaceOnUse" cx="620" cy="60" r="760"><stop offset="0" stop-color="#285878"/><stop offset=".45" stop-color="#3E2A5C"/><stop offset="1" stop-color="#21143B"/></radialGradient>'
-      + '<linearGradient id="cone" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#67E8F9" stop-opacity=".28"/><stop offset="1" stop-color="#22D3EE" stop-opacity=".03"/></linearGradient><clipPath id="room"><rect x="3" y="3" width="1234" height="554" rx="30"/></clipPath></defs>';
-    let b = box(0, 0, 1240, 560, 0, '#0C0A1E') + box(0, 462, 1240, 98, 0, '#090716');
-    b += g('', box(0, 0, 1240, 560, 0, 'url(#warm)') + box(0, 462, 1240, 98, 0, '#2B1F42', 'opacity=".9"') + `<path d="M${LAMP - 50} 42L${LAMP - 340} 560H${LAMP + 340}L${LAMP + 50} 42z" fill="url(#cone)"/>`, lit);
-    b += line(LAMP, 0, LAMP, 26, '#6B5A8E', 8) + `<path d="M${LAMP - 58} 48q8 -32 58 -32t58 32z" fill="${lit > .5 ? '#A5F3FC' : '#4B3F68'}"/>`;
+    const lit = io(P(t, SC.shop.start + .1, .7));
+    const activeIdx = t >= SC.ld.start ? 3 : t >= SC.as.start ? 2 : t >= SC.cc1.start ? 1 : t >= SC.cpp.start ? 0 : -1;
+    let r = '<defs>'
+      + '<radialGradient id="shopBg" gradientUnits="userSpaceOnUse" cx="620" cy="110" r="820"><stop offset="0" stop-color="#3F3322"/><stop offset=".48" stop-color="#27203A"/><stop offset="1" stop-color="#131024"/></radialGradient>'
+      + '<pattern id="dots" width="32" height="32" patternUnits="userSpaceOnUse"><circle cx="16" cy="16" r="2.2" fill="#FDE68A" opacity=".09"/></pattern>'
+      + '<linearGradient id="belt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#475569"/><stop offset="1" stop-color="#1E293B"/></linearGradient>'
+      + '<clipPath id="room"><rect x="3" y="3" width="1234" height="554" rx="30"/></clipPath>'
+      + '</defs>';
+    // Shop wall with warm brass-amber industrial glow + subtle print-shop halftone dots
+    let b = box(0, 0, 1240, 560, 0, '#0C0A1E');
+    b += g('', box(0, 0, 1240, 560, 0, 'url(#shopBg)') + box(0, 0, 1240, 445, 0, 'url(#dots)') + box(0, 446, 1240, 114, 0, '#1B152B'), lit);
 
-    // Desk / recipe stand (only during non-recap)
+    // Overhead station sign bar (4 distinct Print Shop stations)
+    const signs = [['1 PASTE', C.cpp], ['2 TYPESET', C.cc1], ['3 INK', C.as], ['4 BIND', C.ld]];
     if (!rec) {
-      const stageColor = t >= SC.ld.start ? C.ld : t >= SC.as.start ? C.as : t >= SC.cc1.start ? C.cc1 : t >= SC.cpp.start ? C.cpp : C.file;
-      const cardLbl = t >= T.out6 ? 'a.out' : t >= T.builds ? 'hello.o' : t >= T.asm ? 'hello.s' : t >= T.copies ? 'hello.i' : 'hello.c';
-      const subLbl = t >= T.out6 ? 'ready for Pt 2' : t >= T.builds ? 'bytes + hole' : t >= T.asm ? 'assembly' : t >= T.copies ? '845 lines' : '7 lines';
-      const deskPop = back(P(t, T.recipe - .2, .4));
-      b += g(`translate(335 ${FL}) scale(${deskPop.toFixed(3)})`,
-        box(-168, -148, 336, 148, 16, '#3B2C5E', 'stroke="#6B5A8E" stroke-width="4"')
-        + box(-186, -168, 372, 26, 10, '#A78BFA')
-        + g(`translate(0 ${(-265 + 10 * Math.sin(t * 2.4)).toFixed(1)})`,
-          box(-145, -86, 290, 150, 20, '#120B20', `stroke="${stageColor}" stroke-width="6"`)
-          + txt(0, -14, cardLbl, 56, stageColor, 'm')
-          + txt(0, 38, subLbl, 34, '#E2E8F0', 'm')));
-      // Tiny stage pulse on desk when each helper finishes
-      const pulse = bump(t, T.copies, .45) + bump(t, T.asm, .45) + bump(t, T.builds, .45) + bump(t, T.out6, .45);
-      if (pulse > 0) b += `<circle cx="335" cy="275" r="${(120 + 80 * pulse).toFixed(1)}" fill="none" stroke="${stageColor}" stroke-width="${(6 * (1 - pulse * .5)).toFixed(1)}" opacity="${(pulse * .7).toFixed(3)}"/>`;
+      b += line(60, 48, 1180, 48, '#475569', 6);
+      signs.forEach(([lbl, col], i) => {
+        const sx = 200 + i * 280, isOn = i === activeIdx, done = i < activeIdx;
+        b += line(sx, 48, sx, 74, isOn ? col : '#475569', 5)
+          + box(sx - 102, 74, 204, 52, 14, isOn ? col : done ? '#1E293B' : '#0F172A', `stroke="${isOn ? '#fff' : done ? col : '#475569'}" stroke-width="3"`)
+          + txt(sx, 110, lbl, 30, isOn ? C.ink : done ? col : '#94A3B8', 'm');
+      });
+    }
+
+    // Horizontal Conveyor Belt (signature visual separating Part 1 from Part 2's Kitchen!)
+    if (!rec) {
+      const beltY = 398, wheelPhase = (t * 68) % 360;
+      // Legs
+      b += box(110, beltY + 46, 26, FL - beltY - 46, 6, '#334155') + box(1104, beltY + 46, 26, FL - beltY - 46, 6, '#334155');
+      // Belt body
+      b += box(54, beltY, 1132, 52, 26, 'url(#belt)', 'stroke="#64748B" stroke-width="4"');
+      // Rotating roller wheels inside belt
+      for (let wx = 92; wx <= 1148; wx += 96) {
+        const ang = (wheelPhase * (activeIdx >= 0 ? 1 : .25)) * Math.PI / 180;
+        b += `<circle cx="${wx}" cy="${beltY + 26}" r="16" fill="#0F172A" stroke="#94A3B8" stroke-width="3"/>`
+          + line(wx + Math.cos(ang) * 10, beltY + 26 + Math.sin(ang) * 10, wx - Math.cos(ang) * 10, beltY + 26 - Math.sin(ang) * 10, '#CBD5E1', 3);
+      }
+
+      // Document / Draft / Sealed Book gliding across the belt!
+      const stageColor = activeIdx === 3 ? C.ld : activeIdx === 2 ? C.as : activeIdx === 1 ? C.cc1 : activeIdx === 0 ? C.cpp : C.file;
+      const isBook = t >= T.rolls - .1;
+      const cardLbl = isBook ? 'a.out' : t >= T.hello5 ? 'hello.o' : t >= T.asm ? 'hello.s' : t >= T.pastes ? 'hello.i' : 'hello.c';
+      const subLbl = isBook ? 'TO: KITCHEN →' : t >= T.hello5 ? 'bytes + slot' : t >= T.asm ? 'press steps' : t >= T.pastes ? '845 lines' : 'rough draft';
+      const bxKeys = [[0, 320], [SC.cpp.start, 290], [SC.cc1.start, 345], [SC.as.start, 415], [SC.ld.start, 465], [T.rolls, 540]];
+      let bx = bxKeys[0][1];
+      for (let i = 1; i < bxKeys.length; i++) bx = lerp(bx, bxKeys[i][1], io(P(t, bxKeys[i][0], .55)));
+      const bob = Math.sin(t * 3.1) * 4;
+      if (isBook) {
+        // Sealed lime recipe book ready to ship to Part 2's Kitchen!
+        b += g(`translate(${bx.toFixed(1)} ${(beltY - 82 + bob).toFixed(1)})`,
+          box(-162, -92, 324, 174, 18, '#1A2E05', `stroke="${C.ld}" stroke-width="6"`)
+          + box(-162, -92, 32, 174, 10, C.ld)
+          + box(-112, -62, 246, 86, 12, '#0A0614', 'opacity=".65"')
+          + txt(11, -6, cardLbl, 56, C.ld, 'm')
+          + txt(11, 56, subLbl, 27, '#FEF08A', 'm'));
+      } else {
+        b += g(`translate(${bx.toFixed(1)} ${(beltY - 80 + bob).toFixed(1)})`,
+          box(-145, -86, 290, 158, 16, '#120B20', `stroke="${stageColor}" stroke-width="6"`)
+          + box(-145, -86, 290, 26, 8, stageColor, 'opacity=".22"')
+          + txt(0, -10, cardLbl, 54, stageColor, 'm')
+          + txt(0, 44, subLbl, 30, '#E2E8F0', 'm'));
+      }
+      const pulse = bump(t, T.pastes, .45) + bump(t, T.asm, .45) + bump(t, T.hello5, .45) + bump(t, T.rolls, .45);
+      if (pulse > 0) b += `<circle cx="${bx.toFixed(1)}" cy="${beltY - 80}" r="${(125 + 75 * pulse).toFixed(1)}" fill="none" stroke="${stageColor}" stroke-width="${(6 * (1 - pulse * .5)).toFixed(1)}" opacity="${(pulse * .72).toFixed(3)}"/>`;
     }
 
     let p = '';
     if (rec) {
       ['cpp', 'cc1', 'as', 'ld'].forEach((n, i) => {
         const k = P(t, T.r[i] - .1, .34), base = lerp(1, .36, P(t, T.how - .1, .35));
-        const prop = n === 'cpp' ? pages : n === 'cc1' ? pen : n === 'as' ? stamp : '';
+        const prop = n === 'cpp' ? pages : n === 'cc1' ? pen : n === 'as' ? inkRoller : '';
         p += person(n, 175 + i * 297, FL, { o: lerp(base, 1, k), s: 1 + .06 * bump(t, T.r[i] - .1, .5), held: prop });
       });
     } else {
-      // One helper at a time walks in on stage right
+      // One shop worker on stage at a time beside the belt
       if (t > SC.cpp.start && t < SC.cc1.start + .35) {
-        const a = walk(t, SC.cpp.start + .05, .95, 1380, 790), z = walk(t, SC.cc1.start - .25, .6, 790, 1380), n = t < SC.cc1.start - .25 ? a : z;
-        p += person('cpp', n.x, FL, { mv: n.mv, look: -6, held: pages, arm: 80 * bump(t, T.copies - .05, .85) });
+        const a = walk(t, SC.cpp.start + .05, .9, 1380, 860), z = walk(t, SC.cc1.start - .25, .6, 860, 1380), n = t < SC.cc1.start - .25 ? a : z;
+        p += person('cpp', n.x, FL, { mv: n.mv, look: -6, held: pages, arm: 82 * bump(t, T.pastes - .05, .85) });
       }
       if (t > SC.cc1.start && t < SC.as.start + .35) {
-        const a = walk(t, SC.cc1.start + .05, .95, 1380, 790), z = walk(t, SC.as.start - .25, .6, 790, 1380), n = t < SC.as.start - .25 ? a : z;
-        const scribble = Math.sin((t - T.rewrites) * 18) * 14 * bump(t, T.rewrites, 1.1);
-        p += person('cc1', n.x, FL, { mv: n.mv, look: -6, held: pen, arm: 60 * clamp(P(t, T.rewrites - .1, .3)) + scribble });
+        const a = walk(t, SC.cc1.start + .05, .9, 1380, 860), z = walk(t, SC.as.start - .25, .6, 860, 1380), n = t < SC.as.start - .25 ? a : z;
+        const scribble = Math.sin((t - T.typesets) * 18) * 14 * bump(t, T.typesets, 1.1);
+        p += person('cc1', n.x, FL, { mv: n.mv, look: -6, held: pen, arm: 60 * clamp(P(t, T.typesets - .1, .3)) + scribble });
       }
       if (t > SC.as.start && t < SC.ld.start + .35) {
-        const a = walk(t, SC.as.start + .05, .95, 1380, 790), z = walk(t, SC.ld.start - .25, .6, 790, 1380), n = t < SC.ld.start - .25 ? a : z;
-        const slam = 95 * bump(t, T.stamps - .08, .55) + 80 * bump(t, T.builds - .08, .5);
-        p += person('as', n.x, FL, { mv: n.mv, look: -6, held: stamp, arm: slam });
+        const a = walk(t, SC.as.start + .05, .9, 1380, 860), z = walk(t, SC.ld.start - .25, .6, 860, 1380), n = t < SC.ld.start - .25 ? a : z;
+        const roll = 85 * bump(t, T.inks - .08, .55) + 75 * bump(t, T.hello5 - .08, .5);
+        p += person('as', n.x, FL, { mv: n.mv, look: -6, held: inkRoller, arm: roll });
       }
       if (t > SC.ld.start && t < SC.recap.start + .1) {
-        const a = walk(t, SC.ld.start + .05, .95, 1380, 790), n = a;
-        const lift = 65 * bump(t, T.plugs - .05, .7) + 75 * bump(t, T.out6 - .05, .7);
-        p += person('ld', n.x, FL, { mv: n.mv, look: -6, held: t < T.lib - .1 ? crate : '', arm: lift });
+        const a = walk(t, SC.ld.start + .05, .9, 1380, 880);
+        const lift = 65 * bump(t, T.binds - .05, .7) + 75 * bump(t, T.rolls - .05, .7);
+        p += person('ld', a.x, FL, { mv: a.mv, look: -6, held: t < T.lib - .1 ? crate : '', arm: lift });
       }
     }
+    const rimCol = activeIdx === 3 ? '#A3E635' : activeIdx === 2 ? '#E879F9' : activeIdx === 1 ? '#FBBF24' : '#F59E0B';
     Q('#kitSvg').innerHTML = r + `<g clip-path="url(#room)">${b}${p}</g>`
-      + box(3, 3, 1234, 554, 30, 'none', `stroke="${lit > .5 ? '#22D3EE' : '#4B3F68'}" stroke-opacity="${lit > .5 ? .72 : 1}" stroke-width="5"`);
+      + box(3, 3, 1234, 554, 30, 'none', `stroke="${rimCol}" stroke-opacity="${lit > .5 ? .72 : .45}" stroke-width="5"`);
   }
 
-  // ── world: headlines, kitchen, 3D build board ──
-  const IDS = ['recipe', 'cpp', 'cc1', 'as', 'ld', 'recap'], heads = QA('#sc-world .hd');
+  // ── world: headlines, print shop, 3D build board ──
+  const IDS = ['shop', 'cpp', 'cc1', 'as', 'ld', 'recap'], heads = QA('#sc-world .hd');
   const E = Object.fromEntries(['kit', 'low', 'disk', 'card', 'brd', 'rig', 'bCpp', 'bCc1', 'bAs', 'bLd', 'lineCount', 'hole', 'hLbl', 'pLib', 'pStart', 'readyB'].map(i => [i, Q('#' + i)]));
 
   F.world = t => {
@@ -227,22 +271,22 @@
     const rec = t >= SC.recap.start, [ks, bs] = keys(t, STAR, .4);
     E.kit.style.opacity = ks.toFixed(3); E.kit.style.transform = `scale(${lerp(.97, 1.01, (ks - .42) / .58).toFixed(4)})`;
     E.low.style.opacity = bs.toFixed(3); E.low.style.transform = `scale(${lerp(.97, 1, (bs - .42) / .58).toFixed(4)})`;
-    kitchen(t);
+    printShop(t);
 
-    // hello.c waits on disk during recipe, shrinks away when board opens
-    const dOut = P(t, T.copies - .05, .38);
+    // hello.c waits on disk during shop intro, shrinks away when board opens
+    const dOut = P(t, T.pastes - .05, .38);
     E.disk.style.transform = `translate(230px,${(1110 + 180 * dOut).toFixed(1)}px) scale(${lerp(1.16, .6, dOut).toFixed(4)})`;
     E.disk.style.opacity = (1 - dOut).toFixed(3);
 
-    // 3D board unfolds cleanly when cpp copies headers
-    const open = io(P(t, T.copies - .1, .75));
+    // 3D board unfolds cleanly when cpp pastes headers
+    const open = io(P(t, T.pastes - .1, .75));
     E.rig.style.opacity = clamp(open * 1.7).toFixed(3);
     E.rig.style.transform = `translateY(${(-55 * (1 - open)).toFixed(1)}px) rotateX(${lerp(68, 12, open).toFixed(2)}deg) rotateZ(-1.2deg) scale(${lerp(.58, .975, open).toFixed(4)})`;
 
     // 4 blocks pop in on their spoken trigger
     const off = rec ? P(t, T.how - .1, .35) : 0;
     const on = i => lerp(lerp(1, .32, off), 1, rec ? P(t, T.r[i] - .1, .32) : 0);
-    const pops = [T.copies + .05, T.rewrites + .05, T.raw + .05, T.plugs + .05];
+    const pops = [T.pastes + .05, T.typesets + .05, T.raw + .05, T.binds + .05];
     const blocks = [['bCpp', 0, C.cpp], ['bCc1', 1, C.cc1], ['bAs', 2, C.as], ['bLd', 3, C.ld]];
     blocks.forEach(([id, i, c]) => {
       const k = P(t, pops[i], .34);
@@ -255,11 +299,11 @@
       ring(mid(E[id]).x, mid(E[id]).y, (t - pops[i] - .18) / .52, c, 95);
     });
 
-    // Live line counter 7 -> 845 inside hello.i (starts on "seven", lands on "845")
+    // Live line counter 7 -> 845 inside hello.i
     const cnt = Math.round(lerp(7, 845, io(P(t, T.seven - .05, Math.max(.4, T.eight - T.seven + .15)))));
     E.lineCount.textContent = t < T.seven - .1 ? '7 lines' : `7 → ${cnt} lines`;
 
-    // Blank hole in hello.o pulses red, turns lime checkmark after linker snaps library
+    // Blank slot in hello.o pulses red, turns lime checkmark after linker binds library
     const linked = t > T.lib + .25;
     const hPulse = bump(t, T.blank - .05, .5) + bump(t, T.pf - .05, .55);
     E.hole.textContent = linked ? '✓ linked' : '?? ?? ?? ??';
@@ -270,26 +314,27 @@
     E.hLbl.style.opacity = linked ? '0' : '1';
     if (!linked) ring(mid(E.hole).x, mid(E.hole).y, (t - T.pf) / .55, C.red, 85);
 
-    // Linker pills + Part 2 badge
-    const pLibK = back(P(t, T.lib - .05, .36)), pStK = back(P(t, T.start - .05, .36)), rdyK = back(P(t, T.ready - .12, .38));
+    // Linker pills + Kitchen Part 2 badge
+    const pLibK = back(P(t, T.lib - .05, .36)), pStK = back(P(t, T.start - .05, .36)), rdyK = back(P(t, T.sealed - .12, .38));
     E.pLib.style.opacity = clamp(pLibK * 2).toFixed(3); E.pLib.style.transform = `scale(${clamp(pLibK, .5, 1.2).toFixed(3)})`;
     E.pStart.style.opacity = clamp(pStK * 2).toFixed(3); E.pStart.style.transform = `scale(${clamp(pStK, .5, 1.2).toFixed(3)})`;
     E.readyB.style.opacity = clamp(rdyK * 2).toFixed(3); E.readyB.style.transform = `scale(${clamp(rdyK, .5, 1.2).toFixed(3)})`;
 
-    // Flying handoffs between kitchen and board
-    send(t, T.copies - .25, .48, 'stdio.h', { x: KX(760), y: KY(350) }, mid(E.bCpp), C.cpp);
-    send(t, T.rewrites - .2, .48, 'hello.s', mid(E.bCpp), mid(E.bCc1), C.cc1, -24);
-    send(t, T.raw - .2, .48, 'bytes', { x: KX(760), y: KY(350) }, mid(E.bAs), C.as);
+    // Flying handoffs
+    send(t, T.pastes - .25, .48, 'stdio.h', { x: KX(820), y: KY(350) }, mid(E.bCpp), C.cpp);
+    send(t, T.typesets - .2, .48, 'hello.s', mid(E.bCpp), mid(E.bCc1), C.cc1, -24);
+    send(t, T.raw - .2, .48, 'bytes', { x: KX(820), y: KY(350) }, mid(E.bAs), C.as);
     // C library crate swings around right edge of caption (matching Part 2!)
     const u = P(t, T.lib - .2, .52), LD = mid(E.bLd);
     if (u > 0 && u < 1) {
       const e = u * u * (3 - 2 * u), q = (a, c, b) => (1 - e) ** 2 * a + 2 * e * (1 - e) * c + e * e * b;
-      fly('C library', q(KX(760), 1190, LD.x), q(KY(410), 790, LD.y), C.as, 1 - P(u, .8, .2), lerp(.65, 1.0, e), 'crate');
+      fly('C library', q(KX(820), 1190, LD.x), q(KY(410), 790, LD.y), C.as, 1 - P(u, .8, .2), lerp(.65, 1.0, e), 'crate');
     }
-    // Clean gap-routed connectors (never cross over card text!)
+
+    // Clean gap-routed connectors (zero overlap with text!)
     const drawDot = (x, y, c, o) => { if (o > 0) art += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="7" fill="${c}" opacity="${clamp(o).toFixed(3)}"/>`; };
     const r1 = mid(E.bCpp), r2 = mid(E.bCc1), r3 = mid(E.bAs), r4 = mid(E.bLd);
-    const k12 = io(P(t, T.rewrites + .1, .35));
+    const k12 = io(P(t, T.typesets + .1, .35));
     if (k12 > 0) {
       const d12 = `M${r1.r - 4} ${r1.y}L${r2.l + 4} ${r2.y}`;
       path(d12, C.cc1, .45 * bs, 14, k12); path(d12, '#FEF08A', .95 * bs, 5, k12);
@@ -297,9 +342,7 @@
     }
     const k23 = io(P(t, T.raw + .1, .42));
     if (k23 > 0) {
-      // S-channel straight down the gap between rows (y = mid between r2.b and r3.t)
-      const gy = (r2.b + r3.t) / 2;
-      const sx = r2.x - 95, ex = r3.x + 95;
+      const gy = (r2.b + r3.t) / 2, sx = r2.x - 95, ex = r3.x + 95;
       const d23 = `M${sx} ${r2.b - 2}L${sx} ${gy}L${ex} ${gy}L${ex} ${r3.t + 2}`;
       path(d23, C.as, .45 * bs, 14, k23); path(d23, '#F5D0FE', .95 * bs, 5, k23);
       if (k23 > .85) drawDot(ex, r3.t + 2, '#F5D0FE', bs);
@@ -312,7 +355,7 @@
     }
   };
 
-  // ── end card ──
+  // ── end card (bookbinder ld — chef hat stays exclusive to Part 2!) ──
   F.end = t => {
     const a = back(P(t, T.com - .25, .4)), b = back(P(t, T.fol - .2, .4));
     Q('#endSvg').innerHTML = person('ld', 540, 930, { s: 1.3, arm: 105 * io(P(t, T.com - .2, .4)) });
@@ -345,7 +388,7 @@
       `<span class="tok${i === cur ? ' active' : i < cur ? ' past' : ''}${/hello\.|stdio\.|a\.out|_start|printf/.test(k.text) ? ' mono' : ''}">${k.text}</span>`).join('');
   }
 
-  const G = [['hook', 0, SC.hook.end, 1290], ['world', SC.recipe.start, SC.recap.end, 820], ['end', SC.end.start, TL.duration + 1, 1370]];
+  const G = [['hook', 0, SC.hook.end, 1290], ['world', SC.shop.start, SC.recap.end, 820], ['end', SC.end.start, TL.duration + 1, 1370]];
   window.renderAt = t => {
     t = clamp(t, 0, TL.duration); used = 0; art = '';
     const gi = G.findLastIndex(x => t >= x[1]), [id, s, e, top] = G[gi];
@@ -363,7 +406,7 @@
   };
 
   window.renderCover = () => {
-    window.renderAt(T.ready + .6);
+    window.renderAt(T.sealed + .5);
     for (const q of ['#hud', '#rail', '#captions', '#scanlines', '#kit']) Q(q).style.display = 'none';
     heads.forEach(h => { h.style.display = 'none'; });
     pool.fly.forEach(p => { p.style.display = 'none'; });

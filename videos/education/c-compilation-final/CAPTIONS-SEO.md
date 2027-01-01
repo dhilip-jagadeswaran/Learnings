@@ -1,19 +1,19 @@
-# Instagram Caption & SEO Pack — How C Becomes a.out (Final Mix) (`@thelinuxdev`)
+# Instagram Caption & SEO Pack — How C Becomes a.out (Print Shop V2) (`@thelinuxdev`)
 
 ## 1. Reel Caption (primary)
 
 ```text
 Your CPU reads C code? Wrong: 4 helpers translate it first.
 
-Think of hello.c as a handwritten recipe. Your CPU cannot read English or C, only raw bytes. When you run gcc, 4 helpers turn your code into a runnable file:
+Think of a print shop turning your rough hello.c draft into a sealed recipe book for the kitchen in Part 2. Your CPU only reads raw bytes, so gcc sends your file through 4 stations:
 
-1. Preprocessor (gcc -E): copies in borrowed pages from stdio.h. On Ubuntu with gcc 15.2, 7 lines become 845 lines in hello.i.
-2. Compiler (gcc -S): rewrites your C into simple assembly steps the chip understands, saved in hello.s.
-3. Assembler (gcc -c): stamps those steps into raw machine bytes in hello.o, leaving a blank hole where printf (optimized to puts) should go.
-4. Linker (gcc): plugs in the C library and snaps on _start. Out comes a.out (15,952 bytes), ready to run on Linux.
+1. Preprocessor (gcc -E): pastes borrowed pages from stdio.h. On Ubuntu with gcc 15.2, 7 lines become 845 lines in hello.i.
+2. Compiler (gcc -S): typesets your C into simple assembly steps the chip understands, saved in hello.s.
+3. Assembler (gcc -c): inks those steps into raw machine bytes inside hello.o, leaving a blank slot where printf (optimized to puts) should go.
+4. Linker (gcc): binds in the C library and clips on _start. Out rolls a.out (15,952 bytes), sealed for Linux to run.
 
 For your next interview, remember 4 lines:
-Copy headers. Write assembly. Stamp bytes. Link libraries.
+Paste headers. Typeset steps. Ink bytes. Bind libraries.
 
 Save this before your next C or Linux interview, and send it to a friend learning C.
 

@@ -3,7 +3,13 @@ Folder: thelinuxdev-videos/education/c-compilation-final/
 Folder ID: 189vu2pUj2BWuXceQXvUcAEGsq5nUqgU3
 URL: https://drive.google.com/drive/folders/189vu2pUj2BWuXceQXvUcAEGsq5nUqgU3
 
-Files:
+Latest (V2 — Print & Binding Shop analogy, chef hat reserved for Part 2):
+- C-Compilation-Final-V2.mp4 (ID: 1Xkt2ZM0ynRSX18kHyi040ioQWesFNzCS)
+  https://drive.google.com/file/d/1Xkt2ZM0ynRSX18kHyi040ioQWesFNzCS/view
+- C-Compilation-Final-Cover-V2.png (ID: 1zAf3HU77RcUEy_Rz4E_jQg-Sp5tm2NcG)
+  https://drive.google.com/file/d/1zAf3HU77RcUEy_Rz4E_jQg-Sp5tm2NcG/view
+
+Previous (V1 — Kitchen analogy):
 - C-Compilation-Final-V1.mp4 (ID: 1pFbXge0EZ-afUWQMrGoxMRoM61oTLh3q)
   https://drive.google.com/file/d/1pFbXge0EZ-afUWQMrGoxMRoM61oTLh3q/view
 - C-Compilation-Final-Cover.png (ID: 1qmtxrscjOTALuhYjhj_pecWEIM_GLEXm)

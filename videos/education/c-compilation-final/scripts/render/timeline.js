@@ -3,7 +3,7 @@ window.TIMELINE = {
  "width": 1080,
  "height": 1920,
  "fps": 30,
- "duration": 52.167,
+ "duration": 48.267,
  "voice": "en-US-AndrewNeural",
  "rate": "-4%",
  "scenes": [
@@ -16,57 +16,57 @@ window.TIMELINE = {
    ]
   },
   {
-   "id": "recipe",
+   "id": "shop",
    "start": 4.95,
-   "end": 10.22,
+   "end": 9.504,
    "lines": [
     "L2"
    ]
   },
   {
    "id": "cpp",
-   "start": 10.22,
-   "end": 19.449,
+   "start": 9.504,
+   "end": 17.626,
    "lines": [
     "L3"
    ]
   },
   {
    "id": "cc1",
-   "start": 19.449,
-   "end": 25.656,
+   "start": 17.626,
+   "end": 22.427,
    "lines": [
     "L4"
    ]
   },
   {
    "id": "as",
-   "start": 25.656,
-   "end": 33.257,
+   "start": 22.427,
+   "end": 28.765,
    "lines": [
     "L5"
    ]
   },
   {
    "id": "ld",
-   "start": 33.257,
-   "end": 40.624,
+   "start": 28.765,
+   "end": 36.262,
    "lines": [
     "L6"
    ]
   },
   {
    "id": "recap",
-   "start": 40.624,
-   "end": 47.912,
+   "start": 36.262,
+   "end": 44.019,
    "lines": [
     "L7"
    ]
   },
   {
    "id": "end",
-   "start": 47.912,
-   "end": 52.167,
+   "start": 44.019,
+   "end": 48.267,
    "lines": [
     "L8"
    ]
@@ -206,1241 +206,1131 @@ window.TIMELINE = {
   },
   {
    "id": "L2",
-   "speech": "Think of hello dot C as a handwritten recipe. Your CPU only reads bytes.",
+   "speech": "Your hello dot C file enters a print shop. Only raw bytes leave.",
    "start": 5.29,
-   "end": 10.043,
+   "end": 9.326,
    "tokens": [
     {
-     "text": "Think",
+     "text": "Your",
      "start": 5.26,
-     "end": 5.589,
-     "mono": false
-    },
-    {
-     "text": "of",
-     "start": 5.572,
-     "end": 5.822,
+     "end": 5.51,
      "mono": false
     },
     {
      "text": "hello.c",
-     "start": 5.651,
-     "end": 6.514,
+     "start": 5.481,
+     "end": 6.267,
      "mono": true
     },
     {
-     "text": "as",
-     "start": 6.497,
-     "end": 6.747,
+     "text": "file",
+     "start": 6.25,
+     "end": 6.709,
+     "mono": false
+    },
+    {
+     "text": "enters",
+     "start": 6.692,
+     "end": 6.97,
      "mono": false
     },
     {
      "text": "a",
-     "start": 6.614,
-     "end": 6.864,
+     "start": 6.953,
+     "end": 7.203,
      "mono": false
     },
     {
-     "text": "handwritten",
-     "start": 6.653,
-     "end": 7.269,
+     "text": "print",
+     "start": 7.018,
+     "end": 7.282,
      "mono": false
     },
     {
-     "text": "recipe.",
-     "start": 7.252,
-     "end": 7.803,
+     "text": "shop.",
+     "start": 7.265,
+     "end": 7.712,
      "mono": false
     },
     {
-     "text": "Your",
-     "start": 8.151,
-     "end": 8.415,
+     "text": "Only",
+     "start": 8.059,
+     "end": 8.454,
      "mono": false
     },
     {
-     "text": "CPU",
-     "start": 8.398,
-     "end": 9.027,
+     "text": "raw",
+     "start": 8.437,
+     "end": 8.701,
      "mono": false
     },
     {
-     "text": "only",
-     "start": 9.01,
-     "end": 9.313,
+     "text": "bytes",
+     "start": 8.685,
+     "end": 8.975,
      "mono": false
     },
     {
-     "text": "reads",
-     "start": 9.296,
-     "end": 9.587,
-     "mono": false
-    },
-    {
-     "text": "bytes.",
-     "start": 9.57,
-     "end": 10.043,
+     "text": "leave.",
+     "start": 8.958,
+     "end": 9.326,
      "mono": false
     }
    ],
    "words": [
     {
      "t0": 5.29,
-     "t1": 5.589,
-     "text": "Think"
-    },
-    {
-     "t0": 5.602,
-     "t1": 5.681,
-     "text": "of"
-    },
-    {
-     "t0": 5.681,
-     "t1": 5.967,
-     "text": "hello"
-    },
-    {
-     "t0": 5.98,
-     "t1": 6.214,
-     "text": "dot"
-    },
-    {
-     "t0": 6.227,
-     "t1": 6.514,
-     "text": "C"
-    },
-    {
-     "t0": 6.527,
-     "t1": 6.644,
-     "text": "as"
-    },
-    {
-     "t0": 6.644,
-     "t1": 6.704,
-     "text": "a"
-    },
-    {
-     "t0": 6.683,
-     "t1": 7.269,
-     "text": "handwritten"
-    },
-    {
-     "t0": 7.282,
-     "t1": 7.803,
-     "text": "recipe"
-    },
-    {
-     "t0": 8.181,
-     "t1": 8.415,
+     "t1": 5.498,
      "text": "Your"
     },
     {
-     "t0": 8.428,
-     "t1": 9.027,
-     "text": "CPU"
+     "t0": 5.511,
+     "t1": 5.798,
+     "text": "hello"
     },
     {
-     "t0": 9.04,
-     "t1": 9.313,
-     "text": "only"
+     "t0": 5.824,
+     "t1": 6.045,
+     "text": "dot"
     },
     {
-     "t0": 9.326,
-     "t1": 9.587,
-     "text": "reads"
+     "t0": 6.058,
+     "t1": 6.267,
+     "text": "C"
     },
     {
-     "t0": 9.6,
-     "t1": 10.043,
+     "t0": 6.28,
+     "t1": 6.709,
+     "text": "file"
+    },
+    {
+     "t0": 6.722,
+     "t1": 6.97,
+     "text": "enters"
+    },
+    {
+     "t0": 6.983,
+     "t1": 7.048,
+     "text": "a"
+    },
+    {
+     "t0": 7.048,
+     "t1": 7.282,
+     "text": "print"
+    },
+    {
+     "t0": 7.295,
+     "t1": 7.712,
+     "text": "shop"
+    },
+    {
+     "t0": 8.089,
+     "t1": 8.454,
+     "text": "Only"
+    },
+    {
+     "t0": 8.467,
+     "t1": 8.701,
+     "text": "raw"
+    },
+    {
+     "t0": 8.715,
+     "t1": 8.975,
      "text": "bytes"
+    },
+    {
+     "t0": 8.988,
+     "t1": 9.326,
+     "text": "leave"
     }
    ]
   },
   {
    "id": "L3",
-   "speech": "So first comes the preprocessor. It copies in borrowed pages from standard I O dot H. Now seven lines become eight hundred forty five.",
-   "start": 10.56,
-   "end": 19.271,
+   "speech": "First, the preprocessor pastes borrowed pages from standard I O dot H. Seven lines become eight hundred forty five.",
+   "start": 9.844,
+   "end": 17.448,
    "tokens": [
     {
-     "text": "So",
-     "start": 10.53,
-     "end": 10.86,
-     "mono": false
-    },
-    {
-     "text": "first",
-     "start": 10.843,
-     "end": 11.276,
-     "mono": false
-    },
-    {
-     "text": "comes",
-     "start": 11.259,
-     "end": 11.55,
+     "text": "First,",
+     "start": 9.814,
+     "end": 10.443,
      "mono": false
     },
     {
      "text": "the",
-     "start": 11.533,
-     "end": 11.783,
+     "start": 10.608,
+     "end": 10.858,
      "mono": false
     },
     {
-     "text": "preprocessor.",
-     "start": 11.637,
-     "end": 12.578,
+     "text": "preprocessor",
+     "start": 10.713,
+     "end": 11.576,
      "mono": false
     },
     {
-     "text": "It",
-     "start": 12.926,
-     "end": 13.176,
-     "mono": false
-    },
-    {
-     "text": "copies",
-     "start": 13.134,
-     "end": 13.581,
-     "mono": false
-    },
-    {
-     "text": "in",
-     "start": 13.564,
-     "end": 13.814,
+     "text": "pastes",
+     "start": 11.559,
+     "end": 12.006,
      "mono": false
     },
     {
      "text": "borrowed",
-     "start": 13.681,
-     "end": 14.115,
+     "start": 11.989,
+     "end": 12.461,
      "mono": false
     },
     {
      "text": "pages",
-     "start": 14.098,
-     "end": 14.532,
+     "start": 12.444,
+     "end": 12.917,
      "mono": false
     },
     {
      "text": "from",
-     "start": 14.515,
-     "end": 14.765,
+     "start": 12.9,
+     "end": 13.15,
      "mono": false
     },
     {
      "text": "stdio.h",
-     "start": 14.697,
-     "end": 16.185,
+     "start": 13.082,
+     "end": 14.662,
      "mono": true
     },
     {
-     "text": "Now",
-     "start": 16.533,
-     "end": 16.823,
-     "mono": false
-    },
-    {
      "text": "7",
-     "start": 16.806,
-     "end": 17.201,
+     "start": 14.983,
+     "end": 15.313,
      "mono": false
     },
     {
      "text": "lines",
-     "start": 17.184,
-     "end": 17.526,
+     "start": 15.296,
+     "end": 15.638,
      "mono": false
     },
     {
      "text": "become",
-     "start": 17.509,
-     "end": 17.878,
+     "start": 15.621,
+     "end": 16.029,
      "mono": false
     },
     {
      "text": "845.",
-     "start": 17.926,
-     "end": 19.271,
+     "start": 16.077,
+     "end": 17.448,
      "mono": false
     }
    ],
    "words": [
     {
-     "t0": 10.56,
-     "t1": 10.86,
-     "text": "So"
+     "t0": 9.844,
+     "t1": 10.443,
+     "text": "First"
     },
     {
-     "t0": 10.873,
-     "t1": 11.276,
-     "text": "first"
-    },
-    {
-     "t0": 11.289,
-     "t1": 11.55,
-     "text": "comes"
-    },
-    {
-     "t0": 11.563,
-     "t1": 11.667,
+     "t0": 10.638,
+     "t1": 10.743,
      "text": "the"
     },
     {
-     "t0": 11.667,
-     "t1": 12.578,
+     "t0": 10.743,
+     "t1": 11.576,
      "text": "preprocessor"
     },
     {
-     "t0": 12.956,
-     "t1": 13.151,
-     "text": "It"
+     "t0": 11.589,
+     "t1": 12.006,
+     "text": "pastes"
     },
     {
-     "t0": 13.164,
-     "t1": 13.581,
-     "text": "copies"
-    },
-    {
-     "t0": 13.594,
-     "t1": 13.711,
-     "text": "in"
-    },
-    {
-     "t0": 13.711,
-     "t1": 14.115,
+     "t0": 12.019,
+     "t1": 12.461,
      "text": "borrowed"
     },
     {
-     "t0": 14.128,
-     "t1": 14.532,
+     "t0": 12.474,
+     "t1": 12.917,
      "text": "pages"
     },
     {
-     "t0": 14.545,
-     "t1": 14.714,
+     "t0": 12.93,
+     "t1": 13.099,
      "text": "from"
     },
     {
-     "t0": 14.727,
-     "t1": 15.183,
+     "t0": 13.112,
+     "t1": 13.62,
      "text": "standard"
     },
     {
-     "t0": 15.196,
-     "t1": 15.378,
+     "t0": 13.646,
+     "t1": 13.828,
      "text": "I"
     },
     {
-     "t0": 15.391,
-     "t1": 15.482,
+     "t0": 13.841,
+     "t1": 13.961,
      "text": "O"
     },
     {
-     "t0": 15.482,
-     "t1": 15.742,
+     "t0": 13.972,
+     "t1": 14.271,
      "text": "dot"
     },
     {
-     "t0": 15.756,
-     "t1": 16.185,
+     "t0": 14.297,
+     "t1": 14.662,
      "text": "H"
     },
     {
-     "t0": 16.563,
-     "t1": 16.823,
-     "text": "Now"
+     "t0": 15.013,
+     "t1": 15.313,
+     "text": "Seven"
     },
     {
-     "t0": 16.836,
-     "t1": 17.201,
-     "text": "seven"
-    },
-    {
-     "t0": 17.214,
-     "t1": 17.526,
+     "t0": 15.326,
+     "t1": 15.638,
      "text": "lines"
     },
     {
-     "t0": 17.539,
-     "t1": 17.878,
+     "t0": 15.651,
+     "t1": 16.029,
      "text": "become"
     },
     {
-     "t0": 17.956,
-     "t1": 18.099,
+     "t0": 16.107,
+     "t1": 16.237,
      "text": "eight"
     },
     {
-     "t0": 18.112,
-     "t1": 18.425,
+     "t0": 16.25,
+     "t1": 16.602,
      "text": "hundred"
     },
     {
-     "t0": 18.438,
-     "t1": 18.763,
+     "t0": 16.615,
+     "t1": 16.94,
      "text": "forty"
     },
     {
-     "t0": 18.776,
-     "t1": 19.271,
+     "t0": 16.953,
+     "t1": 17.448,
      "text": "five"
     }
    ]
   },
   {
    "id": "L4",
-   "speech": "Next comes the compiler. It rewrites your C into simple steps the chip understands, called assembly.",
-   "start": 19.789,
-   "end": 25.479,
+   "speech": "Next, the compiler typesets your C into simple press steps called assembly.",
+   "start": 17.966,
+   "end": 22.25,
    "tokens": [
     {
-     "text": "Next",
-     "start": 19.759,
-     "end": 20.166,
-     "mono": false
-    },
-    {
-     "text": "comes",
-     "start": 20.149,
-     "end": 20.414,
+     "text": "Next,",
+     "start": 17.936,
+     "end": 18.513,
      "mono": false
     },
     {
      "text": "the",
-     "start": 20.397,
-     "end": 20.647,
+     "start": 18.574,
+     "end": 18.824,
      "mono": false
     },
     {
-     "text": "compiler.",
-     "start": 20.501,
-     "end": 21.091,
+     "text": "compiler",
+     "start": 18.678,
+     "end": 19.203,
      "mono": false
     },
     {
-     "text": "It",
-     "start": 21.438,
-     "end": 21.688,
-     "mono": false
-    },
-    {
-     "text": "rewrites",
-     "start": 21.66,
-     "end": 22.132,
+     "text": "typesets",
+     "start": 19.186,
+     "end": 19.802,
      "mono": false
     },
     {
      "text": "your",
-     "start": 22.116,
-     "end": 22.366,
+     "start": 19.785,
+     "end": 20.035,
      "mono": false
     },
     {
      "text": "C",
-     "start": 22.233,
-     "end": 22.484,
+     "start": 19.915,
+     "end": 20.231,
      "mono": false
     },
     {
      "text": "into",
-     "start": 22.467,
-     "end": 22.717,
+     "start": 20.215,
+     "end": 20.465,
      "mono": false
     },
     {
      "text": "simple",
-     "start": 22.636,
-     "end": 23.07,
+     "start": 20.384,
+     "end": 20.804,
+     "mono": false
+    },
+    {
+     "text": "press",
+     "start": 20.787,
+     "end": 21.104,
      "mono": false
     },
     {
      "text": "steps",
-     "start": 23.053,
-     "end": 23.409,
-     "mono": false
-    },
-    {
-     "text": "the",
-     "start": 23.392,
-     "end": 23.642,
-     "mono": false
-    },
-    {
-     "text": "chip",
-     "start": 23.483,
-     "end": 23.786,
-     "mono": false
-    },
-    {
-     "text": "understands,",
-     "start": 23.769,
-     "end": 24.528,
+     "start": 21.087,
+     "end": 21.416,
      "mono": false
     },
     {
      "text": "called",
-     "start": 24.681,
-     "end": 24.958,
+     "start": 21.399,
+     "end": 21.716,
      "mono": false
     },
     {
      "text": "assembly.",
-     "start": 24.941,
-     "end": 25.479,
+     "start": 21.699,
+     "end": 22.25,
      "mono": false
     }
    ],
    "words": [
     {
-     "t0": 19.789,
-     "t1": 20.166,
+     "t0": 17.966,
+     "t1": 18.513,
      "text": "Next"
     },
     {
-     "t0": 20.179,
-     "t1": 20.414,
-     "text": "comes"
-    },
-    {
-     "t0": 20.427,
-     "t1": 20.531,
+     "t0": 18.604,
+     "t1": 18.708,
      "text": "the"
     },
     {
-     "t0": 20.531,
-     "t1": 21.091,
+     "t0": 18.708,
+     "t1": 19.203,
      "text": "compiler"
     },
     {
-     "t0": 21.468,
-     "t1": 21.677,
-     "text": "It"
+     "t0": 19.216,
+     "t1": 19.802,
+     "text": "typesets"
     },
     {
-     "t0": 21.69,
-     "t1": 22.132,
-     "text": "rewrites"
-    },
-    {
-     "t0": 22.146,
-     "t1": 22.263,
+     "t0": 19.815,
+     "t1": 19.935,
      "text": "your"
     },
     {
-     "t0": 22.263,
-     "t1": 22.484,
+     "t0": 19.945,
+     "t1": 20.231,
      "text": "C"
     },
     {
-     "t0": 22.497,
-     "t1": 22.653,
+     "t0": 20.245,
+     "t1": 20.401,
      "text": "into"
     },
     {
-     "t0": 22.666,
-     "t1": 23.07,
+     "t0": 20.414,
+     "t1": 20.804,
      "text": "simple"
     },
     {
-     "t0": 23.083,
-     "t1": 23.409,
+     "t0": 20.817,
+     "t1": 21.104,
+     "text": "press"
+    },
+    {
+     "t0": 21.117,
+     "t1": 21.416,
      "text": "steps"
     },
     {
-     "t0": 23.422,
-     "t1": 23.513,
-     "text": "the"
-    },
-    {
-     "t0": 23.513,
-     "t1": 23.786,
-     "text": "chip"
-    },
-    {
-     "t0": 23.799,
-     "t1": 24.528,
-     "text": "understands"
-    },
-    {
-     "t0": 24.711,
-     "t1": 24.958,
+     "t0": 21.429,
+     "t1": 21.716,
      "text": "called"
     },
     {
-     "t0": 24.971,
-     "t1": 25.479,
+     "t0": 21.729,
+     "t1": 22.25,
      "text": "assembly"
     }
    ]
   },
   {
    "id": "L5",
-   "speech": "Then the assembler stamps those steps into raw machine bytes. It builds hello dot O, with a blank hole where print F should go.",
-   "start": 25.996,
-   "end": 33.08,
+   "speech": "Then the assembler inks those steps into raw bytes inside hello dot O, leaving a blank slot for print F.",
+   "start": 22.767,
+   "end": 28.588,
    "tokens": [
     {
      "text": "Then",
-     "start": 25.966,
-     "end": 26.231,
+     "start": 22.737,
+     "end": 23.002,
      "mono": false
     },
     {
      "text": "the",
-     "start": 26.214,
-     "end": 26.464,
+     "start": 22.985,
+     "end": 23.235,
      "mono": false
     },
     {
      "text": "assembler",
-     "start": 26.331,
-     "end": 26.882,
+     "start": 23.076,
+     "end": 23.588,
      "mono": false
     },
     {
-     "text": "stamps",
-     "start": 26.865,
-     "end": 27.246,
+     "text": "inks",
+     "start": 23.571,
+     "end": 23.821,
      "mono": false
     },
     {
      "text": "those",
-     "start": 27.23,
-     "end": 27.481,
+     "start": 23.779,
+     "end": 24.03,
      "mono": false
     },
     {
      "text": "steps",
-     "start": 27.464,
-     "end": 27.819,
+     "start": 24.013,
+     "end": 24.369,
      "mono": false
     },
     {
      "text": "into",
-     "start": 27.802,
-     "end": 28.052,
+     "start": 24.352,
+     "end": 24.602,
      "mono": false
     },
     {
      "text": "raw",
-     "start": 28.011,
-     "end": 28.261,
+     "start": 24.573,
+     "end": 24.89,
      "mono": false
     },
     {
-     "text": "machine",
-     "start": 28.232,
-     "end": 28.666,
+     "text": "bytes",
+     "start": 24.873,
+     "end": 25.228,
      "mono": false
     },
     {
-     "text": "bytes.",
-     "start": 28.649,
-     "end": 29.174,
-     "mono": false
-    },
-    {
-     "text": "It",
-     "start": 29.521,
-     "end": 29.771,
-     "mono": false
-    },
-    {
-     "text": "builds",
-     "start": 29.73,
-     "end": 30.007,
+     "text": "inside",
+     "start": 25.211,
+     "end": 25.723,
      "mono": false
     },
     {
      "text": "hello.o,",
-     "start": 29.99,
-     "end": 30.814,
+     "start": 25.706,
+     "end": 26.543,
      "mono": true
     },
     {
-     "text": "with",
-     "start": 31.084,
-     "end": 31.334,
+     "text": "leaving",
+     "start": 26.878,
+     "end": 27.142,
      "mono": false
     },
     {
      "text": "a",
-     "start": 31.24,
-     "end": 31.49,
+     "start": 27.125,
+     "end": 27.375,
      "mono": false
     },
     {
      "text": "blank",
-     "start": 31.318,
-     "end": 31.674,
+     "start": 27.203,
+     "end": 27.546,
      "mono": false
     },
     {
-     "text": "hole",
-     "start": 31.657,
-     "end": 31.973,
+     "text": "slot",
+     "start": 27.529,
+     "end": 27.858,
      "mono": false
     },
     {
-     "text": "where",
-     "start": 31.956,
-     "end": 32.206,
+     "text": "for",
+     "start": 27.841,
+     "end": 28.091,
      "mono": false
     },
     {
-     "text": "printf",
-     "start": 32.138,
-     "end": 32.572,
+     "text": "printf.",
+     "start": 27.998,
+     "end": 28.588,
      "mono": true
-    },
-    {
-     "text": "should",
-     "start": 32.542,
-     "end": 32.792,
-     "mono": false
-    },
-    {
-     "text": "go.",
-     "start": 32.724,
-     "end": 33.08,
-     "mono": false
     }
    ],
    "words": [
     {
-     "t0": 25.996,
-     "t1": 26.231,
+     "t0": 22.767,
+     "t1": 23.002,
      "text": "Then"
     },
     {
-     "t0": 26.244,
-     "t1": 26.361,
+     "t0": 23.015,
+     "t1": 23.106,
      "text": "the"
     },
     {
-     "t0": 26.361,
-     "t1": 26.882,
+     "t0": 23.106,
+     "t1": 23.588,
      "text": "assembler"
     },
     {
-     "t0": 26.895,
-     "t1": 27.246,
-     "text": "stamps"
+     "t0": 23.601,
+     "t1": 23.796,
+     "text": "inks"
     },
     {
-     "t0": 27.26,
-     "t1": 27.481,
+     "t0": 23.809,
+     "t1": 24.03,
      "text": "those"
     },
     {
-     "t0": 27.494,
-     "t1": 27.819,
+     "t0": 24.043,
+     "t1": 24.369,
      "text": "steps"
     },
     {
-     "t0": 27.832,
-     "t1": 28.028,
+     "t0": 24.382,
+     "t1": 24.59,
      "text": "into"
     },
     {
-     "t0": 28.041,
-     "t1": 28.249,
+     "t0": 24.603,
+     "t1": 24.89,
      "text": "raw"
     },
     {
-     "t0": 28.262,
-     "t1": 28.666,
-     "text": "machine"
-    },
-    {
-     "t0": 28.679,
-     "t1": 29.174,
+     "t0": 24.903,
+     "t1": 25.228,
      "text": "bytes"
     },
     {
-     "t0": 29.551,
-     "t1": 29.746,
-     "text": "It"
+     "t0": 25.241,
+     "t1": 25.723,
+     "text": "inside"
     },
     {
-     "t0": 29.76,
-     "t1": 30.007,
-     "text": "builds"
-    },
-    {
-     "t0": 30.02,
-     "t1": 30.293,
+     "t0": 25.736,
+     "t1": 26.049,
      "text": "hello"
     },
     {
-     "t0": 30.306,
-     "t1": 30.567,
+     "t0": 26.062,
+     "t1": 26.309,
      "text": "dot"
     },
     {
-     "t0": 30.658,
-     "t1": 30.814,
+     "t0": 26.374,
+     "t1": 26.543,
      "text": "O"
     },
     {
-     "t0": 31.114,
-     "t1": 31.257,
-     "text": "with"
+     "t0": 26.908,
+     "t1": 27.142,
+     "text": "leaving"
     },
     {
-     "t0": 31.27,
-     "t1": 31.348,
+     "t0": 27.155,
+     "t1": 27.233,
      "text": "a"
     },
     {
-     "t0": 31.348,
-     "t1": 31.674,
+     "t0": 27.233,
+     "t1": 27.546,
      "text": "blank"
     },
     {
-     "t0": 31.687,
-     "t1": 31.973,
-     "text": "hole"
+     "t0": 27.559,
+     "t1": 27.858,
+     "text": "slot"
     },
     {
-     "t0": 31.986,
-     "t1": 32.155,
-     "text": "where"
+     "t0": 27.871,
+     "t1": 28.015,
+     "text": "for"
     },
     {
-     "t0": 32.168,
-     "t1": 32.442,
+     "t0": 28.028,
+     "t1": 28.288,
      "text": "print"
     },
     {
-     "t0": 32.455,
-     "t1": 32.572,
+     "t0": 28.301,
+     "t1": 28.588,
      "text": "F"
-    },
-    {
-     "t0": 32.572,
-     "t1": 32.741,
-     "text": "should"
-    },
-    {
-     "t0": 32.754,
-     "t1": 33.08,
-     "text": "go"
     }
    ]
   },
   {
    "id": "L6",
-   "speech": "Last comes the linker. It plugs in the C library and snaps on start. Out comes a dot out, ready for part two.",
-   "start": 33.597,
-   "end": 40.446,
+   "speech": "Last, the linker binds in the C library and clips on start. Out rolls a dot out, sealed for the kitchen in part two.",
+   "start": 29.105,
+   "end": 36.084,
    "tokens": [
     {
-     "text": "Last",
-     "start": 33.567,
-     "end": 33.949,
-     "mono": false
-    },
-    {
-     "text": "comes",
-     "start": 33.932,
-     "end": 34.183,
+     "text": "Last,",
+     "start": 29.075,
+     "end": 29.652,
      "mono": false
     },
     {
      "text": "the",
-     "start": 34.166,
-     "end": 34.416,
+     "start": 29.791,
+     "end": 30.041,
      "mono": false
     },
     {
-     "text": "linker.",
-     "start": 34.258,
-     "end": 34.691,
+     "text": "linker",
+     "start": 29.896,
+     "end": 30.225,
      "mono": false
     },
     {
-     "text": "It",
-     "start": 35.039,
-     "end": 35.289,
-     "mono": false
-    },
-    {
-     "text": "plugs",
-     "start": 35.247,
-     "end": 35.603,
+     "text": "binds",
+     "start": 30.208,
+     "end": 30.577,
      "mono": false
     },
     {
      "text": "in",
-     "start": 35.586,
-     "end": 35.836,
+     "start": 30.56,
+     "end": 30.81,
      "mono": false
     },
     {
      "text": "the",
-     "start": 35.651,
-     "end": 35.901,
+     "start": 30.612,
+     "end": 30.862,
      "mono": false
     },
     {
      "text": "C",
-     "start": 35.742,
-     "end": 36.019,
+     "start": 30.716,
+     "end": 30.98,
      "mono": false
     },
     {
      "text": "library",
-     "start": 36.002,
-     "end": 36.657,
+     "start": 30.963,
+     "end": 31.592,
      "mono": false
     },
     {
      "text": "and",
-     "start": 36.64,
-     "end": 36.89,
+     "start": 31.575,
+     "end": 31.825,
      "mono": false
     },
     {
-     "text": "snaps",
-     "start": 36.758,
-     "end": 37.243,
+     "text": "clips",
+     "start": 31.705,
+     "end": 32.1,
      "mono": false
     },
     {
      "text": "on",
-     "start": 37.226,
-     "end": 37.476,
+     "start": 32.083,
+     "end": 32.333,
      "mono": false
     },
     {
      "text": "_start.",
-     "start": 37.343,
-     "end": 37.764,
+     "start": 32.2,
+     "end": 32.621,
      "mono": true
     },
     {
      "text": "Out",
-     "start": 38.112,
-     "end": 38.389,
+     "start": 32.968,
+     "end": 33.285,
      "mono": false
     },
     {
-     "text": "comes",
-     "start": 38.372,
-     "end": 38.622,
+     "text": "rolls",
+     "start": 33.268,
+     "end": 33.545,
      "mono": false
     },
     {
      "text": "a.out,",
-     "start": 38.58,
-     "end": 39.157,
+     "start": 33.528,
+     "end": 34.092,
      "mono": true
     },
     {
-     "text": "ready",
-     "start": 39.492,
-     "end": 39.742,
+     "text": "sealed",
+     "start": 34.427,
+     "end": 34.717,
      "mono": false
     },
     {
      "text": "for",
-     "start": 39.661,
-     "end": 39.911,
+     "start": 34.7,
+     "end": 34.95,
+     "mono": false
+    },
+    {
+     "text": "the",
+     "start": 34.817,
+     "end": 35.067,
+     "mono": false
+    },
+    {
+     "text": "kitchen",
+     "start": 34.909,
+     "end": 35.277,
+     "mono": false
+    },
+    {
+     "text": "in",
+     "start": 35.26,
+     "end": 35.51,
      "mono": false
     },
     {
      "text": "Part",
-     "start": 39.804,
-     "end": 40.095,
+     "start": 35.364,
+     "end": 35.72,
      "mono": false
     },
     {
      "text": "2.",
-     "start": 40.078,
-     "end": 40.446,
+     "start": 35.703,
+     "end": 36.084,
      "mono": false
     }
    ],
    "words": [
     {
-     "t0": 33.597,
-     "t1": 33.949,
+     "t0": 29.105,
+     "t1": 29.652,
      "text": "Last"
     },
     {
-     "t0": 33.962,
-     "t1": 34.183,
-     "text": "comes"
-    },
-    {
-     "t0": 34.196,
-     "t1": 34.288,
+     "t0": 29.821,
+     "t1": 29.926,
      "text": "the"
     },
     {
-     "t0": 34.288,
-     "t1": 34.691,
+     "t0": 29.926,
+     "t1": 30.225,
      "text": "linker"
     },
     {
-     "t0": 35.069,
-     "t1": 35.264,
-     "text": "It"
+     "t0": 30.238,
+     "t1": 30.577,
+     "text": "binds"
     },
     {
-     "t0": 35.277,
-     "t1": 35.603,
-     "text": "plugs"
-    },
-    {
-     "t0": 35.616,
-     "t1": 35.681,
+     "t0": 30.59,
+     "t1": 30.65,
      "text": "in"
     },
     {
-     "t0": 35.681,
-     "t1": 35.772,
+     "t0": 30.642,
+     "t1": 30.746,
      "text": "the"
     },
     {
-     "t0": 35.772,
-     "t1": 36.019,
+     "t0": 30.746,
+     "t1": 30.98,
      "text": "C"
     },
     {
-     "t0": 36.032,
-     "t1": 36.657,
+     "t0": 30.993,
+     "t1": 31.592,
      "text": "library"
     },
     {
-     "t0": 36.67,
-     "t1": 36.788,
+     "t0": 31.605,
+     "t1": 31.725,
      "text": "and"
     },
     {
-     "t0": 36.788,
-     "t1": 37.243,
-     "text": "snaps"
+     "t0": 31.735,
+     "t1": 32.1,
+     "text": "clips"
     },
     {
-     "t0": 37.256,
-     "t1": 37.373,
+     "t0": 32.113,
+     "t1": 32.23,
      "text": "on"
     },
     {
-     "t0": 37.373,
-     "t1": 37.764,
+     "t0": 32.23,
+     "t1": 32.621,
      "text": "start"
     },
     {
-     "t0": 38.142,
-     "t1": 38.389,
+     "t0": 32.998,
+     "t1": 33.285,
      "text": "Out"
     },
     {
-     "t0": 38.402,
-     "t1": 38.597,
-     "text": "comes"
+     "t0": 33.298,
+     "t1": 33.545,
+     "text": "rolls"
     },
     {
-     "t0": 38.61,
-     "t1": 38.676,
+     "t0": 33.558,
+     "t1": 33.623,
      "text": "a"
     },
     {
-     "t0": 38.676,
-     "t1": 38.936,
+     "t0": 33.623,
+     "t1": 33.884,
      "text": "dot"
     },
     {
-     "t0": 38.949,
-     "t1": 39.157,
+     "t0": 33.897,
+     "t1": 34.092,
      "text": "out"
     },
     {
-     "t0": 39.522,
-     "t1": 39.678,
-     "text": "ready"
+     "t0": 34.457,
+     "t1": 34.717,
+     "text": "sealed"
     },
     {
-     "t0": 39.691,
-     "t1": 39.821,
+     "t0": 34.73,
+     "t1": 34.847,
      "text": "for"
     },
     {
-     "t0": 39.834,
-     "t1": 40.095,
+     "t0": 34.847,
+     "t1": 34.939,
+     "text": "the"
+    },
+    {
+     "t0": 34.939,
+     "t1": 35.277,
+     "text": "kitchen"
+    },
+    {
+     "t0": 35.29,
+     "t1": 35.394,
+     "text": "in"
+    },
+    {
+     "t0": 35.394,
+     "t1": 35.72,
      "text": "part"
     },
     {
-     "t0": 40.108,
-     "t1": 40.446,
+     "t0": 35.733,
+     "t1": 36.084,
      "text": "two"
     }
    ]
   },
   {
    "id": "L7",
-   "speech": "So, how does C become bytes? Copy headers. Write assembly. Stamp bytes. Link libraries.",
-   "start": 40.964,
-   "end": 47.735,
+   "speech": "So, how does C become a book of bytes? Paste headers. Typeset steps. Ink bytes. Bind libraries.",
+   "start": 36.602,
+   "end": 43.842,
    "tokens": [
     {
      "text": "So,",
-     "start": 40.934,
-     "end": 41.433,
+     "start": 36.572,
+     "end": 37.071,
      "mono": false
     },
     {
      "text": "how",
-     "start": 41.481,
-     "end": 41.731,
+     "start": 37.171,
+     "end": 37.421,
      "mono": false
     },
     {
      "text": "does",
-     "start": 41.572,
-     "end": 41.822,
+     "start": 37.262,
+     "end": 37.512,
      "mono": false
     },
     {
      "text": "C",
-     "start": 41.715,
-     "end": 41.965,
+     "start": 37.418,
+     "end": 37.668,
      "mono": false
     },
     {
      "text": "become",
-     "start": 41.845,
-     "end": 42.214,
+     "start": 37.562,
+     "end": 37.878,
+     "mono": false
+    },
+    {
+     "text": "a",
+     "start": 37.861,
+     "end": 38.111,
+     "mono": false
+    },
+    {
+     "text": "book",
+     "start": 37.939,
+     "end": 38.189,
+     "mono": false
+    },
+    {
+     "text": "of",
+     "start": 38.135,
+     "end": 38.385,
      "mono": false
     },
     {
      "text": "bytes?",
-     "start": 42.197,
-     "end": 42.67,
+     "start": 38.239,
+     "end": 38.698,
      "mono": false
     },
     {
-     "text": "Copy",
-     "start": 43.017,
-     "end": 43.438,
+     "text": "Paste",
+     "start": 39.046,
+     "end": 39.454,
      "mono": false
     },
     {
      "text": "headers.",
-     "start": 43.421,
-     "end": 43.933,
+     "start": 39.437,
+     "end": 39.909,
      "mono": false
     },
     {
-     "text": "Write",
-     "start": 44.28,
-     "end": 44.558,
+     "text": "Typeset",
+     "start": 40.257,
+     "end": 40.834,
      "mono": false
     },
     {
-     "text": "assembly.",
-     "start": 44.541,
-     "end": 45.066,
+     "text": "steps.",
+     "start": 40.817,
+     "end": 41.289,
      "mono": false
     },
     {
-     "text": "Stamp",
-     "start": 45.413,
-     "end": 45.886,
+     "text": "Ink",
+     "start": 41.637,
+     "end": 41.941,
      "mono": false
     },
     {
      "text": "bytes.",
-     "start": 45.869,
-     "end": 46.316,
+     "start": 41.924,
+     "end": 42.357,
      "mono": false
     },
     {
-     "text": "Link",
-     "start": 46.663,
-     "end": 46.98,
+     "text": "Bind",
+     "start": 42.705,
+     "end": 43.073,
      "mono": false
     },
     {
      "text": "libraries.",
-     "start": 46.963,
-     "end": 47.735,
+     "start": 43.056,
+     "end": 43.842,
      "mono": false
     }
    ],
    "words": [
     {
-     "t0": 40.964,
-     "t1": 41.433,
+     "t0": 36.602,
+     "t1": 37.071,
      "text": "So"
     },
     {
-     "t0": 41.511,
-     "t1": 41.602,
+     "t0": 37.201,
+     "t1": 37.292,
      "text": "how"
     },
     {
-     "t0": 41.602,
-     "t1": 41.732,
+     "t0": 37.292,
+     "t1": 37.435,
      "text": "does"
     },
     {
-     "t0": 41.745,
-     "t1": 41.865,
+     "t0": 37.448,
+     "t1": 37.579,
      "text": "C"
     },
     {
-     "t0": 41.875,
-     "t1": 42.214,
+     "t0": 37.592,
+     "t1": 37.878,
      "text": "become"
     },
     {
-     "t0": 42.227,
-     "t1": 42.67,
+     "t0": 37.891,
+     "t1": 37.969,
+     "text": "a"
+    },
+    {
+     "t0": 37.969,
+     "t1": 38.151,
+     "text": "book"
+    },
+    {
+     "t0": 38.165,
+     "t1": 38.269,
+     "text": "of"
+    },
+    {
+     "t0": 38.269,
+     "t1": 38.698,
      "text": "bytes"
     },
     {
-     "t0": 43.047,
-     "t1": 43.438,
-     "text": "Copy"
+     "t0": 39.076,
+     "t1": 39.454,
+     "text": "Paste"
     },
     {
-     "t0": 43.451,
-     "t1": 43.933,
+     "t0": 39.467,
+     "t1": 39.909,
      "text": "headers"
     },
     {
-     "t0": 44.31,
-     "t1": 44.558,
-     "text": "Write"
+     "t0": 40.287,
+     "t1": 40.834,
+     "text": "Typeset"
     },
     {
-     "t0": 44.571,
-     "t1": 45.066,
-     "text": "assembly"
+     "t0": 40.847,
+     "t1": 41.289,
+     "text": "steps"
     },
     {
-     "t0": 45.443,
-     "t1": 45.886,
-     "text": "Stamp"
+     "t0": 41.667,
+     "t1": 41.941,
+     "text": "Ink"
     },
     {
-     "t0": 45.899,
-     "t1": 46.316,
+     "t0": 41.954,
+     "t1": 42.357,
      "text": "bytes"
     },
     {
-     "t0": 46.693,
-     "t1": 46.98,
-     "text": "Link"
+     "t0": 42.735,
+     "t1": 43.073,
+     "text": "Bind"
     },
     {
-     "t0": 46.993,
-     "t1": 47.735,
+     "t0": 43.086,
+     "t1": 43.842,
      "text": "libraries"
     }
    ]
@@ -1448,118 +1338,118 @@ window.TIMELINE = {
   {
    "id": "L8",
    "speech": "Comment bytes for the cheat sheet, and follow the Linux dev.",
-   "start": 48.252,
-   "end": 51.508,
+   "start": 44.359,
+   "end": 47.614,
    "tokens": [
     {
      "text": "Comment",
-     "start": 48.222,
-     "end": 48.747,
+     "start": 44.329,
+     "end": 44.854,
      "mono": false
     },
     {
      "text": "\"BYTES\"",
-     "start": 48.73,
-     "end": 48.995,
+     "start": 44.837,
+     "end": 45.101,
      "mono": false
     },
     {
      "text": "for",
-     "start": 48.978,
-     "end": 49.228,
+     "start": 45.084,
+     "end": 45.334,
      "mono": false
     },
     {
      "text": "the",
-     "start": 49.095,
-     "end": 49.345,
+     "start": 45.202,
+     "end": 45.452,
      "mono": false
     },
     {
      "text": "cheat",
-     "start": 49.173,
-     "end": 49.489,
+     "start": 45.28,
+     "end": 45.596,
      "mono": false
     },
     {
      "text": "sheet,",
-     "start": 49.472,
-     "end": 49.841,
+     "start": 45.579,
+     "end": 45.948,
      "mono": false
     },
     {
      "text": "and",
-     "start": 50.163,
-     "end": 50.413,
+     "start": 46.269,
+     "end": 46.519,
      "mono": false
     },
     {
      "text": "follow",
-     "start": 50.241,
-     "end": 50.674,
+     "start": 46.347,
+     "end": 46.781,
      "mono": false
     },
     {
      "text": "@thelinuxdev",
-     "start": 50.657,
-     "end": 51.508,
+     "start": 46.764,
+     "end": 47.614,
      "mono": false
     }
    ],
    "words": [
     {
-     "t0": 48.252,
-     "t1": 48.747,
+     "t0": 44.359,
+     "t1": 44.854,
      "text": "Comment"
     },
     {
-     "t0": 48.76,
-     "t1": 48.995,
+     "t0": 44.867,
+     "t1": 45.101,
      "text": "bytes"
     },
     {
-     "t0": 49.008,
-     "t1": 49.125,
+     "t0": 45.114,
+     "t1": 45.232,
      "text": "for"
     },
     {
-     "t0": 49.125,
-     "t1": 49.203,
+     "t0": 45.232,
+     "t1": 45.31,
      "text": "the"
     },
     {
-     "t0": 49.203,
-     "t1": 49.489,
+     "t0": 45.31,
+     "t1": 45.596,
      "text": "cheat"
     },
     {
-     "t0": 49.502,
-     "t1": 49.841,
+     "t0": 45.609,
+     "t1": 45.948,
      "text": "sheet"
     },
     {
-     "t0": 50.193,
-     "t1": 50.271,
+     "t0": 46.299,
+     "t1": 46.377,
      "text": "and"
     },
     {
-     "t0": 50.271,
-     "t1": 50.674,
+     "t0": 46.377,
+     "t1": 46.781,
      "text": "follow"
     },
     {
-     "t0": 50.687,
-     "t1": 50.805,
+     "t0": 46.794,
+     "t1": 46.911,
      "text": "the"
     },
     {
-     "t0": 50.805,
-     "t1": 51.143,
+     "t0": 46.911,
+     "t1": 47.25,
      "text": "Linux"
     },
     {
-     "t0": 51.156,
-     "t1": 51.508,
+     "t0": 47.263,
+     "t1": 47.614,
      "text": "dev"
     }
    ]

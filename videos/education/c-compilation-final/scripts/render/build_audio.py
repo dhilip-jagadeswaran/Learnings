@@ -40,33 +40,33 @@ LINES = [
     ),
     dict(
         id="L2",
-        speech="Think of hello dot C as a handwritten recipe. Your CPU only reads bytes.",
-        caps="Think of hello.c|3 as a handwritten recipe. Your CPU only reads bytes.".split(),
+        speech="Your hello dot C file enters a print shop. Only raw bytes leave.",
+        caps="Your hello.c|3 file enters a print shop. Only raw bytes leave.".split(),
     ),
     dict(
         id="L3",
-        speech="So first comes the preprocessor. It copies in borrowed pages from standard I O dot H. Now seven lines become eight hundred forty five.",
-        caps="So first comes the preprocessor. It copies in borrowed pages from stdio.h|5 Now 7 lines become 845.|4".split(),
+        speech="First, the preprocessor pastes borrowed pages from standard I O dot H. Seven lines become eight hundred forty five.",
+        caps="First, the preprocessor pastes borrowed pages from stdio.h|5 7 lines become 845.|4".split(),
     ),
     dict(
         id="L4",
-        speech="Next comes the compiler. It rewrites your C into simple steps the chip understands, called assembly.",
-        caps="Next comes the compiler. It rewrites your C into simple steps the chip understands, called assembly.".split(),
+        speech="Next, the compiler typesets your C into simple press steps called assembly.",
+        caps="Next, the compiler typesets your C into simple press steps called assembly.".split(),
     ),
     dict(
         id="L5",
-        speech="Then the assembler stamps those steps into raw machine bytes. It builds hello dot O, with a blank hole where print F should go.",
-        caps="Then the assembler stamps those steps into raw machine bytes. It builds hello.o,|3 with a blank hole where printf|2 should go.".split(),
+        speech="Then the assembler inks those steps into raw bytes inside hello dot O, leaving a blank slot for print F.",
+        caps="Then the assembler inks those steps into raw bytes inside hello.o,|3 leaving a blank slot for printf.|2".split(),
     ),
     dict(
         id="L6",
-        speech="Last comes the linker. It plugs in the C library and snaps on start. Out comes a dot out, ready for part two.",
-        caps="Last comes the linker. It plugs in the C library and snaps on _start. Out comes a.out,|3 ready for Part 2.".split(),
+        speech="Last, the linker binds in the C library and clips on start. Out rolls a dot out, sealed for the kitchen in part two.",
+        caps="Last, the linker binds in the C library and clips on _start. Out rolls a.out,|3 sealed for the kitchen in Part 2.".split(),
     ),
     dict(
         id="L7",
-        speech="So, how does C become bytes? Copy headers. Write assembly. Stamp bytes. Link libraries.",
-        caps="So, how does C become bytes? Copy headers. Write assembly. Stamp bytes. Link libraries.".split(),
+        speech="So, how does C become a book of bytes? Paste headers. Typeset steps. Ink bytes. Bind libraries.",
+        caps="So, how does C become a book of bytes? Paste headers. Typeset steps. Ink bytes. Bind libraries.".split(),
     ),
     dict(
         id="L8",
@@ -82,7 +82,7 @@ SCENE_LEAD = 0.34
 
 SCENES = [
     ("hook", ["L1"]),
-    ("recipe", ["L2"]),
+    ("shop", ["L2"]),
     ("cpp", ["L3"]),
     ("cc1", ["L4"]),
     ("as", ["L5"]),
@@ -424,14 +424,14 @@ def synth_sfx(tl):
     add_tone(find_word("L1", "wrong") - 0.04, 0.16, 175.0, 110.0, 0.15)
     for lid, word in [
         ("L1", "four"), ("L1", "helpers"), ("L1", "translate"),
-        ("L3", "copies"), ("L3", "seven"), ("L3", "eight"),
-        ("L4", "rewrites"), ("L4", "assembly"),
-        ("L5", "stamps"), ("L5", "blank"),
-        ("L6", "plugs"), ("L6", "snaps"),
-        ("L7", "copy"), ("L7", "write"), ("L7", "stamp"), ("L7", "link"),
+        ("L3", "pastes"), ("L3", "seven"), ("L3", "eight"),
+        ("L4", "typesets"), ("L4", "assembly"),
+        ("L5", "inks"), ("L5", "blank"),
+        ("L6", "binds"), ("L6", "clips"),
+        ("L7", "paste"), ("L7", "typeset"), ("L7", "ink"), ("L7", "bind"),
     ]:
         add_tone(find_word(lid, word) - 0.04, 0.09, 640.0, 920.0, 0.09)
-    for lid, word in [("L6", "out"), ("L8", "comment")]:
+    for lid, word in [("L6", "rolls"), ("L8", "comment")]:
         add_tone(find_word(lid, word) - 0.04, 0.28, 1320.0, 1320.0, 0.10)
     return sfx
 

@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>What runs before main()</title>
+<style>
+@font-face{font-family:DINish;src:url(fonts/DINish-Regular.ttf);font-weight:400}
+@font-face{font-family:DINish;src:url(fonts/DINish-Bold.ttf);font-weight:700}
+@font-face{font-family:CascMono;src:url(fonts/CascadiaMono.ttf);font-weight:400 700}
+*{box-sizing:border-box;margin:0}
+body{width:1080px;height:1920px;overflow:hidden;background:#0b1020;color:#f8fafc;font-family:DINish}
+svg{position:absolute;inset:0}
+text{font-family:DINish;font-weight:700}
+.m{font-family:CascMono}
+#caps{position:absolute;left:70px;width:940px;top:854px;height:90px;display:flex;align-items:center;justify-content:center;gap:4px;font-size:56px;font-weight:700;line-height:1.2;white-space:nowrap}
+#caps span{padding:2px 10px;border-radius:12px}
+#caps .next{color:#94a3b8}
+#caps .on{background:#fbbf24;color:#0b1020}
+#caps .mono{font-family:CascMono;font-size:50px;line-height:1.38}
+</style>
+</head>
+<body>
+<svg id="s" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<div id="caps"></div>
+<script src="timeline.js"></script>
+<script src="world.js"></script>
+</body>
+</html>

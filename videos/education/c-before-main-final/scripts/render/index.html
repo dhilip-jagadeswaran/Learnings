@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>What runs before main(): final</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="app">
+  <div id="bg"><div id="grid"></div><div id="beatGlow"></div><div id="vignette"></div></div>
+  <header id="hud"><div class="hud-l"><i></i>C program · Part 2</div><div>@thelinuxdev</div></header>
+
+  <section class="scene" id="sc-hook">
+    <div id="hkTitle">
+      <h1 id="hkA">Your C program<br>starts at <span class="lm m">main()</span>?</h1>
+      <h1 id="hkB"><span class="rd">Wrong.</span><br>3 things run first.</h1>
+    </div>
+    <svg class="full" id="hkSvg" width="1080" height="1920"></svg>
+  </section>
+
+  <section class="scene" id="sc-world">
+    <h1 class="hd"><span class="lm m">main()</span> is the chef.</h1>
+    <h1 class="hd"><span class="cy">Kernel</span> gives space.</h1>
+    <h1 class="hd"><span class="vi">Loader</span> brings printf.</h1>
+    <h1 class="hd"><span class="am m">_start</span> calls <span class="lm m">main()</span>.</h1>
+    <h1 class="hd">Now <span class="lm m">main()</span> runs.</h1>
+    <h1 class="hd">What runs before <span class="lm m">main()</span>?</h1>
+    <div id="kit"><svg id="kitSvg" width="930" height="420" viewBox="0 0 1240 560"></svg></div>
+    <div id="low">
+      <div id="disk">
+        <svg width="620" height="138" viewBox="0 0 620 138"><path d="M3 44V92C3 117 140 135 310 135S617 117 617 92V44Z" fill="#1b1430" stroke="#7C6B9E" stroke-width="3"/><ellipse cx="310" cy="44" rx="307" ry="41" fill="#2a2045" stroke="#A78BFA" stroke-width="3"/><text x="310" y="124" text-anchor="middle" font-family="CascMono" font-weight="700" font-size="62" fill="#E2E8F0">disk</text></svg>
+        <div id="card"><b>a.out</b></div>
+      </div>
+      <div id="brd"><div id="stage"><div id="rig">
+        <div class="under" style="transform:translateZ(-18px)"></div><div class="under" style="transform:translateZ(-9px)"></div>
+        <div id="board"><div id="bTitle">your program's space in memory</div></div>
+        <div class="blk" id="bCode" style="left:20px;top:96px;width:512px;height:276px;--c:#818CF8"><div class="top">
+          <div class="lb" style="left:20px;top:8px">your code</div>
+          <div class="tile" id="tStart" style="left:14px;top:74px;width:480px;height:88px;--c:#FBBF24"><div class="lb" style="left:14px;top:13px">_start</div><div class="sm" id="byGcc" style="right:20px;top:20px">added by gcc</div></div>
+          <div class="tile" id="tMain" style="left:14px;top:174px;width:480px;height:88px;--c:#A3E635"><div class="lb" style="left:14px;top:13px">main()</div><div class="lb" style="left:190px;top:13px;color:#F8FAFC">printf(<span id="hole">?</span>)</div></div>
+        </div></div>
+        <div class="blk" id="bData" style="left:20px;top:390px;width:300px;height:156px;--c:#2DD4BF"><div class="top"><div class="lb" style="left:20px;top:10px">data</div><div class="sm late" style="left:20px;bottom:22px">"Hello…"</div></div></div>
+        <div class="blk" id="bStack" style="left:340px;top:390px;width:492px;height:156px;--c:#94A3B8"><div class="top"><div class="lb" style="left:20px;top:10px">stack</div><div class="sm late" id="stTip" style="left:20px;bottom:22px">tracks function calls</div><div class="fr" id="frM" style="left:16px;--c:#A3E635">main()</div><div class="fr" id="frP" style="left:250px;--c:#E879F9">printf</div></div></div>
+        <div class="blk" id="bLib" style="left:556px;top:96px;width:276px;height:276px;--c:#E879F9"><div class="top"><div class="lb" style="left:20px;top:8px">C library</div>
+          <div class="tile" id="tPf" style="left:16px;top:148px;width:240px;height:112px;--c:#F0ABFC"><div class="lb" style="left:38px;top:24px">printf</div></div></div></div>
+      </div></div></div>
+    </div>
+  </section>
+
+  <section class="scene" id="sc-end">
+    <h1 class="hd" style="display:block">Get the interview notes.</h1>
+    <svg class="full" id="endSvg" width="1080" height="1920"></svg>
+    <div id="cta">Comment "MAIN"<div id="sheen"></div></div>
+    <div id="follow">Follow @thelinuxdev</div>
+  </section>
+
+  <div id="captions"></div>
+  <div id="scanlines"></div>
+  <div id="cover">
+    <div class="cv-t">What runs<br>before <span class="lm m">main()</span>?</div>
+    <svg class="full" id="cvSvg" width="1080" height="1920"></svg>
+    <div class="cv-f"><span>@thelinuxdev</span><div>Comment "MAIN"</div></div>
+  </div>
+</div>
+<script src="timeline.js"></script>
+<script src="world.js"></script>
+</body>
+</html>

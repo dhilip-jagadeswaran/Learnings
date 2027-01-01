@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>What runs before main() — direct</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="app">
+  <div id="bg"><div id="grid"></div><div id="beatGlow"></div><div id="vignette"></div></div>
+  <header id="hud"><div class="hud-l"><i></i>C program · Part 2</div><div>@thelinuxdev</div></header>
+
+  <section class="scene" id="sc-hook">
+    <div class="s-head"><div class="kicker">What runs first?</div></div>
+    <div id="hkTitle">
+      <h1 id="hkA">Your C program<br>starts at <span class="lm m">main()</span>?</h1>
+      <h1 id="hkB"><span class="rd">Wrong.</span><br>3 things run first.</h1>
+    </div>
+    <div id="hkStage">
+      <div id="hkFloor"></div>
+      <div class="slot" style="left:74px"></div><div class="slot" style="left:314px"></div><div class="slot" style="left:554px"></div><div class="slot" style="left:794px"></div>
+      <div class="qt" id="qm" style="--c:#A3E635"><div><b>main()</b><span id="qmT">first in line?</span></div></div>
+      <div class="qt q" style="--c:#22D3EE"><div><b>?</b><span>runs 1st</span></div></div>
+      <div class="qt q" style="--c:#E879F9"><div><b>?</b><span>runs 2nd</span></div></div>
+      <div class="qt q" style="--c:#FBBF24"><div><b>?</b><span>runs 3rd</span></div></div>
+      <div class="stamp" id="hkX">✕</div>
+    </div>
+    <div class="term" style="left:64px;top:1010px;width:952px;height:88px;padding:22px 28px;font-size:36px"><span class="p">$</span> <span id="hkCmd"></span><span class="caret"></span></div>
+  </section>
+
+  <section class="scene" id="sc-mem">
+    <div id="world">
+      <div id="stage"><div id="rig">
+        <div class="under" style="transform:translateZ(-18px)"></div><div class="under" style="transform:translateZ(-9px)"></div>
+        <div id="board"><div id="bTitle">memory · your program's own space</div></div>
+        <div class="gh" style="left:24px;top:88px;width:520px;height:250px"></div><div class="gh" style="left:24px;top:356px;width:250px;height:144px"></div>
+        <div class="gh" style="left:294px;top:356px;width:250px;height:144px"></div><div class="gh" style="left:566px;top:88px;width:270px;height:412px"></div>
+        <div class="blk" id="bCode" style="left:24px;top:88px;width:520px;height:250px;--c:#818CF8"><div class="top">
+          <div class="tile" id="tStart" style="left:16px;top:14px;width:184px;height:172px;--c:#FBBF24"><div class="lb" style="left:14px;top:14px">_start</div><div class="sm" id="byGcc" style="left:15px;top:92px;line-height:1.3">added by<br>gcc</div></div>
+          <div class="tile" id="tMain" style="left:214px;top:14px;width:288px;height:172px;--c:#A3E635"><div class="lb" style="left:16px;top:14px">main()</div><div class="lb" style="left:16px;top:96px;font-size:34px;color:#F8FAFC">printf(<span id="hole">?</span>)</div></div>
+          <div class="lb" style="left:18px;bottom:9px">your code</div></div></div>
+        <div class="blk" id="bData" style="left:24px;top:356px;width:250px;height:144px;--c:#2DD4BF"><div class="top"><div class="lb" style="left:16px;top:14px">data</div><div class="sm" style="left:16px;bottom:18px">"Hello, World!"</div></div></div>
+        <div class="blk" id="bStack" style="left:294px;top:356px;width:250px;height:144px;--c:#94A3B8"><div class="top"><div class="lb" style="left:16px;top:14px">stack</div><div class="sm" style="left:16px;bottom:18px">local variables</div></div></div>
+        <div class="blk" id="bLib" style="left:566px;top:88px;width:270px;height:412px;--c:#E879F9"><div class="top"><div class="lb" style="left:18px;bottom:52px;font-size:40px">C library</div><div class="sm" style="left:18px;bottom:16px;font-size:27px">libc.so.6</div>
+          <div class="tile" id="tPf" style="left:18px;top:18px;width:230px;height:130px;--c:#F0ABFC"><div class="lb" style="left:18px;top:28px;font-size:42px">printf</div></div></div></div>
+      </div></div>
+      <div id="kbar"><i></i><div><b>kernel</b><span id="kTxt"></span></div></div>
+      <div id="disk">
+        <svg width="620" height="138" viewBox="0 0 620 138"><path d="M3 44V92C3 117 140 135 310 135S617 117 617 92V44Z" fill="#1b1430" stroke="#7C6B9E" stroke-width="3"/><ellipse cx="310" cy="44" rx="307" ry="41" fill="#2a2045" stroke="#A78BFA" stroke-width="3"/><ellipse cx="310" cy="44" rx="225" ry="27" fill="none" stroke="#7C6B9E" stroke-width="2"/><text x="310" y="125" text-anchor="middle" font-family="CascMono" font-weight="700" font-size="44" fill="#E2E8F0">disk</text></svg>
+        <div id="card"><b>a.out</b><div class="chip" style="left:20px;--c:#A5B4FC">code</div><div class="chip" style="left:140px;--c:#5EEAD4">data</div></div>
+      </div>
+      <div id="dead">only a file · not running</div>
+      <div class="term" id="out"><span class="p">$</span> ./a.out
+<span class="o" id="outT"></span></div>
+    </div>
+    <div class="s-head hd"><div class="kicker">Your program, after gcc</div><h1><span class="m">a.out</span> is only a file.</h1></div>
+    <div class="s-head hd"><div class="kicker">Kernel · the core of Linux</div><h1><span class="cy">Kernel</span> gives memory.</h1></div>
+    <div class="s-head hd"><div class="kicker">Loader · brings in libraries</div><h1><span class="pk-t">Loader</span> brings printf.</h1></div>
+    <div class="s-head hd"><div class="kicker">_start · a tiny helper</div><h1><span class="am m">_start</span> calls <span class="lm m">main()</span>.</h1></div>
+    <div class="s-head hd"><div class="kicker">main() · the code you wrote</div><h1>Now <span class="lm m">main()</span> runs.</h1></div>
+    <div class="s-head hd"><div class="kicker">Exit · 0 means success</div><h1><span class="lm m">main()</span> returns 0.</h1></div>
+  </section>
+
+  <section class="scene" id="sc-recap">
+    <div class="s-head"><div class="kicker">Your interview answer</div><h1>What runs before <span class="lm m">main()</span>?</h1></div>
+    <div id="rcWrap">
+      <div class="row" style="top:0;--c:#22D3EE"><b>kernel</b><span>gives space</span></div>
+      <div class="row" style="top:190px;--c:#E879F9"><b>loader</b><span>brings the C library</span></div>
+      <div class="row" style="top:380px;--c:#FBBF24"><b>_start</b><span>calls main()</span></div>
+      <div class="row" style="top:570px;--c:#A3E635"><b>main()</b><span>now your code runs</span></div>
+      <div id="rcRail"></div>
+    </div>
+  </section>
+
+  <section class="scene" id="sc-end">
+    <div class="s-head"><div class="kicker">Try it on Linux</div><h1>See it yourself.</h1></div>
+    <div class="term cmd" style="top:396px"><div class="c"><span class="p">$</span> readelf -h a.out</div><div class="d">shows where your file really starts</div></div>
+    <div class="term cmd" style="top:588px"><div class="c"><span class="p">$</span> strace ./a.out</div><div class="d">shows every request to the kernel</div></div>
+    <div id="cta">Comment "MAIN"<div id="sheen"></div></div>
+    <div id="follow">Follow @thelinuxdev</div>
+  </section>
+
+  <div id="captions"></div>
+  <div id="scanlines"></div>
+  <div id="cover">
+    <div class="kicker cv-k">C program · Part 2</div>
+    <div class="cv-t">What runs<br>before <span class="lm m">main()</span>?</div>
+    <div class="cv-f"><span>@thelinuxdev</span><div>Comment "MAIN"</div></div>
+  </div>
+</div>
+<script src="timeline.js"></script>
+<script src="world.js"></script>
+</body>
+</html>

@@ -1,12 +1,14 @@
 #!/usr/bin/env python3
-"""Render the V3 motion cut. Stills: render_v3.py --at 1 2.5  Video: render_v3.py OUT.mp4 AUDIO.wav"""
-import subprocess, sys, tempfile
+"""Render the motion cut (V3 onward). Stills: render_v3.py --at 1 2.5  Video: render_v3.py OUT.mp4 AUDIO.wav"""
+import json, subprocess, sys, tempfile
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 
 HERE = Path(__file__).resolve().parent
-FPS, FRAMES, GOP, WORKERS = 30, 2031, 60, 6
+TL = (HERE / "timeline.js").read_text(encoding="utf-8")
+FPS, GOP, WORKERS = 30, 60, 6
+FRAMES = round(json.loads(TL[TL.index("{"):TL.rindex("}") + 1])["duration"] * FPS)
 ENC = ("-c:v libx264 -preset slow -crf 17 -maxrate 12M -bufsize 24M -profile:v high -g 60 -keyint_min 30 -sc_threshold 0 -aq-mode 3 "
        "-pix_fmt yuv420p -color_range tv -colorspace bt709 -color_primaries bt709 -color_trc bt709").split()
 
@@ -39,7 +41,7 @@ def chunk(a):
 
 if __name__ == "__main__":
     if sys.argv[1] == "--at":
-        d = Path("/tmp/vo/c3"); d.mkdir(exist_ok=True)
+        d = Path("/tmp/vo/c3"); d.mkdir(parents=True, exist_ok=True)
         shoot([float(x) for x in sys.argv[2:]], lambda t, jpg: (d / f"{t:06.2f}.jpg").write_bytes(jpg))
     else:
         dst, wav = sys.argv[1:]

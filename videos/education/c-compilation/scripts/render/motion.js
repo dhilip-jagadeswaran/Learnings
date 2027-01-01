@@ -134,14 +134,14 @@
 
   // 4 · each C line lights the assembly it turned into: load, call, return
   const asm = QA('#sc-compile .asm .ln'), cpCode = Q('#cpIn .code'), find = s => asm.findIndex(e => e.textContent.trim().startsWith(s));
-  const PAIR = [['load', 'leaq', 2], ['call', 'call', 2], ['return', 'ret', 3]].map(([s, m, c]) => ({ t: w('L5', s) - .06, i: find(m), c }));
+  const PAIR = [['load', 'leaq', 1], ['call', 'call', 1], ['return', 'ret', 2]].map(([s, m, c]) => ({ t: w('L5', s) - .06, i: find(m), c }));
   const tTr = w('L5', 'translates'), one = w('L5', 'one');
   if (PAIR.some(p => p.i < 0)) throw Error('asm line missing');
   F.compile = t => {
     const o = mid(Q('#cpOut'));
     for (let i = 0; i < 8; i++) {
       const u = (t - (tTr - .1 + i * .15)) / .7; if (u <= 0 || u >= 1) continue;
-      const s = lineAt(cpCode, i % 5, 5), [x, y] = arc({ x: s.x - 60, y: s.y }, { x: o.l + 120, y: o.t + 90 + i * 34 }, io(u), 60);
+      const s = lineAt(cpCode, i % 4, 4), [x, y] = arc({ x: s.x - 60, y: s.y }, { x: o.l + 120, y: o.t + 90 + i * 34 }, io(u), 60);
       fly(u < .5 ? ['int', 'main', 'printf', 'return'][i % 4] : ['subq', 'leaq', 'call', 'ret'][i % 4], x, y, u < .5 ? '#67E8F9' : '#FBBF24', Math.min(u * 6, (1 - u) * 5), 1);
     }
     let on = -1; PAIR.forEach((p, i) => { if (t >= p.t) on = i; });
@@ -152,7 +152,7 @@
       if (on >= 0) e.style.opacity = hot ? 1 : p >= 0 && p < on ? .85 : .42;
       if (hot) e.style.transform = `translateX(${(12 * out(P(t, PAIR[p].t, .25))).toFixed(1)}px)`;
     });
-    if (on >= 0) { const p = PAIR[on], m = mid(asm[p.i]), s = lineAt(cpCode, p.c, 5); beam({ x: s.x - 6, y: s.y }, { x: m.l + 4, y: m.y }, out(P(t, p.t, .28)), '#FBBF24'); }
+    if (on >= 0) { const p = PAIR[on], m = mid(asm[p.i]), s = lineAt(cpCode, p.c, 4); beam({ x: s.x - 6, y: s.y }, { x: m.l + 4, y: m.y }, out(P(t, p.t, .28)), '#FBBF24'); }
     path('compile', t, [[0, 540, 1100, 1, 540, 1100], [one - .4, 540, 1100, 1.045, 540, 1100]], 1);
   };
 
@@ -198,7 +198,7 @@
       const u = (t - (tWr - .45 + j * .07)) / .5; if (u <= 0 || u >= 1) continue;
       const [x, y] = arc({ x: m.x - 200 + j * 50, y: m.y }, { x: oR.x - 160 + j * 40, y: oR.y }, io(u), 0); fly(LP[j % 3][j % 2], x, y, LC[j % 3], Math.min(u * 6, (1 - u) * 4), .9);
     }
-    const k = P(t, tA - .1, .3), v = k <= 0 ? 'e8 ?? ?? ?? ??' : k < 1 ? 'e8 ' + [0, 1, 2, 3].map(j => rnd(j, 3, Math.floor(k * 6))).join(' ') : 'e8 03 ff ff ff';
+    const k = P(t, tA - .1, .3), v = k <= 0 ? 'e8 ?? ?? ?? ??' : k < 1 ? 'e8 ' + [0, 1, 2, 3].map(j => rnd(j, 3, Math.floor(k * 6))).join(' ') : 'e8 dc ff ff ff';
     if (hole.textContent !== v) hole.textContent = v;
     hole.style.color = k < 1 ? '#FB7185' : '#BEF264';
     if (t > tA) { const h = mid(hole); ring(h.x, h.y, (t - tA - .2) / .6, '#A3E635', 150); }

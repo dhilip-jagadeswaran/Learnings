@@ -50,7 +50,7 @@ W, H = 1080, 1920
 SR = 48000
 
 VOICE_DEFAULT = "en-US-AndrewNeural"  # warm, conversational narrator (natural sentence flow)
-RATE = "-3%"                          # calm, beginner-clear teaching pace
+RATE = "+2%"                          # keeps the reel under 60 s
 
 # -----------------------------------------------------------------------------
 # Narration script (final). caps: token|spoken_word_count
@@ -59,39 +59,39 @@ RATE = "-3%"                          # calm, beginner-clear teaching pace
 # -----------------------------------------------------------------------------
 LINES = [
     dict(id="L1",
-         speech="Your processor only understands numbers. It has never seen C.",
-         caps=["Your", "processor", "only", "understands", "numbers.", "It", "has", "never", "seen", "C."]),
+         speech="Your CPU has never seen a single line of C. It only understands numbers.",
+         caps=["Your", "CPU", "has", "never", "seen", "a", "single", "line", "of", "C.", "It", "only", "understands", "numbers."]),
     dict(id="L2",
-         speech="Watch hello dot C become bytes your processor can run.",
-         caps=["Watch", "hello.c|3", "become", "bytes", "your", "processor", "can", "run."]),
+         speech="Watch hello dot C become bytes it can run.",
+         caps=["Watch", "hello.c|3", "become", "bytes", "it", "can", "run."]),
     dict(id="L3",
-         speech="G C C is a driver that runs four tools: preprocessor, compiler, assembler, linker.",
-         caps=["gcc|3", "is", "a", "driver", "that", "runs", "four", "tools:",
+         speech="G C C runs four tools: preprocessor, compiler, assembler, linker.",
+         caps=["gcc|3", "runs", "four", "tools:",
                "preprocessor,", "compiler,", "assembler,", "linker."]),
     dict(id="L4",
-         speech="The preprocessor expands hash include and macros, pasting headers in. hello dot I is still C.",
-         caps=["The", "preprocessor", "expands", "#include|2", "and", "macros,",
+         speech="The preprocessor expands hash include, pasting headers in. hello dot I is still C.",
+         caps=["The", "preprocessor", "expands", "#include,|2",
                "pasting", "headers", "in.", "hello.i|3", "is", "still", "C."]),
     dict(id="L5",
          speech="The compiler translates C into assembly, hello dot S: one instruction per line, load, call, return.",
          caps=["The", "compiler", "translates", "C", "into", "assembly,", "hello.s|3",
                "one", "instruction", "per", "line:", "load,", "call,", "return."]),
     dict(id="L6",
-         speech="The assembler turns instructions into machine code bytes: hello dot O, an E L F with unresolved calls.",
-         caps=["The", "assembler", "turns", "instructions", "into", "machine", "code", "bytes:",
-               "hello.o|3", "an", "ELF|3", "with", "unresolved", "calls."]),
+         speech="The assembler turns that into machine code bytes: hello dot O, with unresolved calls.",
+         caps=["The", "assembler", "turns", "that", "into", "machine", "code", "bytes:",
+               "hello.o,|3", "with", "unresolved", "calls."]),
     dict(id="L7",
          speech="The linker adds startup code and lib C, resolves calls, and writes a dot out.",
          caps=["The", "linker", "adds", "startup", "code", "and", "libc,|2", "resolves",
                "calls,", "and", "writes", "a.out|3"]),
     dict(id="L8",
-         speech="At runtime, the kernel maps the E L F. The dynamic loader loads lib C, then jumps in.",
-         caps=["At", "runtime,", "the", "kernel", "maps", "the", "ELF|3",
+         speech="The kernel maps the E L F. The dynamic loader loads lib C, then jumps in.",
+         caps=["The", "kernel", "maps", "the", "ELF.|3",
                "The", "dynamic", "loader", "loads", "libc,|2", "then", "jumps", "in."]),
     dict(id="L9",
-         speech="Inside your CPU, instructions loop: fetch, decode, execute. Then write syscall prints fourteen bytes: Hello, World!",
+         speech="Inside your CPU, instructions loop: fetch, decode, execute. Then a write syscall prints fourteen bytes: Hello, World!",
          caps=["Inside", "your", "CPU,", "instructions", "loop:", "fetch,", "decode,", "execute.",
-               "Then", "write", "syscall", "prints", "fourteen", "bytes:", "Hello,", "World!"]),
+               "Then", "a", "write", "syscall", "prints", "fourteen", "bytes:", "Hello,", "World!"]),
     dict(id="L10",
          speech="Dot hex? That's Intel HEX, for microcontrollers. Linux runs E L F.",
          caps=[".hex?|2", "That's", "Intel", "HEX,", "for", "microcontrollers.", "Linux", "runs", "ELF|3"]),
@@ -102,7 +102,7 @@ LINES = [
 
 LEAD_IN = 0.22
 TAIL = 0.65
-SCENE_PAD = 0.28   # clean breathing pause inserted between adjacent scenes
+SCENE_PAD = 0.15   # clean breathing pause inserted between adjacent scenes
 
 SCENES = [
     ("hook",       ["L1", "L2"]),
@@ -132,8 +132,7 @@ def run(cmd, **kw):
 
 
 def get_ffmpeg():
-    import imageio_ffmpeg
-    return imageio_ffmpeg.get_ffmpeg_exe()
+    return shutil.which("ffmpeg")
 
 
 # ─────────────────────────────────────────────────────────────────────────────
@@ -376,10 +375,6 @@ def write_timeline_js(tl):
 # ─────────────────────────────────────────────────────────────────────────────
 def add_room(x, wet=0.075, rt60=0.26, sr=SR):
     """Very subtle short room ambience so the dry neural voice sits in a space."""
-    try:
-        from scipy.signal import fftconvolve
-    except Exception:
-        return x
     rng = np.random.default_rng(11)
     n = int(rt60 * 1.7 * sr)
     t = np.arange(n) / sr
@@ -389,7 +384,8 @@ def add_room(x, wet=0.075, rt60=0.26, sr=SR):
     pd = int(0.014 * sr)
     ir[:pd] *= np.linspace(0, 1, pd)                      # 14 ms pre-delay
     ir /= np.sqrt(np.sum(ir ** 2)) + 1e-9
-    wet_sig = fftconvolve(x.astype(np.float64), ir, mode="full")[: len(x)]
+    m = len(x) + len(ir)
+    wet_sig = np.fft.irfft(np.fft.rfft(x, m) * np.fft.rfft(ir, m), m)[: len(x)]
     out = x.astype(np.float64) + wet * wet_sig
     return out.astype(np.float32)
 

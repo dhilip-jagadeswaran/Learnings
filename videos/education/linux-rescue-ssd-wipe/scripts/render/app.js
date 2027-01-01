@@ -15,6 +15,9 @@
     return ln.start;
   }
 
+  // The blue screen stays up while the voice explains it; the laptop appears on "So I pulled it out".
+  SC.hook.end = SC.connect.start = wtWord('L2', '^So$') - 0.05;
+
   // Deterministic 3D Particle Field (0 requestAnimationFrame loops)
   const fxCanvas = Q('#fxParticles');
   const ctx = fxCanvas.getContext('2d');
@@ -47,7 +50,7 @@
   // 1. HOOK (0..~3.35s): BSOD Monitor continuous orbit + USB probe impact + <=1.5s Linux rescue flip
   (function () {
     const el = Q('#sc-hook'), S = SC.hook, mon = Q('#hkMon'), usb = Q('#hkUsbX'), probe = Q('#hkUsbProbe'), impact = Q('#hkImpact'), scan = Q('#hkScan'), glitch = Q('#hkGlitch'), pop = Q('#hkLinuxPop'), pct = Q('#hkPct');
-    const flipAt = Math.min(1.45, Math.max(1.05, wtWord('L1', 'Linux') - S.start - 0.5));
+    const flipAt = Math.max(2.0, wtWord('L1', 'reinstall') - S.start);
     function update(t) {
       const T = Math.max(0, t - S.start);
       const ry = 8 - 10 * easeOut(prog(T, 0, 1.4)) + 4.5 * Math.sin(T * 1.1);
@@ -57,7 +60,7 @@
       mon.style.transform = `scale(${sc.toFixed(3)}) rotateY(${ry.toFixed(2)}deg) rotateX(${rx.toFixed(2)}deg) translateX(${jolt.toFixed(1)}px)`;
       scan.style.top = `${(-84 + ((T * 300) % 620)).toFixed(0)}px`;
       glitch.style.opacity = ((T > 0.55 && T < 1.25) || (T > 2.1 && T < 2.55)) ? '0.52' : '0';
-      pct.textContent = `${Math.min(100, Math.floor(T * 46))}% · STUCK ON CRASHED SSD ⟳`;
+      pct.textContent = `${Math.min(100, Math.floor(T * 46))}% · LOADING BROKEN WINDOWS ⟳`;
 
       // USB probe strikes monitor bottom-left at T=0.65, recoils, then hovers alive
       const px = T < 0.65 ? 68 * easeOut(prog(T, 0.12, 0.52)) : 68 - 70 * easeOutBack(prog(T, 0.65, 0.48));
@@ -83,7 +86,7 @@
   (function () {
     const el = Q('#sc-connect'), S = SC.connect, ssd = Q('#cnSsd'), tag = Q('#cnSsdTag'), deck = Q('#cnDeck'), ring = Q('#cnSlotRing'), listed = Q('#cnListed'), pill = Q('#cnBanner');
     const wPlug = wtWord('L2', 'plugged') - S.start;
-    const wList = wtWord('L2', 'listed') - S.start;
+    const wList = wtWord('L2', 'showed') - S.start;
     function update(t) {
       const T = t - S.start;
       const deckTiltX = 14 - 5 * easeOut(prog(T, 0.1, 1.3)) + 2.2 * Math.sin(T * 0.95);
@@ -177,7 +180,7 @@
   // 4. FRESH: Real Windows 11 Setup monitor continuous 3D sweep + glossy shimmer + flash completion
   (function () {
     const el = Q('#sc-fresh'), S = SC.fresh, mon = Q('#frMon'), shine = Q('#frShine'), bar = Q('#frBarFill'), donePill = Q('#frDonePill'), note = Q('#frNote');
-    const wFlash = wtWord('L4', 'flashed') - S.start;
+    const wFlash = wtWord('L4', 'installed') - S.start;
     function update(t) {
       const T = t - S.start;
       const kt = easeOut(prog(T, 0, 1.4));
@@ -225,7 +228,7 @@
     for (let i = 0; i < toks.length; i++) {
       const tk = toks[i]; cur.push(tk); curChars += tk.text.length + 1;
       const endsP = /[.?!:;—]$/.test(tk.text), comma = /,$/.test(tk.text) && cur.length >= 4, full = cur.length >= 6 || curChars >= 36;
-      if (i === toks.length - 1 || endsP || comma || (full && toks.length - 1 - i >= 2)) { chunks.push(cur); cur = []; curChars = 0; }
+      if (i === toks.length - 1 || endsP || comma || (full && toks.length - 1 - i >= 2 && !/[.?!]$/.test(toks[i + 1].text))) { chunks.push(cur); cur = []; curChars = 0; }
     }
     if (cur.length) chunks.push(cur);
     chunks.forEach((ch, ci) => {

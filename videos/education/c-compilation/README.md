@@ -1,7 +1,7 @@
 # How C Becomes Bytes — Linux Compilation Pipeline (GCC → ELF → CPU)
 
 A study folder + runnable demo scripts + a 60–70 second teaching Reel
-(`@thelinux.dev`) that explains **what `gcc hello.c` actually does on Linux**:
+(`@thelinuxdev`) that explains **what `gcc hello.c` actually does on Linux**:
 how a `.c` file becomes `.i` → `.s` → `.o` → an ELF executable, where `.hex`
 really comes from, what the bytes look like, and how the CPU runs them.
 

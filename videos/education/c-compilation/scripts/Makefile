@@ -8,7 +8,25 @@ BASE    := $(basename $(notdir $(SRC)))
 OUT     ?= build-$(BASE)
 CFLAGS  ?= -Wall -Wextra
 
-.PHONY: all inspect run hex clean demo exports
+.PHONY: all inspect run hex clean demo exports multi run-multi
+
+# Multi-file demo (notes/examples/multi-file): two .o → one link
+MULTI_DIR ?= multi-file
+MULTI_OUT ?= $(MULTI_DIR)/multi
+
+multi: $(MULTI_OUT)
+
+$(MULTI_DIR)/main.o: $(MULTI_DIR)/main.c $(MULTI_DIR)/greet.h
+	$(CC) $(CFLAGS) -c $(MULTI_DIR)/main.c -o $@
+
+$(MULTI_DIR)/greet.o: $(MULTI_DIR)/greet.c $(MULTI_DIR)/greet.h
+	$(CC) $(CFLAGS) -c $(MULTI_DIR)/greet.c -o $@
+
+$(MULTI_OUT): $(MULTI_DIR)/main.o $(MULTI_DIR)/greet.o
+	$(CC) $(CFLAGS) $^ -o $@
+
+run-multi: $(MULTI_OUT)
+	./$(MULTI_OUT)
 
 all: $(OUT)/$(BASE)
 

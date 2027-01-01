@@ -262,9 +262,9 @@
       'typedef unsigned long int size_t;',
       'extern int printf (const char *__restrict __format, ...);',
       '<span class="lm"># 1 "/usr/include/stdio.h"</span> 3 4',
-      '<span class="our"># 4 "hello.c"</span> 2',
-      '<span class="our">int main(void)</span>',
-      '<span class="our">{</span>',
+      '<span class="our"># 3 "hello.c"</span>',
+      '',
+      '<span class="our">int main(void) {</span>',
       '<span class="our">    </span><span class="hit">printf("Hello, World!\\n");</span>',
       '<span class="our">    return 0;</span>',
       '<span class="our">}</span>'
@@ -320,7 +320,7 @@
         sh.el.style.opacity = kD.toFixed(2);
       });
 
-      const cnt = Math.round(lerp(5, 812, easeOut(prog(T, 1.05, 2.35))));
+      const cnt = Math.round(lerp(6, 844, easeOut(prog(T, 1.05, 2.35))));
       if (P.count.textContent !== String(cnt)) P.count.textContent = String(cnt);
       scroll.style.transform = `translateY(${(-((T * 24) % CHUNK_H)).toFixed(2)}px)`;
 
@@ -554,28 +554,28 @@
 
     // scan rows (addr, bytes, mnemonic, packet label)
     const ROWS = [
-      { addr: '0x1148', bytes: '48 8d 3d ac 0e 00 00', pk: '48 8d 3d', dec: '<span class="op">lea</span>    <span class="rg">rdi</span>, [<span class="rg">rip</span>+<span class="nm">0xeac</span]>' },
-      { addr: '0x114f', bytes: 'e8 03 ff ff ff', pk: 'e8 03 ff', dec: '<span class="op">call</span>   <span class="lb">puts@plt</span>' },
-      { addr: '0x1154', bytes: '31 c0', pk: '31 c0', dec: '<span class="op">xor</span>    <span class="rg">eax</span>, <span class="rg">eax</span>' },
-      { addr: '0x115a', bytes: 'c3', pk: 'c3', dec: '<span class="op">ret</span>' }
+      { addr: '0x1068', bytes: '48 8d 3d 95 0f 00 00', pk: '48 8d 3d', dec: '<span class="op">lea</span>    <span class="rg">rdi</span>, [<span class="rg">rip</span>+<span class="nm">0xf95</span]>' },
+      { addr: '0x106f', bytes: 'e8 dc ff ff ff', pk: 'e8 dc ff', dec: '<span class="op">call</span>   <span class="lb">puts@plt</span>' },
+      { addr: '0x1074', bytes: '31 c0', pk: '31 c0', dec: '<span class="op">xor</span>    <span class="rg">eax</span>, <span class="rg">eax</span>' },
+      { addr: '0x107a', bytes: 'c3', pk: 'c3', dec: '<span class="op">ret</span>' }
     ];
 
     // per-phase IR content
     const IR = {
       scan: r => `<span class="bf raw">${r.bytes}</span>`,
-      lea: '<span class="bf rex">48</span><span class="bf op">8d</span><span class="bf md">3d</span><span class="bf dp">ac 0e 00 00</span>',
-      call: '<span class="bf op">e8</span><span class="bf dp">03 ff ff ff</span>',
+      lea: '<span class="bf rex">48</span><span class="bf op">8d</span><span class="bf md">3d</span><span class="bf dp">95 0f 00 00</span>',
+      call: '<span class="bf op">e8</span><span class="bf dp">dc ff ff ff</span>',
       sys: '<span class="bf op">0f&nbsp;05</span>'
     };
     const FLD = {
-      lea: '<span class="fd rex"><b>48</b>REX.W · 64-bit</span><span class="fd op"><b>8d</b>LEA · load address</span><span class="fd md"><b>3d</b>rdi ← [rip+disp32]</span><span class="fd dp"><b>ac 0e 00 00</b>disp = 0xeac</span>',
-      call: '<span class="fd op"><b>e8</b>CALL rel32</span><span class="fd dp"><b>03 ff ff ff</b>−0xfd → puts@plt</span>',
+      lea: '<span class="fd rex"><b>48</b>REX.W · 64-bit</span><span class="fd op"><b>8d</b>LEA · load address</span><span class="fd md"><b>3d</b>rdi ← [rip+disp32]</span><span class="fd dp"><b>95 0f 00 00</b>disp = 0xf95</span>',
+      call: '<span class="fd op"><b>e8</b>CALL rel32</span><span class="fd dp"><b>dc ff ff ff</b>−0x24 → puts@plt</span>',
       sys: '<span class="fd op"><b>0f 05</b>SYSCALL · inside libc</span>'
     };
     const ACT = {
       fetch: ['<span class="cy">loop</span> <span class="dim">fetch → decode → execute</span>', 'RIP walks <b>.text</b>, one instruction at a time'],
       decode: ['bytes <span class="cy">→</span> opcode <span class="cy">+</span> operands', '<span class="rg">lea</span> = load address, no jump yet'],
-      exec: ['<span class="pk">RDI</span> <span class="dim">←</span> <span class="lm">.LC0</span> <span class="dim">"Hello, World!"</span>', 'ALU adds RIP + 0xeac → address in .rodata'],
+      exec: ['<span class="pk">RDI</span> <span class="dim">←</span> <span class="lm">.LC0</span> <span class="dim">"Hello, World!"</span>', 'ALU adds RIP + 0xf95 → address in .rodata'],
       call: ['<span class="pk">call</span> <span class="lm">puts@plt</span>', 'push return address · jump into libc puts'],
       sys: ['<span class="pk">write</span>(<span class="cy">1</span>, buf, <span class="cy">14</span>)', 'RAX=1 RDI=1 RSI=buf RDX=14 → <b>0f 05</b>']
     };
@@ -621,7 +621,7 @@
 
       // memory rows + PC
       for (let i = 0; i < 4; i++) E.mrows[i].classList.toggle('on', i === memIdx);
-      const pcTxt = phase === 'fetch' ? ROWS[si].addr : phase === 'call' ? '0x114f' : phase === 'sys' ? 'libc' : '0x1148';
+      const pcTxt = phase === 'fetch' ? ROWS[si].addr : phase === 'call' ? '0x106f' : phase === 'sys' ? 'libc' : '0x1068';
       if (pcTxt !== lastPC) { E.pc.textContent = pcTxt; lastPC = pcTxt; }
       E.led.style.opacity = (phase === 'fetch' ? (0.55 + 0.45 * Math.sin(T * 14)) : 0.25).toFixed(2);
 
@@ -672,16 +672,16 @@
         rv = [ROWS[si].addr, '0x7ffd4a20', '0x0', '0x0', '0x0', '0x0'];
         hot = [true, false, false, false, false, false];
       } else if (phase === 'decode') {
-        rv = ['0x1148', '0x7ffd4a20', '0x0', '0x0', '0x0', '0x0'];
+        rv = ['0x1068', '0x7ffd4a20', '0x0', '0x0', '0x0', '0x0'];
         hot = [true, false, false, false, false, false];
       } else if (phase === 'exec') {
-        rv = ['0x114f', '0x7ffd4a20', '.LC0 "Hello…"', '0x0', '0x0', '0x0'];
+        rv = ['0x106f', '0x7ffd4a20', '.LC0 "Hello…"', '0x0', '0x0', '0x0'];
         hot = [true, false, true, false, false, false];
       } else if (phase === 'call') {
-        rv = ['libc puts', '0x7ffd4a18', '.LC0 "Hello…"', '.LC0 "Hello…"', '14', '1'];
-        hot = [true, false, true, true, false, false];
+        rv = ['libc puts', '0x7ffd4a18', '.LC0 "Hello…"', '0x0', '0x0', '0x0'];
+        hot = [true, false, true, false, false, false];
       } else {
-        rv = ['syscall', '0x7ffd4a18', '1 = stdout', '.LC0 "Hello…"', '14 bytes', '1 = write'];
+        rv = ['syscall', '0x7ffd4a18', '1 = stdout', 'buf "Hello…"', '14 bytes', '1 = write'];
         hot = [true, false, true, true, true, true];
       }
       for (let i = 0; i < 6; i++) {

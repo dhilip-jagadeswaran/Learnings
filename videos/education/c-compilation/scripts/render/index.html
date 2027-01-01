@@ -110,7 +110,7 @@
 
       <div class="slab-wrap pp-src-wrap" id="ppSrcWrap">
         <div class="slab pp-src" id="ppSrc">
-          <div class="slab-bar"><span class="dots"><i></i><i></i><i></i></span><span class="slab-name">hello.c</span><span class="slab-tag" style="color:#CBD5E1;border-color:rgba(255,255,255,.2)">5 LINES</span></div>
+          <div class="slab-bar"><span class="dots"><i></i><i></i><i></i></span><span class="slab-name">hello.c</span><span class="slab-tag" style="color:#CBD5E1;border-color:rgba(255,255,255,.2)">6 LINES</span></div>
           <div class="code"><span class="c-dim">1</span><span class="c-pink">#include</span> <span class="c-amber">&lt;stdio.h&gt;</span>
 <span class="c-dim">2</span>
 <span class="c-dim">3</span><span class="c-cyan">int</span> <span class="c-lime">main</span>(<span class="c-cyan">void</span>) {
@@ -119,7 +119,7 @@
 <span class="c-dim">6</span>}</div>
         </div>
       </div>
-      <div class="pp-note" id="ppNote">source: <b>5 lines</b> · still C</div>
+      <div class="pp-note" id="ppNote">source: <b>6 lines</b> · still C</div>
 
       <div class="pp-fly" id="ppFly0">/usr/include/stdio.h</div>
       <div class="pp-fly" id="ppFly1">bits/types.h</div>
@@ -133,7 +133,7 @@
               <span class="dots"><i></i><i></i><i></i></span>
               <span class="pp-file">hello.i</span>
               <span class="pp-still">STILL C</span>
-              <span class="pp-count"><u id="ppCount">5</u> lines</span>
+              <span class="pp-count"><u id="ppCount">6</u> lines</span>
             </div>
             <div class="pp-body"><div class="pp-scroll" id="ppScroll"></div></div>
           </div>
@@ -161,11 +161,10 @@
       <div class="slab-wrap cp-in-wrap" id="cpInWrap">
         <div class="slab cp-in" id="cpIn">
           <div class="slab-bar"><span class="dots"><i></i><i></i><i></i></span><span class="slab-name">hello.i</span><span class="slab-tag">STILL C</span></div>
-          <div class="code"><span class="c-dim">812</span><span class="c-cyan">int</span> <span class="c-lime">main</span>(<span class="c-cyan">void</span>)
-<span class="c-dim">813</span>{
-<span class="c-dim">814</span>  <span class="c-lime">printf</span>(<span class="c-amber">"Hello, World!\n"</span>);
-<span class="c-dim">815</span>  <span class="c-pink">return</span> <span class="c-amber">0</span>;
-<span class="c-dim">816</span>}</div>
+          <div class="code"><span class="c-dim">841</span><span class="c-cyan">int</span> <span class="c-lime">main</span>(<span class="c-cyan">void</span>) {
+<span class="c-dim">842</span>  <span class="c-lime">printf</span>(<span class="c-amber">"Hello, World!\n"</span>);
+<span class="c-dim">843</span>  <span class="c-pink">return</span> <span class="c-amber">0</span>;
+<span class="c-dim">844</span>}</div>
         </div>
       </div>
 
@@ -186,7 +185,7 @@
 <span class="ln">  <span class="op">xorl</span>   <span class="reg">%eax</span>, <span class="reg">%eax</span></span>
 <span class="ln">  <span class="op">addq</span>   <span class="num">$8</span>, <span class="reg">%rsp</span></span>
 <span class="ln">  <span class="op">ret</span></span>
-<span class="ln"><span class="lbl">.LC0:</span> <span class="op">.string</span> <span class="num">"Hello, World!\n"</span></span>
+<span class="ln"><span class="lbl">.LC0:</span> <span class="op">.string</span> <span class="num">"Hello, World!"</span></span>
           </div>
         </div>
       </div>
@@ -196,7 +195,7 @@
         <span class="cp-note-t"><b>printf("…\n")</b> with no format specifiers gets optimized into <b>puts("…")</b></span>
       </div>
       <div class="term cp-term">
-        <span class="t-prompt">$</span> <span>gcc -S hello.i -o hello.s</span>
+        <span class="t-prompt">$</span> <span>gcc -O2 -S hello.i -o hello.s</span>
         <span class="t-res">hello.s ✓</span>
       </div>
     </section>
@@ -214,7 +213,7 @@
             <span class="dots"><i></i><i></i><i></i></span>
             <span class="f">hello.o</span>
             <span class="as-tag hot">ELF64</span><span class="as-tag">ET_REL</span><span class="as-tag">x86-64</span>
-            <span class="as-tag" style="margin-left:auto">machine code + symbols + relocations</span>
+            <span class="as-tag" style="margin-left:auto">code + symbols + relocations</span>
           </div>
           <div class="as-cols"><span>assembly</span><span>machine-code bytes</span><span>linker note</span></div>
 
@@ -231,7 +230,7 @@
       <div class="as-chips" id="asChips">
         <span class="as-chip on">.text <span style="opacity:.65">· bytes</span></span>
         <span class="as-chip amb">.rela.text <span style="opacity:.7">· patches</span></span>
-        <span class="as-chip">.rodata <span style="opacity:.65">· "Hello, World!\n"</span></span>
+        <span class="as-chip">.rodata <span style="opacity:.65">· "Hello, World!"</span></span>
         <span class="as-chip">.data</span>
         <span class="as-chip">.bss <span style="opacity:.65">· zero-init, no bytes</span></span>
         <span class="as-chip">.symtab</span>
@@ -274,10 +273,10 @@
           </div>
           <div class="lk-rows">
             <div class="row" id="lkRow0"><span class="k">Type</span><span class="v">ET_DYN</span>  position-independent executable</div>
-            <div class="row" id="lkRow1"><span class="k">Entry</span><span class="v am">0x1060</span>  →  _start  (from crt*.o)</div>
+            <div class="row" id="lkRow1"><span class="k">Entry</span><span class="v am">0x1080</span>  →  _start  (from crt*.o)</div>
             <div class="row" id="lkRow2"><span class="k">Interp</span><span class="v cy">/lib64/ld-linux-x86-64.so.2</span></div>
             <div class="row" id="lkRow3"><span class="k">NEEDED</span><span class="v pk">libc.so.6</span></div>
-            <div class="row" id="lkRow4"><span class="k">call</span>  <span class="v" style="color:#64748B">e8 03 ff ff ff</span>  →  <span class="v lm">puts@plt</span>  ✓ patched</div>
+            <div class="row" id="lkRow4"><span class="k">call</span>  <span class="v" style="color:#64748B">e8 dc ff ff ff</span>  →  <span class="v lm">puts@plt</span>  ✓ patched</div>
           </div>
         </div>
       </div>
@@ -308,10 +307,10 @@
 
           <div class="mblk" id="mb0" style="left:6%;top:4%;width:30%;height:10%;--c:#22D3EE"><span>ELF header</span></div>
           <div class="mblk" id="mb2" style="left:6%;top:18.5%;width:48%;height:26%;--c:#E879F9"><span>.text</span><small>R-X · instruction bytes</small></div>
-          <div class="mblk" id="mb3" style="left:60%;top:18.5%;width:34%;height:26%;--c:#A78BFA"><span>libc.so.6</span><small>puts · printf · write</small></div>
-          <div class="mblk" id="mb4" style="left:6%;top:50%;width:34%;height:15%;--c:#FBBF24"><span>.rodata</span><small>R · "Hello, World!\n"</small></div>
+          <div class="mblk" id="mb3" style="left:60%;top:18.5%;width:34%;height:26%;--c:#A78BFA"><span>libc.so.6</span><small>puts · write</small></div>
+          <div class="mblk" id="mb4" style="left:6%;top:50%;width:34%;height:15%;--c:#FBBF24"><span>.rodata</span><small>"Hello, World!"</small></div>
           <div class="mblk" id="mb5" style="left:43%;top:50%;width:14.5%;height:15%;--c:#22D3EE"><span>.data</span><small>.bss</small></div>
-          <div class="mblk" id="mb6" style="left:6%;top:71%;width:48%;height:12.5%;--c:#A3E635"><span>_start &lt;entry&gt;</span><small>RIP ← load_bias + 0x1060</small></div>
+          <div class="mblk" id="mb6" style="left:6%;top:71%;width:48%;height:12.5%;--c:#A3E635"><span>_start &lt;entry&gt;</span><small>RIP ← load_bias + 0x1080</small></div>
           <div class="mblk" id="mb1" style="left:66%;top:52%;width:28%;height:15%;--c:#94A3B8"><span>[stack]</span><small>RSP · RW</small></div>
 
           <svg class="ld-svg" viewBox="0 0 100 100" preserveAspectRatio="none">
@@ -320,7 +319,7 @@
         </div>
 
         <div class="ld-aslr" id="ldAslr">ASLR · load base randomized</div>
-        <div class="ld-entry" id="ldEntry">RIP ← <b>0x1060</b> · _start</div>
+        <div class="ld-entry" id="ldEntry">RIP ← <b>0x1080</b> · _start</div>
       </div>
 
       <div class="ld-legend">
@@ -358,12 +357,12 @@
 
           <div class="ex-mod ex-fetch" id="exFetch">
             <div class="ex-mh"><b>1</b> FETCH <em>L1 I-cache</em></div>
-            <div class="ex-pc"><span>RIP</span><b id="exRip">0x1148</b></div>
+            <div class="ex-pc"><span>RIP</span><b id="exRip">0x1068</b></div>
             <div class="ex-mem" id="exMem">
-              <div class="ex-mrow" id="exMr0"><div><span class="ma">0x1148</span><span class="mb">48 8d 3d ac 0e 00 00</span></div><small>lea&nbsp;&nbsp;&nbsp;rdi, [rip+0xeac]</small></div>
-              <div class="ex-mrow" id="exMr1"><div><span class="ma">0x114f</span><span class="mb">e8 03 ff ff ff</span></div><small>call&nbsp;&nbsp;puts@plt</small></div>
-              <div class="ex-mrow" id="exMr2"><div><span class="ma">0x1154</span><span class="mb">31 c0</span></div><small>xor&nbsp;&nbsp;&nbsp;eax, eax</small></div>
-              <div class="ex-mrow" id="exMr3"><div><span class="ma">0x115a</span><span class="mb">c3</span></div><small>ret</small></div>
+              <div class="ex-mrow" id="exMr0"><div><span class="ma">0x1068</span><span class="mb">48 8d 3d 95 0f 00 00</span></div><small>lea&nbsp;&nbsp;&nbsp;rdi, [rip+0xf95]</small></div>
+              <div class="ex-mrow" id="exMr1"><div><span class="ma">0x106f</span><span class="mb">e8 dc ff ff ff</span></div><small>call&nbsp;&nbsp;puts@plt</small></div>
+              <div class="ex-mrow" id="exMr2"><div><span class="ma">0x1074</span><span class="mb">31 c0</span></div><small>xor&nbsp;&nbsp;&nbsp;eax, eax</small></div>
+              <div class="ex-mrow" id="exMr3"><div><span class="ma">0x107a</span><span class="mb">c3</span></div><small>ret</small></div>
             </div>
             <div class="ex-modfoot"><i class="ex-led" id="exFetchLed"></i>reading bytes from <b>.text</b></div>
           </div>
@@ -384,7 +383,7 @@
 
           <div class="ex-mod ex-regs" id="exRegs">
             <div class="ex-mh">REGISTERS <em>live</em><i class="ex-sig" id="exSig"></i></div>
-            <div class="ex-rg" id="exRg0"><span>RIP</span><b>0x1148</b></div>
+            <div class="ex-rg" id="exRg0"><span>RIP</span><b>0x1068</b></div>
             <div class="ex-rg" id="exRg1"><span>RSP</span><b>0x7ffd4a20</b></div>
             <div class="ex-rg" id="exRg2"><span>RDI</span><b>0x0</b></div>
             <div class="ex-rg" id="exRg3"><span>RSI</span><b>0x0</b></div>

@@ -1,29 +1,35 @@
-# Instagram Caption, Hooks & Pinned Comment — Linux SSD Rescue (`@thelinux.dev`)
+# Instagram Caption, Hooks & Pinned Comment — Linux SSD Rescue (`@thelinuxdev`)
 
 ---
 
-## 1. Hook Variants (Trial Reels A/B/C · `<= 12w`, `<= 125c`)
+## 1. Hook
 
-- **Variant A (Primary — 95/100):** `Not 1 USB adapter: 3 Linux commands fixed BSOD?`
-- **Variant B (Trial Arm B — 100/100):** `Not 1 USB adapter: 3 Linux commands saved this BSOD—why?`
-- **Variant C (Backup — 95/100):** `BSOD even on USB? 3 Linux commands, 0 adapters—not magic.`
+`Windows crashed, and your USB can't reinstall it? 3 Linux commands.` (hook_lint 88, hookscore 93.8)
 
 ---
 
 ## 2. Reel Caption (Primary — Strictly Validated)
 
 ```text
-Not 1 USB adapter: 3 Linux commands fixed BSOD?
+Windows crashed, and your USB can't reinstall it? 3 Linux commands.
 
-My crashed SSD kept loading BSOD even with a bootable USB. Linux wipefs cleared it fast.
+lsblk, umount, wipefs. Here's how they fixed my PC.
 
-Even when I plugged in a Windows installer USB, the PC kept booting back into the dead SSD and throwing a Blue Screen. You don't need a USB-to-SSD adapter to fix that. Linux mounts drives under /dev/ instead of C:\, so a spare laptop bay wipes it cleanly:
+Windows crashed on my SSD. I plugged in a Windows USB to install it again, but the PC ignored the USB and kept loading the broken Windows. Blue screen, every time.
 
-1. Power off completely, match your bay (NVMe M-key vs SATA B+M), and confirm your disk + empty MOUNTPOINTS in lsblk.
-2. Unmount any auto-mounted partitions first, then run wipefs --all. That wipes everything (it isn't recovery, so back up first!).
-3. Put the wiped SSD back in the PC and flash Windows fresh.
+So I put the SSD in my Linux laptop and ran:
 
-Save this 3-step fix so you don't waste days waiting on an adapter. You'll find all 3 commands pinned below, so follow @thelinux.dev for more terminal fixes!
+1. lsblk: find the right disk by size and model
+2. umount: release its partitions
+3. wipefs --all: erase the broken Windows boot
+
+Then I put the SSD back in the PC, and the same USB installed Windows cleanly.
+
+Back up first. This is not data recovery, and you lose access to everything on that disk. Check the disk name twice, and power off both machines before moving the SSD.
+
+Send this to a friend stuck on a blue screen, and save it for the day you need it.
+
+The full lsblk, umount and wipefs commands are in the pinned comment. Follow @thelinuxdev for more Linux fixes.
 
 #Linux #LinuxCommands #LearnLinux #SSD #Windows11
 ```
@@ -33,18 +39,22 @@ Save this 3-step fix so you don't waste days waiting on an adapter. You'll find 
 ## 3. Pinned Comment (Exact 3 Simple Commands Executed · 0 Hashtags)
 
 ```text
-Just 3 Linux commands saved buying a USB-to-SSD adapter and days of wait time (verify disk name carefully & back up first, since wiping erases everything and does NOT recover files):
+The 3 commands (back up first, wiping is not data recovery):
 
-1. List drives & verify target disk (/dev/nvme1n1 or /dev/sdX) has empty MOUNTPOINTS:
+1. Find the SSD by size and model:
 lsblk -o NAME,SIZE,MODEL,TRAN,MOUNTPOINTS
 
-2. Unmount auto-mounted Windows partitions before wiping (use p* for NVMe, * for SATA):
+2. Release its partitions:
 sudo umount /dev/nvme1n1p*
 
-3. Erase the corrupted boot & partition signatures cleanly:
+3. Erase the broken Windows boot:
 sudo wipefs --all /dev/nvme1n1
 
-Quick question: what was the worst Windows BSOD loop you ran into? Also remember to power both machines fully off (never hot-plug internal drives) and confirm matching slot key (M-key NVMe vs B+M SATA). Follow @thelinux.dev for real Linux fixes!
+Change nvme1n1 to YOUR disk name. The wrong name wipes the wrong disk. For a SATA SSD it looks like /dev/sdb, and its partitions like /dev/sdb1. If umount says "not mounted", that's fine.
+
+Power off both machines before moving the SSD, and check that it fits your laptop's slot.
+
+What's the worst blue screen loop you've had?
 ```
 
 ---
@@ -63,10 +73,10 @@ Quick question: what was the worst Windows BSOD loop you ran into? Also remember
 
 **Reel alt text:**
 ```text
-Matte-carbon and Volt-Lime 3D hardware teardown Reel by @thelinux.dev showing a crashed Windows SSD keep booting to BSOD past an installer USB, removing the SSD to seat directly inside an opened Linux laptop M.2 bay with zero USB adapters, running 3 Linux commands (lsblk, sudo umount, sudo wipefs --all) with an explicit backup and non-recovery warning, and booting a clean Windows 11 Setup install. All 3 commands pinned in comments.
+Reel by @thelinuxdev: a PC shows a Windows blue screen and ignores the Windows USB. The SSD is moved into an open Linux laptop, three commands (lsblk, umount, wipefs) erase the broken Windows boot with a back-up-first warning, and the same USB then installs Windows cleanly.
 ```
 
 **Cover alt text (`Linux-SSD-Rescue-Cover.png`):**
 ```text
-Square-safe 1:1 Reel cover on matte carbon reading "BROKEN WINDOWS? ZERO ADAPTERS." over real studio hardware cutouts of a Windows Blue Screen monitor, opened Linux laptop M.2 slot, and floating NVMe SSD labeled "nvme1n1 CLEAN", with @thelinux.dev and "COMMANDS BELOW".
+Square-safe 1:1 Reel cover on matte carbon reading "BROKEN WINDOWS? ZERO ADAPTERS." over real studio hardware cutouts of a Windows Blue Screen monitor, opened Linux laptop M.2 slot, and floating NVMe SSD labeled "nvme1n1 CLEAN", with @thelinuxdev and "COMMANDS BELOW".
 ```

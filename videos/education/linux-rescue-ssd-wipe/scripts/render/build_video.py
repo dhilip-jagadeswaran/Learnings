@@ -50,36 +50,36 @@ LINES = [
     dict(
         id="L1",
         scene="hook",
-        speech="Crashed Windows kept boot-looping, even with my installer U S B. Linux saved it.",
-        caps=["Crashed", "Windows", "kept", "boot-looping,", "even", "with", "my", "installer", "USB.|3", "Linux", "saved", "it."],
+        speech="Windows crashed, and your USB can't reinstall it?",
+        caps=["Windows", "crashed,", "and", "your", "USB|1", "can't", "reinstall", "it?"],
         gap_after=0.14,
     ),
     dict(
         id="L2",
         scene="connect",
-        speech="Zero adapter wait time: I pulled the S S D, plugged it inside my Linux laptop, and listed it.",
-        caps=["Zero", "adapter", "wait", "time:", "I", "pulled", "the", "SSD,|3", "plugged", "it", "inside", "my", "Linux", "laptop,", "and", "listed", "it."],
+        speech="The P C kept loading the broken SSD. So I pulled it out, plugged it into my Linux laptop, and it showed up.",
+        caps=["The", "PC|2", "kept", "loading", "the", "broken", "SSD.|1", "So", "I", "pulled", "it", "out,", "plugged", "it", "into", "my", "Linux", "laptop,", "and", "it", "showed", "up."],
         gap_after=0.15,
     ),
     dict(
         id="L3",
         scene="wipe",
-        speech="Just three simple commands: L S B L K checks the disk, unmount releases it, and wipe F S erases the broken boot.",
-        caps=["Just", "3", "simple", "commands:", "lsblk|5", "checks", "the", "disk,", "umount|6", "releases", "it,", "and", "wipefs|6", "erases", "the", "broken", "boot."],
+        speech="Three simple commands: L S B L K finds the disk, unmount releases it, and wipe F S erases the broken Windows boot.",
+        caps=["3", "simple", "commands:", "lsblk|5", "finds", "the", "disk,", "umount|1", "releases", "it,", "and", "wipefs|3", "erases", "the", "broken", "Windows", "boot."],
         gap_after=0.16,
     ),
     dict(
         id="L4",
         scene="fresh",
-        speech="Back in the P C, Windows flashed cleanly—saving adapter cost and wait time.",
-        caps=["Back", "in", "the", "PC,|2", "Windows", "flashed", "cleanly—", "saving", "adapter", "cost", "and", "wait", "time."],
+        speech="I put the SSD back, and the same USB installed Windows cleanly.",
+        caps=["I", "put", "the", "SSD|1", "back,", "and", "the", "same", "USB|1", "installed", "Windows", "cleanly."],
         gap_after=0.15,
     ),
     dict(
         id="L5",
         scene="cta",
-        speech="Back up first: wiping erases all data. Commands pinned below, follow the Linux dev, and fix that",
-        caps=["Back", "up", "first:", "wiping", "erases", "all", "data.", "Commands", "pinned", "below,", "follow", "@thelinuxdev|3", "and", "fix", "that..."],
+        speech="Back up first, because wiping erases all data. Commands are pinned below. Follow the Linux dev.",
+        caps=["Back", "up", "first,", "because", "wiping", "erases", "all", "data.", "Commands", "are", "pinned", "below.", "Follow", "@thelinuxdev.|3"],
         gap_after=0.0,
     ),
 ]
@@ -141,7 +141,7 @@ def build_tokens(caps: list[str], words: list[dict]) -> list[dict]:
             n_words = int(n_s)
             mono = True
         else:
-            c_txt, n_words = c, 1
+            c_txt, n_words = c, len(c.split())
         seg = words[wi: wi + n_words]
         wi += n_words
         if seg:
@@ -151,6 +151,8 @@ def build_tokens(caps: list[str], words: list[dict]) -> list[dict]:
             t0 = toks[-1]["end"] if toks else 0.0
             t1 = t0 + 0.18
         toks.append({"text": c_txt, "start": round(t0, 4), "end": round(t1, 4), "mono": mono})
+    if wi != len(words):
+        raise SystemExit(f"caption/voice mismatch: caps cover {wi} words, voice has {len(words)}: {caps}")
     return toks
 
 
@@ -275,6 +277,9 @@ def build_audio_and_timeline(force_tts: bool = False) -> dict:
             "id": ln["scene"],
             "start": round(s_start, 4),
             "end": round(s_end, 4),
+            "scene_duration": round(s_end - s_start, 4),
+            "gap_after": gap,
+            "rate": RATE,
         })
 
         all_raw_voice.append(sig_trim)
@@ -337,17 +342,16 @@ def build_audio_and_timeline(force_tts: bool = False) -> dict:
     cues_log = []
     cue_specs = [
         # Scene 1: BSOD glitch, impact punch when USB fails, riser into Linux saved it
-        ("glitch/kenney-sci-computernoise-000.ogg", max(0.01, word_time(L["L1"], "Crashed") - 0.02), 0.14, "bandpass=f=1200:width_type=h:w=1800", 0.45),
-        ("glitch/kenney-interface-glitch-002.ogg", max(0.05, word_time(L["L1"], "boot") - 0.05), 0.18, None, None),
+        ("glitch/kenney-sci-computernoise-000.ogg", max(0.01, word_time(L["L1"], "crashed") - 0.02), 0.14, "bandpass=f=1200:width_type=h:w=1800", 0.45),
+        ("glitch/kenney-interface-glitch-002.ogg", max(0.05, word_time(L["L1"], "crashed") + 0.10), 0.18, None, None),
         ("impact/kenney-impact-impactpunch-heavy-000.ogg", max(0.05, word_time(L["L1"], "USB") - 0.06), 0.25, "equalizer=f=280:width_type=q:w=1.2:g=3.0", 0.60),
-        ("click/kenney-interface-toggle-002.ogg", word_time(L["L1"], "USB") + 0.12, 0.15, None, None),
-        ("riser/kenney-digital-phaserup1.ogg", max(0.1, word_time(L["L1"], "Linux") - 0.42), 0.14, None, 0.40),
-        ("kit/impact.ogg", word_time(L["L1"], "Linux") - 0.05, 0.22, "highpass=f=80", None),
+        ("click/kenney-interface-toggle-002.ogg", word_time(L["L1"], "can") + 0.05, 0.15, None, None),
+        ("riser/kenney-digital-phaserup1.ogg", max(0.1, word_time(L["L1"], "reinstall") - 0.05), 0.14, None, 0.40),
         # Scene 2: Adapter whoosh, SSD glide swipe, M.2 click-lock + lsblk list confirm
-        ("whoosh/fs830856.ogg", scenes_out[1]["start"] - 0.05, 0.17, "highpass=f=150", 0.36),
+        ("whoosh/fs830856.ogg", word_time(L["L2"], "^So$") - 0.10, 0.17, "highpass=f=150", 0.36),
         ("transition/fs-702773-swipe-wav.ogg", word_time(L["L2"], "plugged") - 0.08, 0.20, "highpass=f=150", 0.78),
         ("click/kenney-interface-click-001.ogg", word_time(L["L2"], "laptop") + 0.05, 0.24, None, None),
-        ("ding/kenney-interface-confirmation-001.ogg", word_time(L["L2"], "listed") - 0.04, 0.18, None, None),
+        ("ding/kenney-interface-confirmation-001.ogg", word_time(L["L2"], "showed") - 0.04, 0.18, None, None),
         # Scene 3: Swoosh cut, 3 command typing bursts, wipefs laser sweep & confirm
         ("transition/fs-786514-swoosh-v2.ogg", scenes_out[2]["start"] - 0.05, 0.17, "highpass=f=150", 0.32),
         ("typing/fs-416777-digital-typing-wav.ogg", word_time(L["L3"], "L") - 0.05, 0.15, "equalizer=f=3200:width_type=q:w=1.0:g=3.5", 0.85),
@@ -358,7 +362,7 @@ def build_audio_and_timeline(force_tts: bool = False) -> dict:
         ("impact/fs745291.ogg", word_time(L["L3"], "broken") - 0.04, 0.18, "highpass=f=90", None),
         # Scene 4: Swoosh back to PC + crisp clean Windows install chime
         ("whoosh/fs810485.ogg", scenes_out[3]["start"] - 0.05, 0.17, "highpass=f=150", 0.50),
-        ("ding/fs-571513-soft-notifications-bell-ding-d.ogg", word_time(L["L4"], "flashed") - 0.04, 0.20, "highpass=f=220", 0.72),
+        ("ding/fs-571513-soft-notifications-bell-ding-d.ogg", word_time(L["L4"], "installed") - 0.04, 0.20, "highpass=f=220", 0.72),
         ("ding/kenney-interface-glass-001.ogg", word_time(L["L4"], "cleanly") + 0.05, 0.14, None, None),
         # Scene 5: CTA pops + Follow ding
         ("transition/fs-816262-broomstick-whoosh-3-quiet-okm1.ogg", scenes_out[4]["start"] - 0.05, 0.15, "highpass=f=150", 0.38),
@@ -405,8 +409,14 @@ def build_audio_and_timeline(force_tts: bool = False) -> dict:
         "sfx_cues": cues_log,
     }
     tl_path.write_text(json.dumps(tl, indent=2), encoding="utf-8")
-    tla_path.write_text(json.dumps({"rate": RATE, "duration": total_dur, "scenes": scenes_out, "cues": cues_log}, indent=2), encoding="utf-8")
+    tla_path.write_text(json.dumps({"rate": RATE, "duration": total_dur, "total_duration": total_dur, "scenes": scenes_out, "cues": cues_log}, indent=2), encoding="utf-8")
     tljs_path.write_text("window.TIMELINE = " + json.dumps(tl, indent=2) + ";\n", encoding="utf-8")
+    # Inlined copy of the page, so the studio preflight checks the real markup, styles and captions.
+    inline = json.dumps({**tl, "captions": [{"words": x["tokens"]} for x in lines_out]})
+    html = (HERE / "index.html").read_text(encoding="utf-8")
+    html = html.replace('<link rel="stylesheet" href="styles.css">', '<base href="../"><style>' + (HERE / "styles.css").read_text(encoding="utf-8") + "</style>")
+    html = html.replace('<script src="timeline.js"></script>', f"<script>const TIMELINE = {inline}; window.TIMELINE = TIMELINE;</script>")
+    (BUILD / "reel.html").write_text(html, encoding="utf-8")
     print(f"[audio] synthesized {len(lines_out)} scenes @ {RATE}, total={total_dur:.3f}s, cues={len(cues_log)}")
     return tl
 
@@ -420,6 +430,8 @@ def render(preview_times: list[float] | None = None, force_tts: bool = False) ->
 
     with sync_playwright() as p:
         launch_kw = {"headless": True, "args": ["--autoplay-policy=no-user-gesture-required"]}
+        # Headless Linux without GL cuts off text and leaves dark tiles on the 3D panels.
+        if os.name != "nt": launch_kw["args"] += ["--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader"]
         if os.name == "nt": launch_kw["channel"] = "msedge"
         browser = p.chromium.launch(**launch_kw)
         page = browser.new_page(viewport={"width": W, "height": H}, device_scale_factor=1)

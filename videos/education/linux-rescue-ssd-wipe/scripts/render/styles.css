@@ -55,7 +55,7 @@ html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--
 #sc-hook .tag-top { margin-top: 24px; }
 
 .h1 { font-family: var(--disp); font-size: 80px; line-height: 0.96; letter-spacing: -0.025em; font-weight: 900; margin-bottom: 18px; }
-#sc-hook .h1 { font-size: 84px; }
+#sc-hook .h1 { font-size: 68px; }
 .strike-txt { text-decoration: line-through; color: var(--crimson); font-size: 56px; }
 .volt { color: var(--volt); } .chr { color: var(--chrome); } .rd { color: var(--crimson); }
 

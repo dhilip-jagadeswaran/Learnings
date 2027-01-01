@@ -1,186 +1,147 @@
 window.TIMELINE = {
-  "sig": "9183e4d086367ffd",
+  "sig": "0d5d5e42bf9dbd4c",
   "voice": "en-US-AndrewNeural",
   "rate": "+4%",
-  "duration": 29.345,
+  "duration": 26.432,
   "scenes": [
     {
       "id": "hook",
       "start": 0.02,
-      "end": 4.7756
+      "end": 2.8913,
+      "scene_duration": 2.8713,
+      "gap_after": 0.14,
+      "rate": "+4%"
     },
     {
       "id": "connect",
-      "start": 4.7756,
-      "end": 10.6945
+      "start": 2.8913,
+      "end": 9.2855,
+      "scene_duration": 6.3942,
+      "gap_after": 0.15,
+      "rate": "+4%"
     },
     {
       "id": "wipe",
-      "start": 10.6945,
-      "end": 17.9854
+      "start": 9.2855,
+      "end": 16.8403,
+      "scene_duration": 7.5547,
+      "gap_after": 0.16,
+      "rate": "+4%"
     },
     {
       "id": "fresh",
-      "start": 17.9854,
-      "end": 22.7378
+      "start": 16.8403,
+      "end": 20.7816,
+      "scene_duration": 3.9413,
+      "gap_after": 0.15,
+      "rate": "+4%"
     },
     {
       "id": "cta",
-      "start": 22.7378,
-      "end": 29.3445
+      "start": 20.7816,
+      "end": 26.4322,
+      "scene_duration": 5.6507,
+      "gap_after": 0.14,
+      "rate": "+4%"
     }
   ],
   "lines": [
     {
       "id": "L1",
       "scene": "hook",
-      "speech": "Crashed Windows kept boot-looping, even with my installer U S B. Linux saved it.",
+      "speech": "Windows crashed, and your USB can't reinstall it?",
       "start": 0.02,
-      "end": 4.6356,
+      "end": 2.7513,
       "gap_after": 0.14,
       "words": [
         {
-          "text": "Crashed",
-          "t0": 0.02,
-          "dur": 0.3726
-        },
-        {
           "text": "Windows",
-          "t0": 0.3023,
-          "dur": 0.3485
+          "t0": 0.02,
+          "dur": 0.4327
         },
         {
-          "text": "kept",
-          "t0": 0.6629,
-          "dur": 0.2765
+          "text": "crashed",
+          "t0": 0.3626,
+          "dur": 0.4327
         },
         {
-          "text": "boot-looping",
-          "t0": 0.9514,
-          "dur": 0.5649
+          "text": "and",
+          "t0": 1.0957,
+          "dur": 0.0721
         },
         {
-          "text": "even",
-          "t0": 1.8528,
-          "dur": 0.1562
+          "text": "your",
+          "t0": 1.1799,
+          "dur": 0.1082
         },
         {
-          "text": "with",
-          "t0": 2.0211,
-          "dur": 0.1202
+          "text": "USB",
+          "t0": 1.3001,
+          "dur": 0.5168
         },
         {
-          "text": "my",
-          "t0": 2.1533,
-          "dur": 0.1202
-        },
-        {
-          "text": "installer",
-          "t0": 2.2855,
-          "dur": 0.4808
-        },
-        {
-          "text": "U",
-          "t0": 2.7783,
-          "dur": 0.1442
-        },
-        {
-          "text": "S",
-          "t0": 2.9345,
-          "dur": 0.1803
-        },
-        {
-          "text": "B",
-          "t0": 3.1268,
+          "text": "can't",
+          "t0": 1.8289,
           "dur": 0.2524
         },
         {
-          "text": "Linux",
-          "t0": 3.848,
-          "dur": 0.3005
-        },
-        {
-          "text": "saved",
-          "t0": 4.1605,
-          "dur": 0.2765
+          "text": "reinstall",
+          "t0": 2.0934,
+          "dur": 0.4808
         },
         {
           "text": "it",
-          "t0": 4.4489,
+          "t0": 2.5861,
           "dur": 0.1202
         }
       ],
       "tokens": [
         {
-          "text": "Crashed",
-          "start": 0.02,
-          "end": 0.3926,
-          "mono": false
-        },
-        {
           "text": "Windows",
-          "start": 0.3023,
-          "end": 0.6508,
+          "start": 0.02,
+          "end": 0.4527,
           "mono": false
         },
         {
-          "text": "kept",
-          "start": 0.6629,
-          "end": 0.9394,
+          "text": "crashed,",
+          "start": 0.3626,
+          "end": 0.7953,
           "mono": false
         },
         {
-          "text": "boot-looping,",
-          "start": 0.9514,
-          "end": 1.5163,
+          "text": "and",
+          "start": 1.0957,
+          "end": 1.1678,
           "mono": false
         },
         {
-          "text": "even",
-          "start": 1.8528,
-          "end": 2.009,
+          "text": "your",
+          "start": 1.1799,
+          "end": 1.2881,
           "mono": false
         },
         {
-          "text": "with",
-          "start": 2.0211,
-          "end": 2.1413,
-          "mono": false
-        },
-        {
-          "text": "my",
-          "start": 2.1533,
-          "end": 2.2735,
-          "mono": false
-        },
-        {
-          "text": "installer",
-          "start": 2.2855,
-          "end": 2.7663,
-          "mono": false
-        },
-        {
-          "text": "USB.",
-          "start": 2.7783,
-          "end": 3.3792,
+          "text": "USB",
+          "start": 1.3001,
+          "end": 1.8169,
           "mono": true
         },
         {
-          "text": "Linux",
-          "start": 3.848,
-          "end": 4.1485,
+          "text": "can't",
+          "start": 1.8289,
+          "end": 2.0813,
           "mono": false
         },
         {
-          "text": "saved",
-          "start": 4.1605,
-          "end": 4.437,
+          "text": "reinstall",
+          "start": 2.0934,
+          "end": 2.5742,
           "mono": false
         },
         {
-          "text": "it.",
-          "start": 4.4489,
-          "end": 4.5691,
+          "text": "it?",
+          "start": 2.5861,
+          "end": 2.7063,
           "mono": false
         }
       ]
@@ -188,208 +149,258 @@ window.TIMELINE = {
     {
       "id": "L2",
       "scene": "connect",
-      "speech": "Zero adapter wait time: I pulled the S S D, plugged it inside my Linux laptop, and listed it.",
-      "start": 4.7756,
-      "end": 10.5445,
+      "speech": "The P C kept loading the broken SSD. So I pulled it out, plugged it into my Linux laptop, and it showed up.",
+      "start": 2.8913,
+      "end": 9.1355,
       "gap_after": 0.15,
       "words": [
         {
-          "text": "Zero",
-          "t0": 4.7756,
-          "dur": 0.4207
-        },
-        {
-          "text": "adapter",
-          "t0": 5.1066,
-          "dur": 0.4087
-        },
-        {
-          "text": "wait",
-          "t0": 5.5273,
+          "text": "The",
+          "t0": 2.8913,
           "dur": 0.1923
         },
         {
-          "text": "time",
-          "t0": 5.7316,
-          "dur": 0.3125
+          "text": "P",
+          "t0": 2.9884,
+          "dur": 0.1923
         },
         {
-          "text": "I",
-          "t0": 6.4648,
-          "dur": 0.036
-        },
-        {
-          "text": "pulled",
-          "t0": 6.5129,
-          "dur": 0.2524
-        },
-        {
-          "text": "the",
-          "t0": 6.7773,
-          "dur": 0.0721
-        },
-        {
-          "text": "S",
-          "t0": 6.8614,
+          "text": "C",
+          "t0": 3.1927,
           "dur": 0.2404
         },
         {
-          "text": "S",
-          "t0": 7.1138,
-          "dur": 0.1923
+          "text": "kept",
+          "t0": 3.4451,
+          "dur": 0.2524
         },
         {
-          "text": "D",
-          "t0": 7.3182,
+          "text": "loading",
+          "t0": 3.7096,
           "dur": 0.2885
         },
         {
-          "text": "plugged",
-          "t0": 7.847,
-          "dur": 0.2765
-        },
-        {
-          "text": "it",
-          "t0": 8.1355,
+          "text": "the",
+          "t0": 4.01,
           "dur": 0.0721
         },
         {
-          "text": "inside",
-          "t0": 8.2196,
-          "dur": 0.4327
+          "text": "broken",
+          "t0": 4.0941,
+          "dur": 0.3726
+        },
+        {
+          "text": "SSD",
+          "t0": 4.4788,
+          "dur": 0.613
+        },
+        {
+          "text": "So",
+          "t0": 5.4384,
+          "dur": 0.2404
+        },
+        {
+          "text": "I",
+          "t0": 5.6908,
+          "dur": 0.0601
+        },
+        {
+          "text": "pulled",
+          "t0": 5.7629,
+          "dur": 0.2524
+        },
+        {
+          "text": "it",
+          "t0": 6.0273,
+          "dur": 0.0841
+        },
+        {
+          "text": "out",
+          "t0": 6.1235,
+          "dur": 0.1803
+        },
+        {
+          "text": "plugged",
+          "t0": 6.5802,
+          "dur": 0.2644
+        },
+        {
+          "text": "it",
+          "t0": 6.8566,
+          "dur": 0.0721
+        },
+        {
+          "text": "into",
+          "t0": 6.9408,
+          "dur": 0.1442
         },
         {
           "text": "my",
-          "t0": 8.6643,
-          "dur": 0.1202
+          "t0": 7.0971,
+          "dur": 0.1322
         },
         {
           "text": "Linux",
-          "t0": 8.7965,
+          "t0": 7.2413,
           "dur": 0.3485
         },
         {
           "text": "laptop",
-          "t0": 9.1571,
+          "t0": 7.6018,
           "dur": 0.4928
         },
         {
           "text": "and",
-          "t0": 9.9263,
-          "dur": 0.0721
-        },
-        {
-          "text": "listed",
-          "t0": 10.0105,
-          "dur": 0.3365
+          "t0": 8.4191,
+          "dur": 0.0481
         },
         {
           "text": "it",
-          "t0": 10.359,
-          "dur": 0.1202
+          "t0": 8.4793,
+          "dur": 0.0601
+        },
+        {
+          "text": "showed",
+          "t0": 8.5513,
+          "dur": 0.3005
+        },
+        {
+          "text": "up",
+          "t0": 8.8638,
+          "dur": 0.2043
         }
       ],
       "tokens": [
         {
-          "text": "Zero",
-          "start": 4.7756,
-          "end": 5.1963,
+          "text": "The",
+          "start": 2.8913,
+          "end": 3.0836,
           "mono": false
         },
         {
-          "text": "adapter",
-          "start": 5.1066,
-          "end": 5.5153,
+          "text": "PC",
+          "start": 2.9884,
+          "end": 3.4331,
+          "mono": true
+        },
+        {
+          "text": "kept",
+          "start": 3.4451,
+          "end": 3.6975,
           "mono": false
         },
         {
-          "text": "wait",
-          "start": 5.5273,
-          "end": 5.7196,
-          "mono": false
-        },
-        {
-          "text": "time:",
-          "start": 5.7316,
-          "end": 6.0441,
-          "mono": false
-        },
-        {
-          "text": "I",
-          "start": 6.4648,
-          "end": 6.5008,
-          "mono": false
-        },
-        {
-          "text": "pulled",
-          "start": 6.5129,
-          "end": 6.7653,
+          "text": "loading",
+          "start": 3.7096,
+          "end": 3.9981,
           "mono": false
         },
         {
           "text": "the",
-          "start": 6.7773,
-          "end": 6.8494,
+          "start": 4.01,
+          "end": 4.0821,
           "mono": false
         },
         {
-          "text": "SSD,",
-          "start": 6.8614,
-          "end": 7.6067,
+          "text": "broken",
+          "start": 4.0941,
+          "end": 4.4667,
+          "mono": false
+        },
+        {
+          "text": "SSD.",
+          "start": 4.4788,
+          "end": 5.0918,
           "mono": true
         },
         {
-          "text": "plugged",
-          "start": 7.847,
-          "end": 8.1235,
+          "text": "So",
+          "start": 5.4384,
+          "end": 5.6788,
+          "mono": false
+        },
+        {
+          "text": "I",
+          "start": 5.6908,
+          "end": 5.7509,
+          "mono": false
+        },
+        {
+          "text": "pulled",
+          "start": 5.7629,
+          "end": 6.0153,
           "mono": false
         },
         {
           "text": "it",
-          "start": 8.1355,
-          "end": 8.2076,
+          "start": 6.0273,
+          "end": 6.1114,
           "mono": false
         },
         {
-          "text": "inside",
-          "start": 8.2196,
-          "end": 8.6523,
+          "text": "out,",
+          "start": 6.1235,
+          "end": 6.3038,
+          "mono": false
+        },
+        {
+          "text": "plugged",
+          "start": 6.5802,
+          "end": 6.8446,
+          "mono": false
+        },
+        {
+          "text": "it",
+          "start": 6.8566,
+          "end": 6.9287,
+          "mono": false
+        },
+        {
+          "text": "into",
+          "start": 6.9408,
+          "end": 7.085,
           "mono": false
         },
         {
           "text": "my",
-          "start": 8.6643,
-          "end": 8.7845,
+          "start": 7.0971,
+          "end": 7.2293,
           "mono": false
         },
         {
           "text": "Linux",
-          "start": 8.7965,
-          "end": 9.145,
+          "start": 7.2413,
+          "end": 7.5898,
           "mono": false
         },
         {
           "text": "laptop,",
-          "start": 9.1571,
-          "end": 9.6499,
+          "start": 7.6018,
+          "end": 8.0946,
           "mono": false
         },
         {
           "text": "and",
-          "start": 9.9263,
-          "end": 9.9984,
+          "start": 8.4191,
+          "end": 8.4672,
           "mono": false
         },
         {
-          "text": "listed",
-          "start": 10.0105,
-          "end": 10.347,
+          "text": "it",
+          "start": 8.4793,
+          "end": 8.5394,
           "mono": false
         },
         {
-          "text": "it.",
-          "start": 10.359,
-          "end": 10.4792,
+          "text": "showed",
+          "start": 8.5513,
+          "end": 8.8518,
+          "mono": false
+        },
+        {
+          "text": "up.",
+          "start": 8.8638,
+          "end": 9.0681,
           "mono": false
         }
       ]
@@ -397,228 +408,228 @@ window.TIMELINE = {
     {
       "id": "L3",
       "scene": "wipe",
-      "speech": "Just three simple commands: L S B L K checks the disk, unmount releases it, and wipe F S erases the broken boot.",
-      "start": 10.6945,
-      "end": 17.8254,
+      "speech": "Three simple commands: L S B L K finds the disk, unmount releases it, and wipe F S erases the broken Windows boot.",
+      "start": 9.2855,
+      "end": 16.6803,
       "gap_after": 0.16,
       "words": [
         {
-          "text": "Just",
-          "t0": 10.6945,
-          "dur": 0.2524
-        },
-        {
-          "text": "three",
-          "t0": 10.8544,
-          "dur": 0.1562
+          "text": "Three",
+          "t0": 9.2855,
+          "dur": 0.2765
         },
         {
           "text": "simple",
-          "t0": 11.0227,
-          "dur": 0.3125
+          "t0": 9.4657,
+          "dur": 0.2885
         },
         {
           "text": "commands",
-          "t0": 11.3472,
-          "dur": 0.5649
+          "t0": 9.7662,
+          "dur": 0.5769
         },
         {
           "text": "L",
-          "t0": 12.3568,
-          "dur": 0.1082
+          "t0": 10.7879,
+          "dur": 0.0962
         },
         {
           "text": "S",
-          "t0": 12.477,
-          "dur": 0.1683
+          "t0": 10.896,
+          "dur": 0.1562
         },
         {
           "text": "B",
-          "t0": 12.6573,
+          "t0": 11.0643,
           "dur": 0.1803
         },
         {
           "text": "L",
-          "t0": 12.8496,
+          "t0": 11.2566,
           "dur": 0.1803
         },
         {
           "text": "K",
-          "t0": 13.0419,
+          "t0": 11.4489,
           "dur": 0.2524
         },
         {
-          "text": "checks",
-          "t0": 13.3184,
-          "dur": 0.2885
+          "text": "finds",
+          "t0": 11.7133,
+          "dur": 0.3485
         },
         {
           "text": "the",
-          "t0": 13.6188,
-          "dur": 0.0962
+          "t0": 12.0739,
+          "dur": 0.0841
         },
         {
           "text": "disk",
-          "t0": 13.727,
-          "dur": 0.3606
+          "t0": 12.1701,
+          "dur": 0.3726
         },
         {
           "text": "unmount",
-          "t0": 14.4843,
+          "t0": 12.9153,
           "dur": 0.3125
         },
         {
           "text": "releases",
-          "t0": 14.8087,
-          "dur": 0.5048
+          "t0": 13.2398,
+          "dur": 0.4928
         },
         {
           "text": "it",
-          "t0": 15.3256,
+          "t0": 13.7446,
           "dur": 0.0962
         },
         {
           "text": "and",
-          "t0": 15.8424,
+          "t0": 14.2614,
           "dur": 0.0962
         },
         {
           "text": "wipe",
-          "t0": 15.9506,
-          "dur": 0.2644
+          "t0": 14.3696,
+          "dur": 0.2524
         },
         {
           "text": "F",
-          "t0": 16.227,
-          "dur": 0.1442
+          "t0": 14.646,
+          "dur": 0.1562
         },
         {
           "text": "S",
-          "t0": 16.3832,
+          "t0": 14.8143,
           "dur": 0.1562
         },
         {
           "text": "erases",
-          "t0": 16.5756,
-          "dur": 0.4087
+          "t0": 15.0066,
+          "dur": 0.4327
         },
         {
           "text": "the",
-          "t0": 16.9962,
+          "t0": 15.4513,
           "dur": 0.0841
         },
         {
           "text": "broken",
-          "t0": 17.0924,
+          "t0": 15.5475,
+          "dur": 0.3726
+        },
+        {
+          "text": "Windows",
+          "t0": 15.9321,
           "dur": 0.3726
         },
         {
           "text": "boot",
-          "t0": 17.477,
-          "dur": 0.2765
+          "t0": 16.3167,
+          "dur": 0.2885
         }
       ],
       "tokens": [
         {
-          "text": "Just",
-          "start": 10.6945,
-          "end": 10.9469,
-          "mono": false
-        },
-        {
           "text": "3",
-          "start": 10.8544,
-          "end": 11.0106,
+          "start": 9.2855,
+          "end": 9.562,
           "mono": false
         },
         {
           "text": "simple",
-          "start": 11.0227,
-          "end": 11.3352,
+          "start": 9.4657,
+          "end": 9.7542,
           "mono": false
         },
         {
           "text": "commands:",
-          "start": 11.3472,
-          "end": 11.9121,
+          "start": 9.7662,
+          "end": 10.3431,
           "mono": false
         },
         {
           "text": "lsblk",
-          "start": 12.3568,
-          "end": 13.2943,
+          "start": 10.7879,
+          "end": 11.7013,
           "mono": true
         },
         {
-          "text": "checks",
-          "start": 13.3184,
-          "end": 13.6069,
+          "text": "finds",
+          "start": 11.7133,
+          "end": 12.0618,
           "mono": false
         },
         {
           "text": "the",
-          "start": 13.6188,
-          "end": 13.715,
+          "start": 12.0739,
+          "end": 12.158,
           "mono": false
         },
         {
           "text": "disk,",
-          "start": 13.727,
-          "end": 14.0876,
+          "start": 12.1701,
+          "end": 12.5427,
           "mono": false
         },
         {
           "text": "umount",
-          "start": 14.4843,
-          "end": 16.3712,
+          "start": 12.9153,
+          "end": 13.2278,
           "mono": true
         },
         {
           "text": "releases",
-          "start": 16.3832,
-          "end": 16.5394,
+          "start": 13.2398,
+          "end": 13.7326,
           "mono": false
         },
         {
           "text": "it,",
-          "start": 16.5756,
-          "end": 16.9843,
+          "start": 13.7446,
+          "end": 13.8408,
           "mono": false
         },
         {
           "text": "and",
-          "start": 16.9962,
-          "end": 17.0803,
+          "start": 14.2614,
+          "end": 14.3576,
           "mono": false
         },
         {
           "text": "wipefs",
-          "start": 17.0924,
-          "end": 17.7535,
+          "start": 14.3696,
+          "end": 14.9705,
           "mono": true
         },
         {
           "text": "erases",
-          "start": 17.7535,
-          "end": 17.9335,
+          "start": 15.0066,
+          "end": 15.4393,
           "mono": false
         },
         {
           "text": "the",
-          "start": 17.9335,
-          "end": 18.1135,
+          "start": 15.4513,
+          "end": 15.5354,
           "mono": false
         },
         {
           "text": "broken",
-          "start": 18.1135,
-          "end": 18.2935,
+          "start": 15.5475,
+          "end": 15.9201,
+          "mono": false
+        },
+        {
+          "text": "Windows",
+          "start": 15.9321,
+          "end": 16.3047,
           "mono": false
         },
         {
           "text": "boot.",
-          "start": 18.2935,
-          "end": 18.4735,
+          "start": 16.3167,
+          "end": 16.6052,
           "mono": false
         }
       ]
@@ -626,159 +637,143 @@ window.TIMELINE = {
     {
       "id": "L4",
       "scene": "fresh",
-      "speech": "Back in the P C, Windows flashed cleanly\u2014saving adapter cost and wait time.",
-      "start": 17.9854,
-      "end": 22.5878,
+      "speech": "I put the SSD back, and the same USB installed Windows cleanly.",
+      "start": 16.8403,
+      "end": 20.6316,
       "gap_after": 0.15,
       "words": [
         {
-          "text": "Back",
-          "t0": 17.9854,
-          "dur": 0.2765
+          "text": "I",
+          "t0": 16.8403,
+          "dur": 0.1562
         },
         {
-          "text": "in",
-          "t0": 18.1704,
+          "text": "put",
+          "t0": 16.8993,
+          "dur": 0.1442
+        },
+        {
+          "text": "the",
+          "t0": 17.0556,
+          "dur": 0.0721
+        },
+        {
+          "text": "SSD",
+          "t0": 17.1398,
+          "dur": 0.5529
+        },
+        {
+          "text": "back",
+          "t0": 17.7046,
+          "dur": 0.3245
+        },
+        {
+          "text": "and",
+          "t0": 18.3296,
           "dur": 0.0601
         },
         {
           "text": "the",
-          "t0": 18.2425,
+          "t0": 18.4018,
           "dur": 0.0721
         },
         {
-          "text": "P",
-          "t0": 18.3267,
-          "dur": 0.2043
+          "text": "same",
+          "t0": 18.4859,
+          "dur": 0.2885
         },
         {
-          "text": "C",
-          "t0": 18.543,
-          "dur": 0.3485
+          "text": "USB",
+          "t0": 18.7864,
+          "dur": 0.4808
+        },
+        {
+          "text": "installed",
+          "t0": 19.2792,
+          "dur": 0.4688
         },
         {
           "text": "Windows",
-          "t0": 19.1079,
-          "dur": 0.3365
-        },
-        {
-          "text": "flashed",
-          "t0": 19.4565,
-          "dur": 0.3846
+          "t0": 19.7599,
+          "dur": 0.3485
         },
         {
           "text": "cleanly",
-          "t0": 19.8531,
-          "dur": 0.5048
-        },
-        {
-          "text": "saving",
-          "t0": 20.6223,
-          "dur": 0.3245
-        },
-        {
-          "text": "adapter",
-          "t0": 20.9589,
-          "dur": 0.4327
-        },
-        {
-          "text": "cost",
-          "t0": 21.4036,
-          "dur": 0.3726
-        },
-        {
-          "text": "and",
-          "t0": 21.8002,
-          "dur": 0.1442
-        },
-        {
-          "text": "wait",
-          "t0": 21.9565,
-          "dur": 0.2284
-        },
-        {
-          "text": "time",
-          "t0": 22.1969,
-          "dur": 0.3005
+          "t0": 20.1205,
+          "dur": 0.4087
         }
       ],
       "tokens": [
         {
-          "text": "Back",
-          "start": 17.9854,
-          "end": 18.2619,
+          "text": "I",
+          "start": 16.8403,
+          "end": 16.9965,
           "mono": false
         },
         {
-          "text": "in",
-          "start": 18.1704,
-          "end": 18.2305,
+          "text": "put",
+          "start": 16.8993,
+          "end": 17.0435,
           "mono": false
         },
         {
           "text": "the",
-          "start": 18.2425,
-          "end": 18.3146,
+          "start": 17.0556,
+          "end": 17.1277,
           "mono": false
         },
         {
-          "text": "PC,",
-          "start": 18.3267,
-          "end": 18.8915,
+          "text": "SSD",
+          "start": 17.1398,
+          "end": 17.6927,
           "mono": true
         },
         {
-          "text": "Windows",
-          "start": 19.1079,
-          "end": 19.4444,
-          "mono": false
-        },
-        {
-          "text": "flashed",
-          "start": 19.4565,
-          "end": 19.8411,
-          "mono": false
-        },
-        {
-          "text": "cleanly\u2014",
-          "start": 19.8531,
-          "end": 20.3579,
-          "mono": false
-        },
-        {
-          "text": "saving",
-          "start": 20.6223,
-          "end": 20.9468,
-          "mono": false
-        },
-        {
-          "text": "adapter",
-          "start": 20.9589,
-          "end": 21.3916,
-          "mono": false
-        },
-        {
-          "text": "cost",
-          "start": 21.4036,
-          "end": 21.7762,
+          "text": "back,",
+          "start": 17.7046,
+          "end": 18.0291,
           "mono": false
         },
         {
           "text": "and",
-          "start": 21.8002,
-          "end": 21.9444,
+          "start": 18.3296,
+          "end": 18.3897,
           "mono": false
         },
         {
-          "text": "wait",
-          "start": 21.9565,
-          "end": 22.1849,
+          "text": "the",
+          "start": 18.4018,
+          "end": 18.4739,
           "mono": false
         },
         {
-          "text": "time.",
-          "start": 22.1969,
-          "end": 22.4974,
+          "text": "same",
+          "start": 18.4859,
+          "end": 18.7744,
+          "mono": false
+        },
+        {
+          "text": "USB",
+          "start": 18.7864,
+          "end": 19.2672,
+          "mono": true
+        },
+        {
+          "text": "installed",
+          "start": 19.2792,
+          "end": 19.748,
+          "mono": false
+        },
+        {
+          "text": "Windows",
+          "start": 19.7599,
+          "end": 20.1084,
+          "mono": false
+        },
+        {
+          "text": "cleanly.",
+          "start": 20.1205,
+          "end": 20.5292,
           "mono": false
         }
       ]
@@ -786,197 +781,176 @@ window.TIMELINE = {
     {
       "id": "L5",
       "scene": "cta",
-      "speech": "Back up first: wiping erases all data. Commands pinned below, follow at the linux dot dev, and fix that",
-      "start": 22.7378,
-      "end": 29.2045,
+      "speech": "Back up first, because wiping erases all data. Commands are pinned below. Follow the Linux dev.",
+      "start": 20.7816,
+      "end": 26.2922,
       "gap_after": 0.14,
       "words": [
         {
           "text": "Back",
-          "t0": 22.7378,
+          "t0": 20.7816,
           "dur": 0.3125
         },
         {
           "text": "up",
-          "t0": 22.9603,
+          "t0": 21.002,
           "dur": 0.1202
         },
         {
           "text": "first",
-          "t0": 23.0925,
-          "dur": 0.4327
+          "t0": 21.1343,
+          "dur": 0.4207
+        },
+        {
+          "text": "because",
+          "t0": 21.6631,
+          "dur": 0.2404
         },
         {
           "text": "wiping",
-          "t0": 23.7776,
-          "dur": 0.3125
+          "t0": 21.9155,
+          "dur": 0.3726
         },
         {
           "text": "erases",
-          "t0": 24.1021,
-          "dur": 0.4087
+          "t0": 22.3001,
+          "dur": 0.4207
         },
         {
           "text": "all",
-          "t0": 24.5228,
-          "dur": 0.1442
+          "t0": 22.7328,
+          "dur": 0.1562
         },
         {
           "text": "data",
-          "t0": 24.679,
-          "dur": 0.3365
-        },
-        {
-          "text": "Commands",
-          "t0": 25.3622,
-          "dur": 0.4327
-        },
-        {
-          "text": "pinned",
-          "t0": 25.8069,
-          "dur": 0.2524
-        },
-        {
-          "text": "below",
-          "t0": 26.0714,
-          "dur": 0.3245
-        },
-        {
-          "text": "follow",
-          "t0": 26.6964,
+          "t0": 22.9011,
           "dur": 0.3606
         },
         {
-          "text": "at",
-          "t0": 27.0689,
+          "text": "Commands",
+          "t0": 23.6083,
+          "dur": 0.4087
+        },
+        {
+          "text": "are",
+          "t0": 24.029,
           "dur": 0.0841
+        },
+        {
+          "text": "pinned",
+          "t0": 24.1251,
+          "dur": 0.2284
+        },
+        {
+          "text": "below",
+          "t0": 24.3655,
+          "dur": 0.3365
+        },
+        {
+          "text": "Follow",
+          "t0": 25.0506,
+          "dur": 0.3726
         },
         {
           "text": "the",
-          "t0": 27.1651,
-          "dur": 0.0841
+          "t0": 25.4352,
+          "dur": 0.0962
         },
         {
-          "text": "linux",
-          "t0": 27.2613,
-          "dur": 0.3365
-        },
-        {
-          "text": "dot",
-          "t0": 27.6098,
-          "dur": 0.2163
-        },
-        {
-          "text": "dev",
-          "t0": 27.8382,
-          "dur": 0.3365
-        },
-        {
-          "text": "and",
-          "t0": 28.4992,
-          "dur": 0.0601
-        },
-        {
-          "text": "fix",
-          "t0": 28.5834,
+          "text": "Linux",
+          "t0": 25.5434,
           "dur": 0.2885
         },
         {
-          "text": "that",
-          "t0": 28.8839,
-          "dur": 0.2524
+          "text": "dev",
+          "t0": 25.8438,
+          "dur": 0.3365
         }
       ],
       "tokens": [
         {
           "text": "Back",
-          "start": 22.7378,
-          "end": 23.0503,
+          "start": 20.7816,
+          "end": 21.0941,
           "mono": false
         },
         {
           "text": "up",
-          "start": 22.9603,
-          "end": 23.0805,
+          "start": 21.002,
+          "end": 21.1222,
           "mono": false
         },
         {
-          "text": "first:",
-          "start": 23.0925,
-          "end": 23.5252,
+          "text": "first,",
+          "start": 21.1343,
+          "end": 21.555,
+          "mono": false
+        },
+        {
+          "text": "because",
+          "start": 21.6631,
+          "end": 21.9035,
           "mono": false
         },
         {
           "text": "wiping",
-          "start": 23.7776,
-          "end": 24.0901,
+          "start": 21.9155,
+          "end": 22.2881,
           "mono": false
         },
         {
           "text": "erases",
-          "start": 24.1021,
-          "end": 24.5108,
+          "start": 22.3001,
+          "end": 22.7208,
           "mono": false
         },
         {
           "text": "all",
-          "start": 24.5228,
-          "end": 24.667,
+          "start": 22.7328,
+          "end": 22.889,
           "mono": false
         },
         {
           "text": "data.",
-          "start": 24.679,
-          "end": 25.0155,
+          "start": 22.9011,
+          "end": 23.2617,
           "mono": false
         },
         {
           "text": "Commands",
-          "start": 25.3622,
-          "end": 25.7949,
+          "start": 23.6083,
+          "end": 24.017,
+          "mono": false
+        },
+        {
+          "text": "are",
+          "start": 24.029,
+          "end": 24.1131,
           "mono": false
         },
         {
           "text": "pinned",
-          "start": 25.8069,
-          "end": 26.0593,
+          "start": 24.1251,
+          "end": 24.3535,
           "mono": false
         },
         {
-          "text": "below,",
-          "start": 26.0714,
-          "end": 26.3959,
+          "text": "below.",
+          "start": 24.3655,
+          "end": 24.702,
           "mono": false
         },
         {
-          "text": "follow",
-          "start": 26.6964,
-          "end": 27.057,
+          "text": "Follow",
+          "start": 25.0506,
+          "end": 25.4232,
           "mono": false
         },
         {
-          "text": "@thelinux.dev",
-          "start": 27.0689,
-          "end": 27.8261,
+          "text": "@thelinuxdev.",
+          "start": 25.4352,
+          "end": 26.1803,
           "mono": true
-        },
-        {
-          "text": "and",
-          "start": 27.8382,
-          "end": 28.1747,
-          "mono": false
-        },
-        {
-          "text": "fix",
-          "start": 28.4992,
-          "end": 28.5593,
-          "mono": false
-        },
-        {
-          "text": "that...",
-          "start": 28.5834,
-          "end": 28.8719,
-          "mono": false
         }
       ]
     }
@@ -984,127 +958,122 @@ window.TIMELINE = {
   "sfx_cues": [
     {
       "file": "glitch/kenney-sci-computernoise-000.ogg",
-      "time": 0.01,
+      "time": 0.343,
       "gain": 0.14
     },
     {
       "file": "glitch/kenney-interface-glitch-002.ogg",
-      "time": 0.901,
+      "time": 0.463,
       "gain": 0.18
     },
     {
       "file": "impact/kenney-impact-impactpunch-heavy-000.ogg",
-      "time": 0.05,
+      "time": 1.24,
       "gain": 0.25
     },
     {
       "file": "click/kenney-interface-toggle-002.ogg",
-      "time": 0.14,
+      "time": 1.879,
       "gain": 0.15
     },
     {
       "file": "riser/kenney-digital-phaserup1.ogg",
-      "time": 3.428,
+      "time": 2.043,
       "gain": 0.14
     },
     {
-      "file": "kit/impact.ogg",
-      "time": 3.798,
-      "gain": 0.22
-    },
-    {
       "file": "whoosh/fs830856.ogg",
-      "time": 4.726,
+      "time": 5.338,
       "gain": 0.17
     },
     {
       "file": "transition/fs-702773-swipe-wav.ogg",
-      "time": 7.767,
+      "time": 6.5,
       "gain": 0.2
     },
     {
       "file": "click/kenney-interface-click-001.ogg",
-      "time": 9.207,
+      "time": 7.652,
       "gain": 0.24
     },
     {
       "file": "ding/kenney-interface-confirmation-001.ogg",
-      "time": 9.971,
+      "time": 8.511,
       "gain": 0.18
     },
     {
       "file": "transition/fs-786514-swoosh-v2.ogg",
-      "time": 10.644,
+      "time": 9.236,
       "gain": 0.17
     },
     {
       "file": "typing/fs-416777-digital-typing-wav.ogg",
-      "time": 10.973,
+      "time": 9.416,
       "gain": 0.15
     },
     {
       "file": "tick/fs528561.ogg",
-      "time": 14.434,
+      "time": 12.865,
       "gain": 0.18
     },
     {
       "file": "typing/fs-447909-keyboard-typing.ogg",
-      "time": 14.634,
+      "time": 13.065,
       "gain": 0.14
     },
     {
       "file": "riser/kenney-digital-phaserup3.ogg",
-      "time": 15.871,
+      "time": 14.29,
       "gain": 0.16
     },
     {
       "file": "ding/kenney-interface-confirmation-002.ogg",
-      "time": 16.526,
+      "time": 14.957,
       "gain": 0.2
     },
     {
       "file": "impact/fs745291.ogg",
-      "time": 17.052,
+      "time": 15.508,
       "gain": 0.18
     },
     {
       "file": "whoosh/fs810485.ogg",
-      "time": 17.935,
+      "time": 16.79,
       "gain": 0.17
     },
     {
       "file": "ding/fs-571513-soft-notifications-bell-ding-d.ogg",
-      "time": 19.416,
+      "time": 19.239,
       "gain": 0.2
     },
     {
       "file": "ding/kenney-interface-glass-001.ogg",
-      "time": 19.903,
+      "time": 20.171,
       "gain": 0.14
     },
     {
       "file": "transition/fs-816262-broomstick-whoosh-3-quiet-okm1.ogg",
-      "time": 22.688,
+      "time": 20.732,
       "gain": 0.15
     },
     {
       "file": "pop/kenney-interface-pluck-001.ogg",
-      "time": 22.698,
+      "time": 20.742,
       "gain": 0.16
     },
     {
       "file": "pop/kenney-interface-pluck-002.ogg",
-      "time": 25.312,
+      "time": 23.558,
       "gain": 0.17
     },
     {
       "file": "pop/fs527522.ogg",
-      "time": 26.091,
+      "time": 24.386,
       "gain": 0.16
     },
     {
       "file": "ding/kenney-interface-confirmation-003.ogg",
-      "time": 26.656,
+      "time": 25.011,
       "gain": 0.19
     }
   ]

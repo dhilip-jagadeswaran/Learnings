@@ -1,4 +1,4 @@
-# Instagram Caption & SEO Pack — How C Becomes Bytes (`@thelinux.dev`)
+# Instagram Caption & SEO Pack — How C Becomes Bytes (`@thelinuxdev`)
 
 Copy-paste clean for Instagram: no Markdown backticks in the caption body,
 keywords placed in the first two lines, a clear save/share trigger, and the
@@ -9,30 +9,23 @@ comment CTA **`"BYTES"`** matching the on-screen end card.
 ## 1. Reel Caption (primary)
 
 ```text
-Your CPU has never seen a line of C. Here's how gcc builds a.out.
+Your CPU has never seen a single line of C.
 
-When you write hello.c and run gcc, that C compilation pipeline converts one text file five times — and your processor only ever runs raw bytes.
+It only runs bytes. Here's how gcc turns hello.c into something it can run.
 
-Here's every stage, in plain English:
+1. Preprocessor (cpp): pastes the headers in. 6 lines become 800+, and it's still C.
+2. Compiler (cc1): turns C into assembly, one instruction per line.
+3. Assembler (as): turns assembly into bytes. Calls like puts are still blank.
+4. Linker (ld): adds startup code and libc, fills in the calls, writes a.out.
 
-- Preprocessor (cpp): expands include and define directives, pastes headers in. hello.i is 800+ lines — still C.
-- Compiler (cc1): turns C into x86-64 assembly. hello.s is one instruction per line: load, call, return.
-- Assembler (as): encodes each instruction into machine-code bytes. hello.o is an ELF object — real bytes, but calls like puts are unresolved.
-- Linker (ld): adds startup code and the C library, patches those calls, writes a.out — a complete ELF executable.
-- Kernel + loader: execve maps the ELF into memory, ld.so loads libc, then jumps to _start.
-- CPU loop: fetch, decode, execute. Inside libc, a write syscall prints 14 bytes to stdout: "Hello, World!"
+Then the kernel maps a.out into memory, and your CPU loops: fetch, decode, execute.
 
-Save the 3-line rule:
-1. gcc is a driver: cpp -> cc1 -> as -> ld.
-2. Every stage is inspectable: gcc -save-temps hello.c keeps all of them.
-3. Linux runs ELF — not .exe (Windows PE), and .hex is Intel HEX firmware for microcontrollers.
-
-Watch the code run inside the processor, then try it yourself:
-
+See every stage yourself:
 gcc -save-temps hello.c && ./a.out
 
-📤 Send this to someone learning C or wondering why gcc creates a.out.
-💬 Comment "BYTES" for the C-to-Bytes notes, cheatsheet, Makefile & multi-file C examples, and follow @thelinux.dev for Linux internals in plain English.
+Save this for your next C class, and send it to a friend who is learning C.
+
+Follow @thelinuxdev and comment "BYTES" for the notes, cheatsheet and examples.
 
 #cprogramming #gcc #linuxinternals #learnlinux #linux
 ```
@@ -50,7 +43,7 @@ Run: gcc -save-temps hello.c && ./a.out
 
 📤 Send this to a friend learning C.
 💬 Comment "BYTES" for the full notes & scripts.
-📌 Follow @thelinux.dev.
+📌 Follow @thelinuxdev.
 ```
 
 ---
@@ -81,12 +74,12 @@ Instagram now allows a maximum of 5 hashtags per post (Help Center, 2026; more t
 
 **Reel alt text:**
 ```text
-Dark fuchsia-and-cyan tech explainer @thelinux.dev showing how gcc turns hello.c into hello.i, hello.s, hello.o and an a.out ELF executable, then a 3D CPU workbench where fetch-decode-execute runs bytes and a write syscall prints Hello, World!
+Dark fuchsia-and-cyan tech explainer @thelinuxdev showing how gcc turns hello.c into hello.i, hello.s, hello.o and an a.out ELF executable, then a 3D CPU workbench where fetch-decode-execute runs bytes and a write syscall prints Hello, World!
 ```
 
 **Cover alt text (`Hello-C-Compilation-Cover.png`):**
 ```text
-Cover image: "How C becomes bytes your CPU runs" in bold white and lime text on a dark fuchsia grid, with a pipeline of hello.c → hello.i → hello.s → hello.o → a.out · ELF labels, a 3D isometric CPU chip glowing fuchsia and cyan, and @thelinux.dev with a Comment "BYTES" button.
+Cover image: "How C becomes bytes your CPU runs" in bold white and lime text on a dark fuchsia grid, with a pipeline of hello.c → hello.i → hello.s → hello.o → a.out · ELF labels, a 3D isometric CPU chip glowing fuchsia and cyan, and @thelinuxdev with a Comment "BYTES" button.
 ```
 
 ---
@@ -124,5 +117,5 @@ Cover image: "How C becomes bytes your CPU runs" in bold white and lime text on 
 * **Cover frame:** upload `Hello-C-Compilation-Cover.png` as the cover (Profile grid → Edit cover).
 * **Safe zones:** captions sit at `y ≈ 1270–1462`, inside Instagram's UI-free band on Reels.
 * **First 3 seconds:** hook headline + 3D chip + red ✕ badge; first words "Your processor only understands numbers." — no intro, no logo animation.
-* **CTA timing:** end card appears at 58.08 s; `Follow @thelinux.dev →` and `Comment "BYTES"` stay for the final 9.9 s (hold ≈1.5 s after the last spoken word).
+* **CTA timing:** end card appears at 58.08 s; `Follow @thelinuxdev →` and `Comment "BYTES"` stay for the final 9.9 s (hold ≈1.5 s after the last spoken word).
 * **Reply hook:** after someone comments "BYTES", reply with the 3-line rule plus `gcc -save-temps hello.c` so the comment section becomes a mini-lesson.

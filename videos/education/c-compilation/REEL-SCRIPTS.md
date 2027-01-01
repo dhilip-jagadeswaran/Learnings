@@ -1,6 +1,6 @@
 # How C Becomes Bytes — Reel Script & Frame-Accurate Beat Sheet
 
-Single teaching Reel for **`@thelinux.dev`**: *What `gcc hello.c` actually does —
+Single teaching Reel for **`@thelinuxdev`**: *What `gcc hello.c` actually does —
 `.c → .i → .s → .o → ELF → CPU bytes → "Hello, World!"`.*
 
 | Field | Value |
@@ -11,7 +11,7 @@ Single teaching Reel for **`@thelinux.dev`**: *What `gcc hello.c` actually does 
 | Pace | Clear, relaxed teaching cadence (~136 wpm net with scene breathers) |
 | Style | **S9 — Byte Conveyor Pipeline** (see `STYLE-BLUEPRINT.md`) |
 | Audio | **−14.06 LUFS / −1.49 dBTP** final MP4; voice + room ambience + 120 BPM ducked synth bed + cue-locked SFX |
-| CTA | `Follow @thelinux.dev` · Comment `"BYTES"` |
+| CTA | `Follow @thelinuxdev` · Comment `"BYTES"` |
 
 > **How the voice is made to sound human, not "AI":**
 > 1. **One continuous TTS pass.** The whole script is voiced as a single stream
@@ -97,7 +97,7 @@ Joined with single spaces into one utterance (`RATE="-3%"`), placed with `LEAD_I
 
 **L11 — CTA (`64.24 – 67.04 s`)**
 > Comment bytes, and follow at thelinux dot dev.
-`caption: Comment BYTES, and follow @thelinux.dev`
+`caption: Comment BYTES, and follow @thelinuxdev`
 
 **Total:** 153 words (`153/153` matched) · placed at `LEAD_IN = 0.22 s` · last word ends `67.04 s` · hold to `67.70 s`.
 
@@ -250,7 +250,7 @@ word onset; spoken word onsets are shown below (token start first):
   `03 CPU executes bytes — Linux loads ELF, the kernel maps it`.
 * **CLI verification bar** at **60.14**: `$ gcc -save-temps hello.c && ./a.out`
   → `Hello, World!` · `✓ it runs`.
-* **CTA pill** at **63.73**: `Follow @thelinux.dev →`; subline
+* **CTA pill** at **63.73**: `Follow @thelinuxdev →`; subline
   `Comment "BYTES" and save this for your next build` at **64.82** ("follow").
 * **L10** `58.32 – 63.48` · **L11** `63.80 – 66.52`; end card holds to **68.00**.
 
@@ -261,7 +261,7 @@ word onset; spoken word onsets are shown below (token start first):
 * Token-level karaoke: past tokens fade to 55% white, the active token sits in
   a fuchsia→violet gradient chip, future tokens are bright white.
 * Identifiers are never split: `hello.c`, `hello.i`, `hello.s`, `hello.o`,
-  `a.out`, `#include`, `gcc`, `ELF`, `libc`, `@thelinux.dev` are single tokens
+  `a.out`, `#include`, `gcc`, `ELF`, `libc`, `@thelinuxdev` are single tokens
   (TTS reads them as 2–3 words; the `token|spoken_words` syntax in `LINES`
   recombines them, and timings map onto real word boundaries).
 * Long lines (> 88 characters: **L5, L6, L8, L9**) switch to the compact style

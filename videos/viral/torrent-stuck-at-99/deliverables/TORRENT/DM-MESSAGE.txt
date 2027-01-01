@@ -1,0 +1,8 @@
+Hey! Here's the simple torrent guide.
+
+Guide (PDF): PASTE-DRIVE-LINK-HERE
+
+Try it with Ubuntu's official torrent: https://releases.ubuntu.com/26.04/
+Free app: https://www.qbittorrent.org/download
+
+When it finishes, leave it open for a while. That's seeding!

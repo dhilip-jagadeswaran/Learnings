@@ -8,11 +8,11 @@
 ## Build
 
 ```bash
-# Single file, every intermediate visible
-../scripts/build.sh hello.c ../build-demo
+# Single file, every intermediate visible (from notes/examples/)
+../../scripts/build.sh hello.c ../build-demo
 
 # Or with make
-make -f ../scripts/Makefile hello all inspect run
+make -f ../../scripts/Makefile SRC=hello.c all inspect run
 
 # Or the quick way
 gcc -save-temps hello.c -o hello && ./hello
@@ -21,17 +21,16 @@ gcc -save-temps hello.c -o hello && ./hello
 ## Multi-file example
 
 ```bash
-# compile each .c to its own object (only declarations from greet.h are needed)
-gcc -c main.c -o main.o
-gcc -c greet.c -o greet.o
+# Same Makefile, multi translation units (from notes/examples/)
+make -f ../../scripts/Makefile multi run-multi
 
-# symbol tables: main.o needs greet, greet.o provides it, both need puts
-nm main.o
-nm greet.o
-
-# link both objects with libc → single executable
-gcc main.o greet.o -o multi
-./multi            # Hello, Linux!
+# Or by hand: each .c → its own .o, then link
+gcc -c multi-file/main.c -o multi-file/main.o
+gcc -c multi-file/greet.c -o multi-file/greet.o
+nm multi-file/main.o
+nm multi-file/greet.o
+gcc multi-file/main.o multi-file/greet.o -o multi-file/multi
+./multi-file/multi    # Hello, Linux!
 ```
 
 Why this matters:

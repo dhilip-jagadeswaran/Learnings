@@ -1,4 +1,4 @@
-# How C Becomes Bytes — Video Production Plan (`@thelinux.dev`)
+# How C Becomes Bytes — Video Production Plan (`@thelinuxdev`)
 
 One deep-dive teaching Reel (**60–70 s**, clean beginner-friendly pace) that
 shows what `gcc hello.c` actually does on Linux — from C source to ELF to the
@@ -146,7 +146,7 @@ python build_video.py --no-cover       # skip cover render
 
 ## 6. Reuse for Future Episodes
 
-Clone `c-compilation/video/` as the starting point for the next `@thelinux.dev`
+Clone `c-compilation/video/` as the starting point for the next `@thelinuxdev`
 Reel, then: swap `LINES[]` narration + captions → replace scene sections in
 `index.html` / `app.js` → set a fresh palette from a new style row in
 `MASTER-VIDEO-STYLES.md` (do not repeat S9 back-to-back). Keep the brand

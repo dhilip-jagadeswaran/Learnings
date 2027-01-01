@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>How C becomes a.out: final</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="app">
+  <div id="bg"><div id="grid"></div><div id="beatGlow"></div><div id="vignette"></div></div>
+  <header id="hud"><div class="hud-l"><i></i>C program · Part 1</div><div>@thelinuxdev</div></header>
+
+  <section class="scene" id="sc-hook">
+    <div id="hkTitle">
+      <h1 id="hkA">Your CPU reads<br><span class="lm m">C code</span>?</h1>
+      <h1 id="hkB"><span class="rd">Wrong.</span><br>4 helpers translate it.</h1>
+    </div>
+    <svg class="full" id="hkSvg" width="1080" height="1920"></svg>
+  </section>
+
+  <section class="scene" id="sc-world">
+    <h1 class="hd"><span class="m">hello.c</span> is a recipe.</h1>
+    <h1 class="hd"><span class="cy">cpp</span> copies headers.</h1>
+    <h1 class="hd"><span class="am">cc1</span> writes assembly.</h1>
+    <h1 class="hd"><span class="vi">as</span> stamps bytes.</h1>
+    <h1 class="hd"><span class="lm">ld</span> links <span class="lm m">a.out</span>.</h1>
+    <h1 class="hd">How C becomes <span class="lm m">bytes</span>.</h1>
+    <div id="kit"><svg id="kitSvg" width="930" height="420" viewBox="0 0 1240 560"></svg></div>
+    <div id="low">
+      <div id="disk">
+        <svg width="620" height="138" viewBox="0 0 620 138"><path d="M3 44V92C3 117 140 135 310 135S617 117 617 92V44Z" fill="#1b1430" stroke="#7C6B9E" stroke-width="3"/><ellipse cx="310" cy="44" rx="307" ry="41" fill="#2a2045" stroke="#A78BFA" stroke-width="3"/><text x="310" y="124" text-anchor="middle" font-family="CascMono" font-weight="700" font-size="62" fill="#E2E8F0">disk</text></svg>
+        <div id="card"><b>hello.c</b><small>7 lines · 84 bytes</small></div>
+      </div>
+      <div id="brd"><div id="stage"><div id="rig">
+        <div class="under" style="transform:translateZ(-18px)"></div><div class="under" style="transform:translateZ(-9px)"></div>
+        <div id="board"><div id="bTitle">what gcc really builds</div></div>
+
+        <div class="blk" id="bCpp" style="left:20px;top:96px;width:398px;height:218px;--c:#22D3EE"><div class="top">
+          <div class="lb" style="left:20px;top:10px">hello.i</div>
+          <div class="tag" style="right:16px;top:16px;color:#67E8F9">gcc -E</div>
+          <div class="sm" style="left:20px;top:76px;color:#CFFAFE">stdio.h pasted in</div>
+          <div class="bigNum" id="lineCount" style="left:20px;bottom:16px;color:#22D3EE">7 → 845 lines</div>
+        </div></div>
+
+        <div class="blk" id="bCc1" style="left:434px;top:96px;width:398px;height:218px;--c:#FBBF24"><div class="top">
+          <div class="lb" style="left:20px;top:10px">hello.s</div>
+          <div class="tag" style="right:16px;top:16px;color:#FDE68A">gcc -S</div>
+          <div class="codeBox" style="left:20px;top:78px;color:#FEF3C7">lea  "Hello", %rax<br>mov  %rax, %rdi<br>call puts  ·  ret</div>
+        </div></div>
+
+        <div class="blk" id="bAs" style="left:20px;top:334px;width:398px;height:212px;--c:#E879F9"><div class="top">
+          <div class="lb" style="left:20px;top:10px">hello.o</div>
+          <div class="tag" style="right:16px;top:16px;color:#F0ABFC">gcc -c</div>
+          <div class="hexBox" style="left:20px;top:76px;color:#F5D0FE">f3 0f 1e fa 55 48</div>
+          <div class="hexRow" style="left:20px;bottom:20px">e8 <span id="hole">?? ?? ?? ??</span> <span class="hLbl" id="hLbl">printf</span></div>
+        </div></div>
+
+        <div class="blk" id="bLd" style="left:434px;top:334px;width:398px;height:212px;--c:#A3E635"><div class="top">
+          <div class="lb" style="left:20px;top:10px">a.out</div>
+          <div class="tag" style="right:16px;top:16px;color:#BEF264">15,952 B</div>
+          <div class="pill" id="pLib" style="left:20px;top:82px;--pc:#E879F9">C library</div>
+          <div class="pill" id="pStart" style="left:208px;top:82px;--pc:#FBBF24">_start</div>
+          <div class="readyBadge" id="readyB" style="left:20px;bottom:16px">Ready for Part 2 →</div>
+        </div></div>
+      </div></div></div>
+    </div>
+  </section>
+
+  <section class="scene" id="sc-end">
+    <h1 class="hd" style="display:block">Get the cheat sheet.</h1>
+    <svg class="full" id="endSvg" width="1080" height="1920"></svg>
+    <div id="cta">Comment "BYTES"<div id="sheen"></div></div>
+    <div id="follow">Follow @thelinuxdev</div>
+  </section>
+
+  <div id="captions"></div>
+  <div id="scanlines"></div>
+  <div id="cover">
+    <div class="cv-t">How C<br>becomes <span class="lm m">a.out</span></div>
+    <svg class="full" id="cvSvg" width="1080" height="1920"></svg>
+    <div class="cv-f"><span>@thelinuxdev</span><div>Comment "BYTES"</div></div>
+  </div>
+</div>
+<script src="timeline.js"></script>
+<script src="world.js"></script>
+</body>
+</html>

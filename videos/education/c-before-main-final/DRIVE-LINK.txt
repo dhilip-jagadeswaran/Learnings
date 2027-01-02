@@ -1,0 +1,10 @@
+Google Drive (thelinux.dev1804@gmail.com)
+Folder: thelinuxdev-videos/education/c-before-main-final/
+Folder ID: 1hA6Qm7MqDFv7fj9DOLIhqPFV9zk2vGjl
+URL: https://drive.google.com/drive/folders/1hA6Qm7MqDFv7fj9DOLIhqPFV9zk2vGjl
+
+Files:
+- C-Before-Main-Final-V1.mp4 (ID: 1EDfGbSsiLAHExwco9N5lmYO72ivv5_D5)
+  https://drive.google.com/file/d/1EDfGbSsiLAHExwco9N5lmYO72ivv5_D5/view
+- C-Before-Main-Final-Cover.png (ID: 1xkqL5eOxJlhx0FhMZDmk0FaiTn1sOrT7)
+  https://drive.google.com/file/d/1xkqL5eOxJlhx0FhMZDmk0FaiTn1sOrT7/view
